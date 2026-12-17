@@ -1,0 +1,25 @@
+name: Recordatorio diario
+
+# Corre cada hora. El script envía la notificación solo cuando coincide con la hora elegida en la app.
+# "Run workflow" la envía de inmediato, para probar.
+on:
+  schedule:
+    - cron: '3 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save web-push@3
+      - run: node push/send.mjs
+        env:
+          TONE_DEAF_PUSH: ${{ secrets.TONE_DEAF_PUSH }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' }}

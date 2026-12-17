@@ -1,0 +1,16 @@
+{
+  "name": "Tone Deaf",
+  "short_name": "Tone Deaf",
+  "description": "Entrenamiento de oído: intervalos y notas, con ensayos y escenario.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "background_color": "#f4ecdd",
+  "theme_color": "#8c1c2c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
