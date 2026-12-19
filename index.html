@@ -120,6 +120,7 @@ button.rowb{cursor:pointer}
 .seats i.in{background:var(--brass);border-bottom-color:var(--brass-d)}
 .seats i.now{outline:2px solid var(--ink);outline-offset:1px}
 .seats i.ok{background:var(--good);border-bottom-color:var(--good)}.seats i.no{background:var(--bad);border-bottom-color:var(--bad)}
+.shead .x.warn{background:var(--pri);color:#fff}
 .shead .x{border:0;background:var(--soft);border-radius:10px;padding:7px 11px;font-weight:700;font-size:13px;cursor:pointer}
 .shead .prog{flex:1;height:12px;border-radius:999px;background:var(--soft);overflow:hidden}
 .shead .prog span{display:block;height:100%;background:var(--good);border-radius:999px;transition:width .25s}
@@ -382,7 +383,9 @@ function ixTrend(){const now=earIndex(),ks=Object.keys(state.days).filter(k=>sta
  const lim=addDays(-7);let ref=ks[0];for(const k of ks)if(k<=lim)ref=k;return{now,d:now-state.days[ref].ix,since:ref}}
 function portraits(){try{return JSON.parse(localStorage.getItem('td.portraits'))||{}}catch(e){return{}}}
 function setPortrait(i,data){const o=portraits();if(data)o[i]=data;else delete o[i];try{localStorage.setItem('td.portraits',JSON.stringify(o));return true}catch(e){return false}}
-function addPts(n){state.rp=(+state.rp||0)+n;state.points=state.rp;if(S)S.pts=(S.pts||0)+n}
+/* Dentro de una sesión los puntos quedan por cobrar y se pagan al terminarla; quien sale antes los pierde. now = pago inmediato (la función del día). */
+function addPts(n,now){if(S)S.pts=(S.pts||0)+n;if(S&&!now){S.pend=(S.pend||0)+n;return}state.rp=(+state.rp||0)+n;state.points=state.rp}
+function payPts(){if(S&&S.pend){state.rp=(+state.rp||0)+S.pend;S.pend=0}state.points=+state.rp||0}
 let state=fresh();
 try{const raw=localStorage.getItem(LS);if(raw)state=migrate(JSON.parse(raw))}catch(e){}
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
@@ -449,9 +452,11 @@ async function playSeq(ins,ev){
  await new Promise(r=>setTimeout(r,(end+.12)*1000));
  return tok===playTok}
 function ivEv(q,off){off=off||0;const lo=q.root,hi=q.root+q.semi,sp=q.sp||1,gap=q.gap==null?.08:q.gap;
- if(q.mode==='harm'){const d=Math.max(.45,1.6*sp);return[{n:lo,at:off,dur:d,v:.75},{n:hi,at:off,dur:d,v:.75}]}
+ /* juntas: primero suena sola la nota de abajo, como referencia, y después las dos. np = sin esa nota previa (segunda mitad de una comparación). */
+ if(q.mode==='harm'){const d=Math.max(.45,1.6*sp),pre=q.np?0:harmPre(sp);return(pre?[{n:lo,at:off,dur:pre-.15,v:.8}]:[]).concat([{n:lo,at:off+pre,dur:d,v:.75},{n:hi,at:off+pre,dur:d,v:.75}])}
  const a=q.mode==='asc'?[lo,hi]:[hi,lo],d1=.7*sp;return[{n:a[0],at:off,dur:d1},{n:a[1],at:off+d1+gap,dur:Math.max(.4,1.15*sp)}]}
-const ivLen=q=>{const sp=q.sp||1,gap=q.gap==null?.08:q.gap;return q.mode==='harm'?Math.max(.45,1.6*sp):.7*sp+gap+Math.max(.4,1.15*sp)};
+const harmPre=sp=>Math.max(.6,.75*sp)+.15;
+const ivLen=q=>{const sp=q.sp||1,gap=q.gap==null?.08:q.gap;return q.mode==='harm'?(q.np?0:harmPre(sp))+Math.max(.45,1.6*sp):.7*sp+gap+Math.max(.4,1.15*sp)};
 /* cadencia I-IV-V-I en piano sobre la tónica T: fija la tonalidad antes del intervalo */
 function cadEv(T){const ev=[];[[0,4,7],[0,5,9],[-1,2,7],[0,4,7]].forEach((c,i)=>c.forEach(x=>ev.push({n:T+x,at:i*.62,dur:i===3?.9:.52,v:.42,ins:'piano'})));return ev}
 const CADLEN=2.9;
@@ -587,7 +592,7 @@ function startSession(kind,L,opt){opt=opt||{};const prem=kind==='test'&&!(state.
  else if(kind==='diag')curtain('Audición','36 intervalos',700,go);
  else curtain(opt.nt?'Gira 2':opt.short?'Ensayo corto':'Ensayo',L.t,220,go,true)}
 function addTime(){const now=Date.now(),d=Math.min(60,(now-S.tick)/1000);S.tick=now;const t=today(),was=t.sec;t.sec+=d;
- if(was<GOAL&&t.sec>=GOAL&&!t.goal){t.goal=1;S.goalHit=1;addPts(30)}}
+ if(was<GOAL&&t.sec>=GOAL&&!t.goal){t.goal=1;S.goalHit=1;addPts(30,1)}}
 function next(){stopAll();addTime();S.i++;if(S.i>=S.items.length){finish();return}save();swap('fwd',show)}
 function seatRow(n,cols,cls){let h=`<div class="seats" style="--c:${cols}" role="img" aria-label="Butacas: una por pregunta">`;for(let k=0;k<n;k++)h+=`<i class="${cls(k)}"></i>`;return h+'</div>'}
 function sHead(ph){const n=S.items.length;
@@ -599,7 +604,7 @@ function optBtns(opts,big){const cols=opts.length<=2?2:opts.length===3?3:4;
  return`<div class="opts c${cols}" id="opts">`+opts.map(s=>`<button class="opt" data-a="ans" data-v="${s}">${IV[s].c}${opts.length<=4?`<small>${IV[s].n}</small>`:''}</button>`).join('')+'</div>'}
 /* solo nombra lo que se sale de lo normal */
 const varTxt=q=>(q.sb&&q.sb!=='n'?', '+SPN[q.sb]:'')+(q.gb&&q.gb!=='c'&&q.mode!=='harm'?', '+GPN[q.gb]:'');
-function show(){const it=cur();updateChrome();main.scrollTop=0;({id:showId,intro:showIntro,expo:showExpo,disc:showDisc,sing:showSing,kb:showKb,tintro:showTintro,nt:showNt,ntintro:showNtintro})[it.t](it)}
+function show(){const it=cur();S.warned=0;updateChrome();main.scrollTop=0;({id:showId,intro:showIntro,expo:showExpo,disc:showDisc,sing:showSing,kb:showKb,tintro:showTintro,nt:showNt,ntintro:showNtintro})[it.t](it)}
 
 /* identificar */
 /* Últimas 8 respuestas de la sesión: si acierta casi todo sube una etapa de variación; si baja de 70 % quita una etapa
@@ -610,7 +615,7 @@ function showId(it){it.st='ask';it.hint=false;it.ready=0;
  if(learn&&!it.fixed){const adj=sessionAdj(),st=Math.max(0,Math.min(3,stageOf(it.q.semi,it.q.mode)+adj));let ins=null;
   if(adj<0&&S.insRun&&S.insRun[1]<4){ins=S.insRun[0];S.insRun[1]++}
   it.q=mkQ(it.q.semi,it.q.mode,ins,st);if(!ins)S.insRun=[it.q.ins,1];S.adj=adj}
- main.innerHTML=sHead(it.retry?'Refuerzo: otra vez la que fallaste':it.ph)+`<p class="q">¿Qué intervalo es?</p>${playBtn('Escuchar')}<p class="insl">${it.tonal?'Cadencia en piano, intervalo en '+INS[it.q.ins].n.toLowerCase():'Toca para escuchar de nuevo · '+INS[it.q.ins].n+varTxt(it.q)}</p>${it.tonal?'<button class="mini" data-a="again" style="align-self:center">Repetir solo el intervalo</button>':''}${optBtns(it.opts)}<div id="fb"></div>`+
+ main.innerHTML=sHead(it.retry?'Refuerzo: otra vez la que fallaste':it.ph)+`<p class="q">¿Qué intervalo es?</p>${playBtn('Escuchar')}<p class="insl">${it.tonal?'Cadencia en piano, intervalo en '+INS[it.q.ins].n.toLowerCase():'Toca para escuchar de nuevo · '+INS[it.q.ins].n+varTxt(it.q)+(it.q.mode==='harm'?' · primero la nota de abajo sola, después las dos juntas':'')}</p>${it.tonal?'<button class="mini" data-a="again" style="align-self:center">Repetir solo el intervalo</button>':''}${optBtns(it.opts)}<div id="fb"></div>`+
   (learn&&it.hintOk?`<button class="mini" data-a="hint" id="hintBtn" style="align-self:center">Pista: comparar con mis canciones</button>`:'')+
   (!learn?`<p class="muted" style="text-align:center">${S.kind==='test'?'Sin pistas. Cambian la velocidad y los silencios. El veredicto llega cuando se llena la sala.':'Responde por instinto. No hay respuestas malas: es para medir.'}</p>`:'');
  playCur()}
@@ -618,7 +623,7 @@ async function playCur(){const it=cur();if(!it)return;setPlaying(1);let done=fal
  if(it.t==='id'){done=await playSeq(it.q.ins,it.tonal?cadEv(it.tonal.T).concat(ivEv(it.q,CADLEN)):ivEv(it.q));if(done&&!it.ready&&cur()===it)it.ready=performance.now()}
  else if(it.t==='kb'){done=await playSeq(it.q.ins,ivEv(it.q))}
  else if(it.t==='nt'){done=await playSeq(it.ins,[{n:69,at:0,dur:1.2,ins:'violin'}].concat(it.seq.map((k,i)=>({n:60+k,at:1.75+i*.8,dur:.7}))))}
- else if(it.t==='disc'){const A={semi:it.a,mode:it.mode,ins:it.ins,root:it.root,sp:it.sp,gap:it.gap},B={semi:it.b,mode:it.mode,ins:it.ins,root:it.root,sp:it.sp,gap:it.gap};
+ else if(it.t==='disc'){const A={semi:it.a,mode:it.mode,ins:it.ins,root:it.root,sp:it.sp,gap:it.gap},B={semi:it.b,mode:it.mode,ins:it.ins,root:it.root,sp:it.sp,gap:it.gap,np:1};
   done=await playSeq(it.ins,ivEv(A).concat(ivEv(B,ivLen(A)+.7)))}
  else if(it.t==='sing'){const q=it.q,first=q.mode==='asc'?q.root:q.root+q.semi;done=await playSeq(q.ins,[{n:first,at:0,dur:1.6}])}
  if(cur()===it)setPlaying(0)}
@@ -635,7 +640,7 @@ function ansId(v){const it=cur();if(!it||it.t!=='id'||it.st!=='ask')return;
  const o=$('#opts');o.classList.add('locked');o.querySelectorAll('.opt').forEach(b=>{const s=+b.dataset.v;if(s===it.q.semi)b.classList.add('ok');else if(s===a)b.classList.add('no')});
  const hb=$('#hintBtn');if(hb)hb.remove();
  let h;
- if(ok)h=`<div class="fb good"><b class="t">Correcto: ${IV[a].c}</b><span>${IV[a].n}, ${MODES[it.q.mode]}, en ${INS[it.q.ins].n.toLowerCase()}${varTxt(it.q)}.${deg} +${it.hint?1:2} ${it.hint?'punto':'puntos'}.</span></div>`;
+ if(ok)h=`<div class="fb good"><b class="t">Correcto: ${IV[a].c}</b><span>${IV[a].n}, ${MODES[it.q.mode]}, en ${INS[it.q.ins].n.toLowerCase()}${varTxt(it.q)}.${deg} +${it.hint?1:2}: van ${S.pend||0} puntos por cobrar al terminar.</span></div>`;
  else{h=`<div class="fb bad"><b class="t">Era ${IV[it.q.semi].c}</b><span>Respondiste ${IV[a].c}. ${esc(pairText(it.q.semi,a))}${deg}</span>
   <div class="row"><button class="mini" data-a="cmp">Comparar: la tuya y la correcta</button><button class="mini" data-a="again">Oír la correcta</button></div>${songRowFor(it.q.semi,it.q.mode)}
   <span class="muted">Cántala una vez antes de seguir. Vuelve en unas preguntas más.</span></div>`;
@@ -688,7 +693,7 @@ function kbHtml(first,cls,act,hl,seven){hl=hl||[];const W=seven?KW.slice(0,7):KW
  const at=k=>(act?` data-a="${act}" data-v="${k}" aria-label="Tecla ${NOTE[k%12]}"`:' tabindex="-1" aria-hidden="true"'),c=k=>(k===first?' first':'')+(hl.includes(k)?' hl':'');
  return`<div class="kbd${cls?' '+cls:''}"${act?' id="kbd"':''}>`+W.map(k=>`<button class="w${c(k)}"${at(k)}>${seven?`<span class="kn">${NOTE[k]}</span>`:''}</button>`).join('')+B.map(([k,l])=>`<button class="b${c(k)}" style="left:${l-bw/2}%;width:${bw}%"${at(k)}></button>`).join('')+'</div>'}
 function showKb(it){it.st='ask';const q=it.q,first=(q.mode==='desc'?q.root+q.semi:q.root)-60;
- main.innerHTML=sHead(it.ph)+`<p class="q">${q.mode==='harm'?'Suenan dos notas juntas. La de abajo está marcada: toca la otra':'Suenan dos notas. La primera está marcada: toca la segunda'}</p>${playBtn('Escuchar')}<p class="insl">Toca para escuchar de nuevo · ${INS[q.ins].n}</p>${kbHtml(first,'','kkey')}<div id="fb"></div>`;
+ main.innerHTML=sHead(it.ph)+`<p class="q">${q.mode==='harm'?'Suena la nota de abajo y después las dos juntas. La de abajo está marcada: toca la otra':'Suenan dos notas. La primera está marcada: toca la segunda'}</p>${playBtn('Escuchar')}<p class="insl">Toca para escuchar de nuevo · ${INS[q.ins].n}</p>${kbHtml(first,'','kkey')}<div id="fb"></div>`;
  playCur()}
 function ansKb(v){const it=cur();if(!it||it.t!=='kb'||it.st!=='ask')return;it.st='done';
  const q=it.q,k=+v,first=(q.mode==='desc'?q.root+q.semi:q.root)-60,target=(q.mode==='desc'?q.root:q.root+q.semi)-60,ok=k===target,d=Math.abs(k-first);
@@ -815,7 +820,7 @@ function finish(){
   if(S.nt){const p=S.n>0&&S.ok/S.n>=.9;if(p){state.ntp=Math.max(state.ntp||0,S.nt.id);pass_=true}
    verdict=`<p>${p?(S.nt.id<NT.length?'Ovación: se abre el nivel siguiente de la gira.':'Ovación: completaste la gira de notas.'):'Para abrir el nivel siguiente necesitas 90 % de aciertos en un ensayo. Mañana sale.'}</p>`}
   h=`<p class="phase">${S.nt?'Gira 2 · ensayo terminado':S.short?'Ensayo corto terminado':'Ensayo terminado'}</p><h1>${esc(L.t)}</h1>${verdict}
-   <div class="tiles"><div class="tile"><b>${S.ok}/${S.n}</b><span>aciertos</span></div><div class="tile"><b>+${S.pts||0}</b><span>puntos de ensayo</span></div><div class="tile"><b>${idn?pct(noh,idn)+'%':'–'}</b><span>sin pista</span></div><div class="tile"><b>${Math.max(1,Math.round((Date.now()-S.t0)/60000))} min</b><span>de práctica</span></div></div>`;
+   <div class="tiles"><div class="tile"><b>${S.ok}/${S.n}</b><span>aciertos</span></div><div class="tile"><b>+${S.pts||0}</b><span>puntos cobrados</span></div><div class="tile"><b>${idn?pct(noh,idn)+'%':'–'}</b><span>sin pista</span></div><div class="tile"><b>${Math.max(1,Math.round((Date.now()-S.t0)/60000))} min</b><span>de práctica</span></div></div>`;
   if(idn)h+=`<section class="card"><h2>Lo que más te costó</h2>${tm.length?tm.map(x=>`<div class="songrow"><span>Sonó ${IV[x.t].c}, respondiste ${IV[x.a].c}</span><span class="pill">${x.c} ${x.c===1?'vez':'veces'}</span></div>`).join('')+(L.id?'<p class="muted">Mañana parten en el calentamiento.</p>':''):'<p>Ningún error al identificar. Impecable.</p>'}${L.id&&!S.short?`<p class="muted">Al identificar acertaste ${pct(log.filter(x=>x.ok).length,idn)} %. La app ajusta velocidad, silencios e instrumentos para dejarte cerca de 85 %: ni tan fácil que no aprendas, ni tan difícil que adivines.</p>`:''}</section>`;
   if(L.id)h+=`<section class="card"><h2>Camino al escenario</h2><div class="bar good"><span style="width:${pct(r,tot)}%"></span></div><p class="muted">${r} de ${tot} habilidades dominadas. Dominar pide 90 % en las últimas 20, sin pista, en 3 días y 3 instrumentos. La rapidez no cuenta. En el escenario no se ganan puntos: se ganan premios.</p></section>`}
  else{const pass=S.ok/S.n>=.9;pass_=pass;const miss=log.filter(x=>!x.ok),t=state.tests[L.id]||(state.tests[L.id]={tries:0,best:0});if(!t.tries)t.first=dayKey();t.tries++;prem_=!!S.premiere;t.best=Math.max(t.best,S.ok);
@@ -825,7 +830,7 @@ function finish(){
    <section class="card"><h2>${miss.length?'Las butacas que no convenciste':'Sala completa'}</h2>${miss.length?'<p class="muted">En el escenario no hay correcciones; van aquí. Comparar toca primero tu respuesta y después la correcta.</p>':''}${miss.map((x,i)=>`<div class="songrow"><span>La correcta era <strong>${IV[x.q.semi].c}</strong> (${IV[x.q.semi].n.toLowerCase()}), ${MODES[x.q.mode]}, en ${INS[x.q.ins].n.toLowerCase()}. Respondiste <strong>${IV[x.a].c}</strong>.</span><button class="mini" data-a="rcmp" data-v="${i}">Comparar</button></div>`).join('')||'<p>20 de 20.</p>'}</section>`;review=miss.map(x=>({q:x.q,a:x.a}))}
  if(S.goalHit)h+=`<section class="card"><h2>Función de hoy cumplida</h2><p>15 minutos de práctica.</p></section>`;
  if(titleIdx(state.best)>ti0)h+=`<section class="card hero"><p class="eyebrow">Nuevo título</p><h1>${esc(TITLES[titleIdx(state.best)][1])}</h1><p class="muted">Por ${state.best} ${state.best===1?'día':'días'} de racha. Es tuyo aunque la racha se corte.</p></section>`;
- state.points=calcPts(state);today().ix=earIndex();const u=unlockedN();
+ payPts();state.points=calcPts(state);today().ix=earIndex();const u=unlockedN();
  if(u>state.seen){h+=`<p class="phase">Nuevo retrato en el foyer</p>`+COMP.slice(state.seen,u).map((c,i)=>compCard(c,state.seen+i,true)).join('');state.seen=u}
  h+=`<button class="btn" data-a="home">Volver</button>`;
  S=null;summary=h;save(true);
@@ -861,7 +866,7 @@ function vTours(){
  const un=unlockedN(),nx=COMP[un];
  if(nx){const np=LEVELS.filter(l=>state.passed[l.id]).length;
   if(nx.need&&state.points>=nx.p)h+=`<section class="card"><div class="row sb"><h2>Próximo retrato: por ovaciones</h2><span class="num">${np} / ${nx.need}</span></div><div class="bar brassb"><span style="width:${pct(np,nx.need)}%"></span></div><p class="muted">Llevas ${un} de ${COMP.length} retratos. Los tres últimos no se compran con puntos: se ganan con ovaciones en el escenario, y el más grande pide las seis.</p></section>`;
-  else{const base=un?COMP[un-1].p:0;h+=`<section class="card"><div class="row sb"><h2>Próximo retrato del foyer</h2><span class="num">${state.points} / ${nx.p} pts</span></div><div class="bar brassb"><span style="width:${pct(state.points-base,nx.p-base)}%"></span></div><p class="muted">Llevas ${un} de ${COMP.length}. Los puntos se ganan ensayando: por cada acierto, por terminar el ensayo y por cumplir la función del día.</p></section>`}}
+  else{const base=un?COMP[un-1].p:0;h+=`<section class="card"><div class="row sb"><h2>Próximo retrato del foyer</h2><span class="num">${state.points} / ${nx.p} pts</span></div><div class="bar brassb"><span style="width:${pct(state.points-base,nx.p-base)}%"></span></div><p class="muted">Llevas ${un} de ${COMP.length}. Los puntos se ganan ensayando: por cada acierto y por terminar el ensayo. Se cobran al final: si sales antes, los de ese ensayo se pierden.</p></section>`}}
  h+=`<p class="muted" id="sync">${SYNC[sync]}</p><p class="muted">¿No suena? Sube el volumen y saca el teléfono del modo silencio.</p>`;
  main.innerHTML=h}
 function vTour(){const T=route.tour,dis=holdNow()?' disabled':'';
@@ -1019,8 +1024,10 @@ const ACT={
  skipdiag(){state.diag=true;save();render()},
  learn(d){startSession('learn',lvl(+d.v))},
  test(d){startSession('test',lvl(+d.v))},
- quit(){if(!S||S.leaving)return;S.leaving=1;stopAll();const k=S.kind;
-  curtain(k==='learn'?'Fin del ensayo':k==='test'?'Te bajas del escenario':'Audición suspendida','Lo respondido queda guardado',260,
+ quit(d,b){if(!S||S.leaving)return;const lost=S.pend||0;
+  if(lost&&!S.warned){S.warned=1;if(b){b.textContent='¿Salir? Pierdes '+lost+' pts';b.classList.add('warn')}return}
+  S.leaving=1;stopAll();const k=S.kind;
+  curtain(k==='learn'?'Fin del ensayo':k==='test'?'Te bajas del escenario':'Audición suspendida',lost?'Las estadísticas quedan guardadas; los '+lost+' puntos, no':'Lo respondido queda guardado',lost?700:260,
    ()=>{today().ix=earIndex();S=null;document.body.classList.remove('in-session','stage','room');save(true);tab='home';render()},true)},
  play(){playCur()},
  mic(){micSing()},
