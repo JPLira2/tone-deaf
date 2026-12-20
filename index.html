@@ -490,7 +490,10 @@ function pickMode(semi,allowed){allowed=allowed||['asc','desc','harm'];
  let c=allowed.filter(m=>!(modeRun[0]===m&&modeRun[1]>=2));if(!c.length)c=allowed;
  const m=wpick(c,c.map(x=>weak(semi,x)));modeRun=m===modeRun[0]?[m,modeRun[1]+1]:[m,1];return m}
 /* stage: etapa de variación; si no viene, la decide el nivel de la habilidad */
-function mkQ(semi,mode,ins,stage){ins=ins||pickIns();const I=INS[ins],v=pickVar(stage==null?stageOf(semi,mode):stage);return{semi,mode,ins,root:I.lo+rnd(I.hi-semi-I.lo+1),sb:v.sb,sp:v.sp,gb:v.gb,gap:v.gap}}
+/* Juntas: la nota de abajo suena antes, como apoyo, hasta que las últimas 4 respuestas de esa habilidad salgan bien y sin pista.
+   Desde ahí solo se avisa que se cuenta desde abajo. Un error devuelve el apoyo. np = sin nota previa. */
+function harmSolid(semi){const k=state.skills[semi+'-harm'],r=k&&k.r?k.r.slice(-4):[];return r.length>=4&&r.every(x=>x[0]&&!x[2])}
+function mkQ(semi,mode,ins,stage,np){ins=ins||pickIns();const I=INS[ins],v=pickVar(stage==null?stageOf(semi,mode):stage);return{semi,mode,ins,root:I.lo+rnd(I.hi-semi-I.lo+1),sb:v.sb,sp:v.sp,gb:v.gb,gap:v.gap,np:mode==='harm'&&(np!=null?np:harmSolid(semi))?1:0}}
 
 /* ---------- registro de respuestas ---------- */
 function record(q,ans,ms,hint,srs,ctxOnly){
@@ -568,9 +571,9 @@ function buildTest(L,first){
  let qs=[];while(qs.length<16)qs=qs.concat(shuffle(combos));qs=qs.slice(0,16).map(c=>({semi:c[0],mode:c[1]}));
  const prev=[];state.order.forEach(id=>{if(state.passed[id]&&id!==L.id)lvl(id).f.forEach(s=>prev.push(s))});
  for(let i=0;i<4;i++){const semi=prev.length?pick(prev):pick(ALL.filter(s=>!f.includes(s)));qs.push({semi,mode:pick(['asc','desc','harm'])})}
- return shuffle(qs).map(x=>({t:'id',ph:first?'Noche de estreno':'En el escenario',q:mkQ(x.semi,x.mode,null,2),opts:ALL}))} // el test siempre trae velocidad y silencios moderados
+ return shuffle(qs).map(x=>({t:'id',ph:first?'Noche de estreno':'En el escenario',q:mkQ(x.semi,x.mode,null,2,1),opts:ALL}))} // el test siempre trae velocidad y silencios moderados, y las juntas van sin nota previa
 function buildDiag(){const c=[];ALL.forEach(s=>['asc','desc','harm'].forEach(m=>c.push([s,m])));
- return shuffle(c).map(x=>({t:'id',ph:'Audición',q:mkQ(x[0],x[1],null,0),opts:ALL}))} // línea base: sin variaciones
+ return shuffle(c).map(x=>({t:'id',ph:'Audición',q:mkQ(x[0],x[1],null,0,1),opts:ALL}))} // línea base: sin variaciones ni nota previa
 
 /* ---------- sesión ---------- */
 let S=null,summary=null,tab='home',statMode='all',review=[];
@@ -615,7 +618,7 @@ function showId(it){it.st='ask';it.hint=false;it.ready=0;
  if(learn&&!it.fixed){const adj=sessionAdj(),st=Math.max(0,Math.min(3,stageOf(it.q.semi,it.q.mode)+adj));let ins=null;
   if(adj<0&&S.insRun&&S.insRun[1]<4){ins=S.insRun[0];S.insRun[1]++}
   it.q=mkQ(it.q.semi,it.q.mode,ins,st);if(!ins)S.insRun=[it.q.ins,1];S.adj=adj}
- main.innerHTML=sHead(it.retry?'Refuerzo: otra vez la que fallaste':it.ph)+`<p class="q">¿Qué intervalo es?</p>${playBtn('Escuchar')}<p class="insl">${it.tonal?'Cadencia en piano, intervalo en '+INS[it.q.ins].n.toLowerCase():'Toca para escuchar de nuevo · '+INS[it.q.ins].n+varTxt(it.q)+(it.q.mode==='harm'?' · primero la nota de abajo sola, después las dos juntas':'')}</p>${it.tonal?'<button class="mini" data-a="again" style="align-self:center">Repetir solo el intervalo</button>':''}${optBtns(it.opts)}<div id="fb"></div>`+
+ main.innerHTML=sHead(it.ph)+`<p class="q">${it.q.mode==='harm'&&it.q.np?'La nota de referencia es la de abajo. ¿Qué intervalo es?':'¿Qué intervalo es?'}</p>${playBtn('Escuchar')}<p class="insl">${it.tonal?'Cadencia en piano, intervalo en '+INS[it.q.ins].n.toLowerCase():'Toca para escuchar de nuevo · '+INS[it.q.ins].n+varTxt(it.q)+(it.q.mode!=='harm'?'':it.q.np?' · suenan juntas, sin nota previa':' · primero la nota de abajo sola, después las dos juntas')}</p>${it.tonal?'<button class="mini" data-a="again" style="align-self:center">Repetir solo el intervalo</button>':''}${optBtns(it.opts)}<div id="fb"></div>`+
   (learn&&it.hintOk?`<button class="mini" data-a="hint" id="hintBtn" style="align-self:center">Pista: comparar con mis canciones</button>`:'')+
   (!learn?`<p class="muted" style="text-align:center">${S.kind==='test'?'Sin pistas. Cambian la velocidad y los silencios. El veredicto llega cuando se llena la sala.':'Responde por instinto. No hay respuestas malas: es para medir.'}</p>`:'');
  playCur()}
@@ -630,6 +633,11 @@ async function playCur(){const it=cur();if(!it)return;setPlaying(1);let done=fal
 function pairText(a,b){const L=LEVELS.find(l=>l.f.includes(a)&&l.f.includes(b));if(L)return L.why;
  const big=Math.max(a,b),small=Math.min(a,b),d=big-small;
  return`${IV[big].c} es ${d} ${d===1?'semitono':'semitonos'} más grande que ${IV[small].c}. ${IV[a].c}: ${IV[a].d}`}
+/* Lo fallado vuelve entre lo y hi preguntas después, al azar. Si cae entre preguntas de identificar que admiten su respuesta,
+   toma el rótulo y las opciones de la vecina para no delatarse. */
+function requeue(item,lo,hi){const pos=Math.min(S.items.length,S.i+lo+rnd(hi-lo+1)),nb=S.items[pos]||S.items[pos-1];
+ if(item.t==='id'&&!item.tonal&&nb&&nb.t==='id'&&!nb.tonal&&nb.opts&&nb.opts.includes(item.q.semi)){item.ph=nb.ph;item.opts=nb.opts}
+ S.items.splice(pos,0,item)}
 function ansId(v){const it=cur();if(!it||it.t!=='id'||it.st!=='ask')return;
  const a=+v,ms=it.ready?performance.now()-it.ready:0,learn=S.kind==='learn';
  const ok=record(it.q,a,ms,it.hint,learn&&!it.tonal,!!it.tonal);if(it.tonal){state.tonal[0]++;if(ok)state.tonal[1]++}
@@ -643,8 +651,8 @@ function ansId(v){const it=cur();if(!it||it.t!=='id'||it.st!=='ask')return;
  if(ok)h=`<div class="fb good"><b class="t">Correcto: ${IV[a].c}</b><span>${IV[a].n}, ${MODES[it.q.mode]}, en ${INS[it.q.ins].n.toLowerCase()}${varTxt(it.q)}.${deg} +${it.hint?1:2}: van ${S.pend||0} puntos por cobrar al terminar.</span></div>`;
  else{h=`<div class="fb bad"><b class="t">Era ${IV[it.q.semi].c}</b><span>Respondiste ${IV[a].c}. ${esc(pairText(it.q.semi,a))}${deg}</span>
   <div class="row"><button class="mini" data-a="cmp">Comparar: la tuya y la correcta</button><button class="mini" data-a="again">Oír la correcta</button></div>${songRowFor(it.q.semi,it.q.mode)}
-  <span class="muted">Cántala una vez antes de seguir. Vuelve en unas preguntas más.</span></div>`;
-  if((it.retry||0)<2)S.items.splice(Math.min(S.items.length,S.i+4),0,it.tonal?{t:'id',ph:it.ph,q:it.q,opts:it.opts,fixed:1,tonal:it.tonal,retry:(it.retry||0)+1}:{t:'id',ph:it.ph,q:mkQ(it.q.semi,it.q.mode),opts:it.opts,hintOk:it.hintOk,retry:(it.retry||0)+1})}
+  <span class="muted">Cántala una vez antes de seguir. Va a volver más adelante, sin aviso.</span></div>`;
+  if((it.retry||0)<2)requeue(it.tonal?{t:'id',ph:it.ph,q:it.q,opts:it.opts,fixed:1,tonal:it.tonal,retry:(it.retry||0)+1}:{t:'id',ph:it.ph,q:mkQ(it.q.semi,it.q.mode),opts:it.opts,hintOk:it.hintOk,retry:(it.retry||0)+1},3,9)}
  $('#fb').innerHTML=h+`<button class="btn" data-a="next" style="margin-top:12px">Continuar</button>`;
  $('.cnt').textContent=(S.i+1)+'/'+S.items.length;save()}
 /* fila con la canción de referencia de un intervalo, para las correcciones */
@@ -700,7 +708,7 @@ function ansKb(v){const it=cur();if(!it||it.t!=='kb'||it.st!=='ask')return;it.st
  S.n++;state.kb[0]++;if(ok){S.ok++;state.kb[1]++;addPts(1)}
  const kb=$('#kbd');kb.classList.add('locked');kb.querySelectorAll('button').forEach(b=>{const x=+b.dataset.v;if(x===target)b.classList.add('ok');else if(x===k)b.classList.add('no')});
  playSeq(q.ins,[{n:60+k,at:0,dur:.9}]);
- if(!ok&&!it.retry)S.items.splice(Math.min(S.items.length,S.i+3),0,{t:'kb',ph:'Tocar en el teclado: otra vez',q:kbQ(q.semi,q.mode),retry:1});
+ if(!ok&&!it.retry)requeue({t:'kb',ph:'Tocar en el teclado',q:kbQ(q.semi,q.mode),retry:1},3,8);
  $('#fb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b class="t">${ok?'Esa era':'Era la tecla verde'}</b><span>${IV[q.semi].c}, ${IV[q.semi].n.toLowerCase()}, ${MODES[q.mode]}: ${q.semi} ${q.semi===1?'semitono':'semitonos'} en el teclado.${ok?'':d?` Tocaste una ${IV[Math.min(d,12)].c}.`:' Tocaste la misma nota.'}</span>${ok?'':'<div class="row"><button class="mini" data-a="kcmp">Comparar: lo que tocaste y lo correcto</button><button class="mini" data-a="again">Oír el intervalo</button></div>'+songRowFor(q.semi,q.mode)}</div><button class="btn" data-a="next" style="margin-top:12px">Continuar</button>`;it.tap=k;save()}
 function showNtintro(it){const n=it.lv.len;
  main.innerHTML=sHead(it.ph)+`<p class="q">${esc(it.lv.t)}</p><p>Antes de un concierto, la orquesta afina con un la. Aquí también: primero suena el la del violín y después ${n===1?'una nota':n+' notas'}. Tú ${n===1?'la tocas':'las tocas en orden'} en el teclado.</p><p class="muted">El la queda marcado en dorado. Para abrir el nivel siguiente necesitas 90 % de aciertos en un ensayo.</p>
@@ -714,7 +722,7 @@ function ansNt(v){const it=cur();if(!it||it.t!=='nt'||it.st!=='ask')return;const
  it.st='done';const ok=it.seq.every((x,i)=>x===it.got[i]);S.n++;state.nts[0]++;if(ok){S.ok++;state.nts[1]++;addPts(1)}
  const kb=$('#kbd');kb.classList.add('locked');kb.querySelectorAll('button').forEach(b=>{const x=+b.dataset.v,pos=it.seq.map((q,i)=>q===x?i+1:0).filter(Boolean);b.classList.remove('hl');
   if(pos.length){b.classList.add('ok');if(it.seq.length>1)b.dataset.o=pos.join('·')}else if(it.got.includes(x))b.classList.add('no')});
- if(!ok&&!it.retry)S.items.splice(Math.min(S.items.length,S.i+3),0,ntItem(it.lv,1));
+ if(!ok&&!it.retry)requeue(ntItem(it.lv,1),3,7);
  $('#fb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b class="t">${ok?'Afinadísimo':'Casi'}</b><span>${it.seq.length>1?'Eran':'Era'}: ${names(it.seq)}.${ok?'':' Tocaste: '+names(it.got)+'.'}</span>${ok?'':'<button class="mini" data-a="play">Oír de nuevo</button>'}</div><button class="btn" data-a="next" style="margin-top:12px">Continuar</button>`;save()}
 function showTintro(it){
  main.innerHTML=sHead(it.ph)+`<p class="q">Intervalos dentro de una tonalidad</p><p>Primero suena una cadencia: cuatro acordes que le dicen a tu oído dónde está la casa. Después suenan dos notas de esa escala y tú dices qué intervalo forman.</p><p>El mismo intervalo se siente distinto según dónde cae: una tercera mayor desde el grado 1 descansa; desde el grado 5 pide resolver. Al responder vas a ver qué grados eran.</p>
@@ -740,7 +748,7 @@ async function revealSing(){const it=cur();if(!it||it.t!=='sing'||it.st!=='ask')
  $('#fb').innerHTML=`<p class="q" style="font-size:19px;margin-bottom:10px">¿Cantaste esa nota?</p><div class="opts c2" id="opts"><button class="opt" data-a="sans" data-v="1">Le achunté</button><button class="opt" data-a="sans" data-v="0">No le achunté</button></div><button class="mini" data-a="reveal2" style="margin-top:10px">Oír la respuesta otra vez</button>`;
  const tgt=q.mode==='asc'?q.root+q.semi:q.root;setPlaying(1);await playSeq(q.ins,[{n:tgt,at:0,dur:1.5}].concat(ivEv(q,2)));if(cur()===it)setPlaying(0)}
 function ansSing(v){const it=cur();if(!it||it.t!=='sing'||it.st!=='rev')return;it.st='done';const ok=v==='1';if(!it.again){S.n++;state.sing[0]++}
- if(ok){if(!it.again){S.ok++;state.sing[1]++;addPts(1)}}else if(!it.retry&&!it.again)S.items.splice(Math.min(S.items.length,S.i+3),0,{t:'sing',ph:'Cantar: otra vez',q:singQ(it.q.semi,it.q.mode,it.q.ins),retry:1});
+ if(ok){if(!it.again){S.ok++;state.sing[1]++;addPts(1)}}else if(!it.retry&&!it.again)requeue({t:'sing',ph:'Cantar',q:singQ(it.q.semi,it.q.mode,it.q.ins),retry:1},3,8);
  $('#fb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b class="t">${ok?'Bien cantada':'Vuelve en un rato'}</b><span>${ok?'Cantarla es lo que la fija.':'Escúchala de nuevo y cántala encima antes de seguir.'}</span>${ok?'':'<button class="mini" data-a="again">Oír el intervalo</button>'}</div><button class="btn" data-a="next" style="margin-top:12px">Continuar</button>`;save()}
 
 /* ---- micrófono: detección de afinación por autocorrelación ---- */
@@ -777,7 +785,7 @@ function micVerdict(q,m){const first=q.mode==='asc'?q.root:q.root+q.semi,T=q.mod
  return{ok:Math.abs(cents)<=50,cents,sung:q.mode==='asc'?d:(12-d)%12}}
 function micJudge(it,m){const q=it.q,v=micVerdict(q,m),again=!!it.again;it.st='done';
  if(!again){S.n++;state.sing[0]++;state.mic[0]++;
-  if(v.ok){S.ok++;state.sing[1]++;state.mic[1]++;addPts(1)}else if(!it.retry)S.items.splice(Math.min(S.items.length,S.i+3),0,{t:'sing',ph:'Cantar: otra vez',q:singQ(q.semi,q.mode,q.ins),retry:1})}
+  if(v.ok){S.ok++;state.sing[1]++;state.mic[1]++;addPts(1)}else if(!it.retry)requeue({t:'sing',ph:'Cantar',q:singQ(q.semi,q.mode,q.ins),retry:1},3,8)}
  const how=Math.abs(v.cents)<=15?'clavada':v.cents>0?v.cents+' cents arriba':-v.cents+' cents abajo';
  /* si falló: decir qué cantó, hacia dónde corregir, y dejar cantar de nuevo. El primer intento ya quedó contado. */
  const st=Math.max(1,Math.round(Math.abs(v.cents)/100)),where=v.cents>0?'más grave':'más agudo';
