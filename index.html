@@ -300,7 +300,7 @@ const lvl=id=>LEVELS.find(l=>l.id===id);
 const levelOf=semi=>LEVELS.find(l=>l.f.includes(semi))||LEVELS[0];
 /* Canciones de referencia. m = primeras notas como [nota MIDI o null si es silencio, duración en negras]; bpm = pulso. Solo en obras tradicionales o clásicas. */
 const SONGS={asc:{
- 1:{n:'Tiburón'},2:{n:'Frère Jacques',m:[[60,1],[62,1],[64,1],[60,1],[60,1],[62,1],[64,1],[60,1],[64,1],[65,1],[67,2]],bpm:132},3:{n:'Crazy Frog (Axel F)'},
+ 1:{n:'Tiburón'},2:{n:'Frère Jacques',m:[[60,1],[62,1],[64,1],[60,1],[60,1],[62,1],[64,1],[60,1],[64,1],[65,1],[67,2]],bpm:132},3:{n:'Canción de cuna (Brahms): «A dormir, a dormir»',m:[[64,0.5],[64,0.5],[67,1.5],[64,0.5],[64,1],[67,2],[64,0.5],[67,0.5],[72,1],[71,1.5],[69,0.5],[69,1],[67,2]],bpm:80},
  4:{n:'Kumbaya, my Lord',m:[[60,0.5],[64,0.5],[67,1.5],[67,0.5],[67,1],[69,0.5],[69,0.5],[67,3]],bpm:92},5:{n:'Lavadora Samsung (La trucha, Schubert)',m:[[67,0.5],[72,0.5],[72,0.5],[76,0.5],[76,0.5],[72,1],[67,1]],bpm:100},
  6:{n:'Los Simpson'},7:{n:'Star Wars'},
  8:{n:'The Entertainer (notas 3 y 4)',m:[[62,0.25],[63,0.25],[64,0.25],[72,0.5],[64,0.25],[72,0.5],[64,0.25],[72,1.5]],bpm:84},9:{n:'Nocturno Op. 9 n.º 2 (Chopin)',m:[[70,0.5],[79,2.5],[77,0.5],[79,1],[77,0.5],[75,1.5]],bpm:88},
@@ -312,7 +312,7 @@ desc:{
  7:{n:'Los Picapiedra'},8:{n:'Love Story'},9:{n:"Nobody Knows the Trouble I've Seen"},
  10:{n:'Watermelon Man'},11:{n:'I Love You (Cole Porter)'},12:{n:'Willow Weep for Me'}}};
 /* Cada canción suena siempre en el mismo instrumento, para que el timbre sea parte del recuerdo. El usuario puede cambiarlo en Canciones. */
-const SONG_INS={asc:{1:'chelo',2:'voz',3:'piano',4:'guitarra',5:'piano',6:'voz',7:'violin',8:'piano',9:'piano',10:'voz',11:'voz',12:'voz'},
+const SONG_INS={asc:{1:'chelo',2:'voz',3:'voz',4:'guitarra',5:'piano',6:'voz',7:'violin',8:'piano',9:'piano',10:'voz',11:'voz',12:'voz'},
  desc:{1:'piano',2:'flauta',3:'voz',4:'chelo',5:'chelo',6:'piano',7:'voz',8:'piano',9:'voz',10:'piano',11:'voz',12:'voz'}};
 for(const d in SONG_INS)for(const k in SONG_INS[d])SONGS[d][k].i=SONG_INS[d][k];
 /* Compositores: leyendas con remate. p = puntos de ensayo para desbloquear; need = ovaciones de la gira 1 que exige (los tres últimos).
@@ -375,6 +375,8 @@ function migrate(d){const s=Object.assign(fresh(),d||{});const f=fresh();
  if(!Array.isArray(s.disc))s.disc=[0,0];if(!Array.isArray(s.sing))s.sing=[0,0];if(!Array.isArray(s.kb))s.kb=[0,0];if(!Array.isArray(s.mic))s.mic=[0,0];if(!Array.isArray(s.tonal))s.tonal=[0,0];if(!Array.isArray(s.nts))s.nts=[0,0];s.ntp=+s.ntp||0;if(!Array.isArray(s.auds))s.auds=[];if(!s.streak)s.streak=f.streak;
  if(s.diagPts===undefined)s.diagPts=s.diag&&Object.keys(s.skills).length>=30?1:0;
  /* puntos de ensayo: quien venía de la versión anterior recibe los de sus días ya practicados */
+ /* 20 dic: la 3m hacia arriba pasó de Crazy Frog a la Canción de cuna; se limpia una sola vez lo guardado para la anterior */
+ if(d&&!s.m3){s.m3=1;if(/crazy|frog|axel/i.test(s.songs['3-asc']||'')){delete s.songs['3-asc'];delete s.songNotes['3-asc'];delete s.songIns['3-asc']}}
  if(d&&d.rp===undefined){let r=s.diagPts?50:0;Object.values(s.days).forEach(x=>{r+=(x.ok||0)*2+(x.goal?30:0)});s.rp=r}
  s.rp=+s.rp||0;
  if(!Array.isArray(s.voice)||s.voice.length!==2||!(s.voice[1]-s.voice[0]>=12))s.voice=[43,67];
