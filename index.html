@@ -690,7 +690,7 @@ function ansId(v){const it=cur();if(!it||it.t!=='id'||it.st!=='ask')return;
  const o=$('#opts');o.classList.add('locked');o.querySelectorAll('.opt').forEach(b=>{const s=+b.dataset.v;if(s===it.q.semi)b.classList.add('ok');else if(s===a)b.classList.add('no')});
  const hb=$('#hintBtn');if(hb)hb.remove();
  let h;
- if(ok)h=`<div class="fb good"><b class="t">Correcto: ${IV[a].c}</b><span>${IV[a].n}, ${MODES[it.q.mode]}, en ${INS[it.q.ins].n.toLowerCase()}${varTxt(it.q)}.${deg} +${it.hint?1:2}: van ${S.pend||0} puntos por cobrar al terminar.</span></div>`;
+ if(ok)h=`<div class="fb good"><b class="t">Correcto: ${IV[a].c}</b><span>${IV[a].n}, ${MODES[it.q.mode]}, en ${INS[it.q.ins].n.toLowerCase()}${varTxt(it.q)}.${deg}</span></div>`;
  else{h=`<div class="fb bad"><b class="t">Era ${IV[it.q.semi].c}</b><span>Respondiste ${IV[a].c}. ${esc(pairText(it.q.semi,a))}${deg}</span>
   <div class="row"><button class="mini" data-a="cmp">Comparar: la tuya y la correcta</button><button class="mini" data-a="again">Oír la correcta</button></div>${songRowFor(it.q.semi,it.q.mode)}
   <span class="muted">${it.q.oct?'':'Cántala una vez antes de seguir. '}Va a volver más adelante, sin aviso.</span></div>`;
