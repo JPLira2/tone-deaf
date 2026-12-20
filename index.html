@@ -180,8 +180,8 @@ body.room #main{background:linear-gradient(to top,#8a6238 0 5px,#b98a56 5px 9px,
 .tro svg{width:34px;height:46px}.tro b{font:700 12px/1.2 var(--body);color:var(--ink)}
 .tro.empty svg{opacity:.2}.tro.empty b{color:var(--muted);font-weight:600}
 .tro.a1 svg{color:#9aa0a8}.tro.a2 svg{color:#c9a24b}.tro.a3 svg{color:#c9a24b}
-/* retratos subidos: mismo recorte y mismo tono para que se vean parejos */
-.medal img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) sepia(.38) contrast(1.06)}
+/* retratos subidos: mismo recorte, a color */
+.medal img{width:100%;height:100%;object-fit:cover;display:block}
 .medal.pic{background:#1d1412;overflow:hidden}
 .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 label.mini{display:inline-block}
@@ -189,6 +189,10 @@ label.mini{display:inline-block}
 .kscroll{overflow-x:auto;padding-bottom:6px}
 .kbd2 .w{flex:none;width:42px}.kbd2 .w:nth-of-type(8){border-right:1px solid #cdbfa6}
 .fbtns{grid-column:2/4;display:flex;gap:8px;flex-wrap:wrap}
+label.rng{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-top:6px}
+label.rng b{font:700 16px var(--body)}
+input[type=range]{width:100%;accent-color:var(--pri);height:32px}
+.mini.on{background:var(--pri);color:#fff;border-color:var(--pri)}
 /* estadísticas */
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
@@ -227,7 +231,7 @@ label.mini{display:inline-block}
   <nav id="nav" aria-label="Secciones">
     <button data-a="tab" data-v="home" aria-current="page">Inicio</button>
     <button data-a="tab" data-v="stats">Estadísticas</button>
-    <button data-a="tab" data-v="comp">Compositores</button>
+    <button data-a="tab" data-v="comp">El foyer</button>
     <button data-a="tab" data-v="songs">Ajustes</button>
   </nav>
 </div>
@@ -319,20 +323,22 @@ const COMP=[
  {n:'Antonio Vivaldi',y:'1678–1741',p:300,f:'En La primavera, la viola tiene una sola misión: ladrar. Literal. La partitura dice «el perro que ladra».',j:'Si un perro logró entrar a un concierto barroco, tú puedes reconocer una tercera mayor.',th:{t:'La primavera',iv:'3M hacia arriba',m:[[64,0.5],[68,0.5],[68,0.5],[68,0.5],[66,0.25],[64,0.25],[71,1.5]],bpm:104}},
  {n:'Joseph Haydn',y:'1732–1809',p:550,f:'En su sinfonía «La sorpresa» metió un acordazo en medio de un pasaje suavecito. La leyenda dice que era para despertar a los que roncaban en primera fila.',j:'El primer jump scare de la historia. La alarma de tu celular le debe derechos de autor.',th:{t:'Sinfonía «La sorpresa»',iv:'3M hacia arriba',m:[[60,0.5],[60,0.5],[64,0.5],[64,0.5],[67,0.5],[67,0.5],[64,1],[65,0.5],[65,0.5],[62,0.5],[62,0.5],[59,0.5],[59,0.5],[55,1]],bpm:92}},
  {n:'Claude Debussy',y:'1862–1918',p:850,f:'En la Exposición de París de 1889 escuchó un gamelán de Java y quedó tan volado que nunca más compuso igual.',j:'Moraleja: escucha cosas raras. Sí, eso incluye la playlist de tu primo.',th:{t:'Claro de luna',iv:'abre con una 3m sonando junta'}},
- {n:'Piotr Chaikovski',y:'1840–1893',p:1200,f:'La Obertura 1812 lleva cañones en la partitura. Cañones. Como instrumento.',j:'Y tú reclamando porque el vecino pone reguetón a las tres de la tarde.',th:{t:'El lago de los cisnes',iv:'5J hacia abajo',m:[[78,2],[71,0.5],[73,0.5],[74,0.5],[76,0.5],[78,1.5],[74,0.5],[78,1.5],[74,0.5],[78,1.5],[71,0.5],[74,0.5],[71,0.5],[67,0.5],[74,0.5],[71,2]],bpm:100}},
- {n:'Richard Wagner',y:'1813–1883',p:1600,f:'Mandó a construir su propio teatro y escondió a la orquesta en un foso tapado: se oye, pero no se ve.',j:'Inventó los audífonos. Versión edificio.',th:{t:'Marcha nupcial',iv:'4J hacia arriba',m:[[60,1],[65,0.75],[65,0.25],[65,2],[60,1],[67,0.75],[64,0.25],[65,2]],bpm:88}},
- {n:'Johannes Brahms',y:'1833–1897',p:2050,f:'En 1889 lo grabaron tocando el piano en un cilindro de cera de Edison. Se escucha pésimo: puro ruido con un señor al fondo.',j:'O sea, el primer audio de WhatsApp de la historia lo mandó Brahms.',th:{t:'Canción de cuna',iv:'3m hacia arriba',m:[[64,0.5],[64,0.5],[67,1.5],[64,0.5],[64,1],[67,2]],bpm:80}},
- {n:'Ígor Stravinski',y:'1882–1971',p:2550,f:'En el estreno de La consagración de la primavera el público armó tal escándalo que los bailarines no oían la orquesta. Cuentan que el coreógrafo les gritaba los tiempos parado arriba de una silla.',j:'Mosh pit en 1913. Y con ballet.'},
- {n:'Frédéric Chopin',y:'1810–1849',p:3100,f:'Tocaba tan suave que odiaba las salas grandes: dio apenas unos 30 conciertos públicos en toda su vida. Prefería los salones chicos, y ojalá a oscuras.',j:'El rey del «mejor juntémonos en mi casa».',th:{t:'Nocturno Op. 9 n.º 2',iv:'6M hacia arriba',m:[[70,0.5],[79,2.5],[77,0.5],[79,1],[77,0.5],[75,1.5]],bpm:88}},
- {n:'Gabriel Fauré',y:'1845–1924',p:3700,f:'De viejo empezó a oír todo chueco: los agudos le sonaban más graves y los graves más agudos. Igual siguió componiendo.',j:'Así que cuando confundas una sexta con una séptima, di que estás en tu etapa Fauré.'},
- {n:'Bedřich Smetana',y:'1824–1884',p:4350,f:'Se quedó sordo de golpe, con un pitido eterno en el oído. ¿Qué hizo? Lo metió en un cuarteto: un mi agudísimo que aparece de la nada.',j:'Convertir tu tinnitus en arte: eso es reciclar.',th:{t:'El Moldava',iv:'4J hacia arriba',m:[[71,0.5],[76,1],[78,0.5],[79,1],[81,0.5],[83,1],[83,0.5],[83,1.5]],bpm:120}},
- {n:'Olivier Messiaen',y:'1908–1992',p:5050,f:'Veía colores cuando escuchaba acordes y andaba por el campo con una libreta anotando cantos de pájaros de oído.',j:'Tú sufres con una cuarta justa. Él transcribía zorzales en tiempo real.'},
- {n:'Wolfgang A. Mozart',y:'1756–1791',p:5050,need:4,f:'A los 14 años escuchó en la Capilla Sixtina una obra secreta que estaba prohibido copiar. Llegó a la pieza y la escribió entera de memoria.',j:'El primer pirata de la música no usó internet: usó la oreja.',th:{t:'Pequeña serenata nocturna',iv:'4J hacia abajo',m:[[67,1],[null,0.5],[62,0.5],[67,1],[null,0.5],[62,0.5],[67,0.5],[62,0.5],[67,0.5],[71,0.5],[74,1]],bpm:138}},
- {n:'Johann S. Bach',y:'1685–1750',p:5050,need:5,f:'A los 20 años caminó 400 km para ir a escuchar a un organista. Pidió cuatro semanas de permiso y volvió a los cuatro meses.',j:'¿Tú caminarías 400 km para escuchar a Bad Bunny? Bach sí. Bueno, a Buxtehude.',th:{t:'Tocata y fuga en re menor',iv:'2M hacia abajo',m:[[81,0.25],[79,0.25],[81,2.5],[null,0.5],[79,0.25],[77,0.25],[76,0.25],[74,0.25],[73,1],[74,2.5]],bpm:76}},
- {n:'Ludwig van Beethoven',y:'1770–1827',p:5050,need:6,f:'En el estreno de la Novena estaba tan sordo que siguió dirigiendo cuando la música ya había terminado. Una cantante lo tuvo que dar vuelta para que viera al público aplaudiendo de pie.',j:'El más grande no escuchaba nada. Tú llegaste hasta acá escuchándolo todo. Ya no tienes excusa.',th:{t:'5ª sinfonía',iv:'3M hacia abajo',m:[[67,0.5],[67,0.5],[67,0.5],[63,4],[null,0.5],[65,0.5],[65,0.5],[65,0.5],[62,4]],bpm:168}}];
+ {n:'Frédéric Chopin',y:'1810–1849',p:1200,f:'Tocaba tan suave que odiaba las salas grandes: dio apenas unos 30 conciertos públicos en toda su vida. Prefería los salones chicos, y ojalá a oscuras.',j:'El rey del «mejor juntémonos en mi casa».',th:{t:'Nocturno Op. 9 n.º 2',iv:'6M hacia arriba',m:[[70,0.5],[79,2.5],[77,0.5],[79,1],[77,0.5],[75,1.5]],bpm:88}},
+ {n:'Piotr Chaikovski',y:'1840–1893',p:1600,f:'La Obertura 1812 lleva cañones en la partitura. Cañones. Como instrumento.',j:'Y tú reclamando porque el vecino pone reguetón a las tres de la tarde.',th:{t:'El lago de los cisnes',iv:'5J hacia abajo',m:[[78,2],[71,0.5],[73,0.5],[74,0.5],[76,0.5],[78,1.5],[74,0.5],[78,1.5],[74,0.5],[78,1.5],[71,0.5],[74,0.5],[71,0.5],[67,0.5],[74,0.5],[71,2]],bpm:100}},
+ {n:'Serguéi Rajmáninov',y:'1873–1943',p:2050,f:'Su primera sinfonía fue un desastre tan grande que pasó tres años sin poder componer. Lo sacó un médico que lo hipnotizaba a diario repitiéndole lo mismo: «Vas a escribir tu concierto. Va a ser excelente».',j:'De tanto oírlo, se lo creyó, y salió el Concierto n.º 2. Tu mamá tenía razón: a punta de repetir, entra. Esta app funciona igual.',th:{t:'Preludio en do sostenido menor',iv:'2m hacia abajo',m:[[57,2],[56,2],[49,4]],bpm:66}},
+ {n:'Richard Wagner',y:'1813–1883',p:2550,f:'Mandó a construir su propio teatro y escondió a la orquesta en un foso tapado: se oye, pero no se ve.',j:'Inventó los audífonos. Versión edificio.',th:{t:'Marcha nupcial',iv:'4J hacia arriba',m:[[60,1],[65,0.75],[65,0.25],[65,2],[60,1],[67,0.75],[64,0.25],[65,2]],bpm:88}},
+ {n:'Jean Sibelius',y:'1865–1957',p:3100,f:'Cuentan que en su casa de Ainola no dejó instalar agua potable: el ruido de las cañerías le iba a arruinar la música que oía en su cabeza. Vivió ahí más de cincuenta años.',j:'Medio siglo acarreando baldes por una melodía. Y tú no apagas ni las notificaciones para ensayar.',th:{t:'Finlandia',iv:'2M hacia abajo',m:[[72,1],[70,1],[72,1],[73,3],[72,1],[70,1],[72,1],[68,3]],bpm:84}},
+ {n:'Johannes Brahms',y:'1833–1897',p:3700,f:'En 1889 lo grabaron tocando el piano en un cilindro de cera de Edison. Se escucha pésimo: puro ruido con un señor al fondo.',j:'O sea, el primer audio de WhatsApp de la historia lo mandó Brahms.',th:{t:'Canción de cuna',iv:'3m hacia arriba',m:[[64,0.5],[64,0.5],[67,1.5],[64,0.5],[64,1],[67,2]],bpm:80}},
+ {n:'Ígor Stravinski',y:'1882–1971',p:4350,f:'En el estreno de La consagración de la primavera el público armó tal escándalo que los bailarines no oían la orquesta. Cuentan que el coreógrafo les gritaba los tiempos parado arriba de una silla.',j:'Mosh pit en 1913. Y con ballet.'},
+ {n:'Gabriel Fauré',y:'1845–1924',p:5050,f:'De viejo empezó a oír todo chueco: los agudos le sonaban más graves y los graves más agudos. Igual siguió componiendo.',j:'Así que cuando confundas una sexta con una séptima, di que estás en tu etapa Fauré.'},
+ {n:'Bedřich Smetana',y:'1824–1884',p:5800,f:'Se quedó sordo de golpe, con un pitido eterno en el oído. ¿Qué hizo? Lo metió en un cuarteto: un mi agudísimo que aparece de la nada.',j:'Convertir tu tinnitus en arte: eso es reciclar.',th:{t:'El Moldava',iv:'4J hacia arriba',m:[[71,0.5],[76,1],[78,0.5],[79,1],[81,0.5],[83,1],[83,0.5],[83,1.5]],bpm:120}},
+ {n:'Olivier Messiaen',y:'1908–1992',p:6600,f:'Veía colores cuando escuchaba acordes y andaba por el campo con una libreta anotando cantos de pájaros de oído.',j:'Tú sufres con una cuarta justa. Él transcribía zorzales en tiempo real.'},
+ {n:'Wolfgang A. Mozart',y:'1756–1791',p:6600,need:4,f:'A los 14 años escuchó en la Capilla Sixtina una obra secreta que estaba prohibido copiar. Llegó a la pieza y la escribió entera de memoria.',j:'El primer pirata de la música no usó internet: usó la oreja.',th:{t:'Pequeña serenata nocturna',iv:'4J hacia abajo',m:[[67,1],[null,0.5],[62,0.5],[67,1],[null,0.5],[62,0.5],[67,0.5],[62,0.5],[67,0.5],[71,0.5],[74,1]],bpm:138}},
+ {n:'Johann S. Bach',y:'1685–1750',p:6600,need:5,f:'A los 20 años caminó 400 km para ir a escuchar a un organista. Pidió cuatro semanas de permiso y volvió a los cuatro meses.',j:'¿Tú caminarías 400 km para escuchar a Bad Bunny? Bach sí. Bueno, a Buxtehude.',th:{t:'Tocata y fuga en re menor',iv:'2M hacia abajo',m:[[81,0.25],[79,0.25],[81,2.5],[null,0.5],[79,0.25],[77,0.25],[76,0.25],[74,0.25],[73,1],[74,2.5]],bpm:76}},
+ {n:'Ludwig van Beethoven',y:'1770–1827',p:6600,need:6,f:'En el estreno de la Novena estaba tan sordo que siguió dirigiendo cuando la música ya había terminado. Una cantante lo tuvo que dar vuelta para que viera al público aplaudiendo de pie.',j:'El más grande no escuchaba nada. Tú llegaste hasta acá escuchándolo todo. Ya no tienes excusa.',th:{t:'5ª sinfonía',iv:'3M hacia abajo',m:[[67,0.5],[67,0.5],[67,0.5],[63,4],[null,0.5],[65,0.5],[65,0.5],[65,0.5],[62,4]],bpm:168}}];
 
 /* instrumento de cada tema, en el orden de COMP (órgano y oboe no hay: van en flauta) */
-['piano','violin','violin',null,'flauta','voz','voz',null,'piano',null,'violin',null,'violin','flauta','chelo'].forEach((x,i)=>{if(COMP[i].th)COMP[i].th.i=x||'piano'});
+{const TI={'Antonio Vivaldi':'violin','Joseph Haydn':'violin','Piotr Chaikovski':'flauta','Richard Wagner':'voz','Johannes Brahms':'voz','Bedřich Smetana':'violin','Wolfgang A. Mozart':'violin','Johann S. Bach':'flauta','Ludwig van Beethoven':'chelo','Jean Sibelius':'flauta'};COMP.forEach(c=>{if(c.th)c.th.i=TI[c.n]||'piano'})}
 
 /* Teatros de la gira 1, en orden de concierto. cap = aforo aproximado, para contar boletos vendidos. */
 const VENUES=[
@@ -360,7 +366,7 @@ const titleIdx=b=>{let i=0;TITLES.forEach((t,k)=>{if(b>=t[0])i=k});return i};
 
 /* ---------- estado y guardado ---------- */
 const LS='oido.v1';
-function fresh(){return{v:1,updatedAt:0,points:0,rp:0,songNotes:{},diag:false,order:[1,2,3,4,5,6],passed:{},skills:{},conf:{asc:{},desc:{},harm:{}},ins:{},disc:[0,0],sing:[0,0],kb:[0,0],mic:[0,0],tonal:[0,0],nts:[0,0],ntp:0,auds:[],spd:{},gap:{},days:{},streak:{n:0,last:'',grace:''},best:0,songs:{},songIns:{},misses:[],tests:{},seen:0}}
+function fresh(){return{v:1,updatedAt:0,points:0,rp:0,songNotes:{},voice:[43,67],wdp:0,wide:[0,0],diag:false,order:[1,2,3,4,5,6],passed:{},skills:{},conf:{asc:{},desc:{},harm:{}},ins:{},disc:[0,0],sing:[0,0],kb:[0,0],mic:[0,0],tonal:[0,0],nts:[0,0],ntp:0,auds:[],spd:{},gap:{},days:{},streak:{n:0,last:'',grace:''},best:0,songs:{},songIns:{},misses:[],tests:{},seen:0}}
 function migrate(d){const s=Object.assign(fresh(),d||{});const f=fresh();
  for(const k of['passed','skills','ins','days','songs','songIns','songNotes','tests','spd','gap'])if(!s[k]||typeof s[k]!=='object')s[k]=f[k];
  if(!s.conf||typeof s.conf!=='object')s.conf=f.conf;for(const m of['asc','desc','harm'])if(!s.conf[m])s.conf[m]={};
@@ -370,6 +376,8 @@ function migrate(d){const s=Object.assign(fresh(),d||{});const f=fresh();
  /* puntos de ensayo: quien venía de la versión anterior recibe los de sus días ya practicados */
  if(d&&d.rp===undefined){let r=s.diagPts?50:0;Object.values(s.days).forEach(x=>{r+=(x.ok||0)*2+(x.goal?30:0)});s.rp=r}
  s.rp=+s.rp||0;
+ if(!Array.isArray(s.voice)||s.voice.length!==2||!(s.voice[1]-s.voice[0]>=12))s.voice=[43,67];
+ s.wdp=+s.wdp||0;if(!Array.isArray(s.wide))s.wide=[0,0];
  s.best=Math.max(+s.best||0,s.streak.n||0);
  s.points=calcPts(s);s.seen=Math.min(s.seen||0,unlockedFor(s));return s}
 function calcPts(s){return +s.rp||0}
@@ -381,8 +389,13 @@ const venueOf=L=>VENUES[Math.max(0,state.order.indexOf(L.id))%VENUES.length];
 function earIndex(st){st=st||state;let t=0;ALL.forEach(i=>['asc','desc','harm'].forEach(m=>{const k=st.skills[i+'-'+m];t+=k?+k.box||0:0}));return Math.round(100*t/180)}
 function ixTrend(){const now=earIndex(),ks=Object.keys(state.days).filter(k=>state.days[k].ix!=null).sort();if(!ks.length)return{now,d:null};
  const lim=addDays(-7);let ref=ks[0];for(const k of ks)if(k<=lim)ref=k;return{now,d:now-state.days[ref].ix,since:ref}}
-function portraits(){try{return JSON.parse(localStorage.getItem('td.portraits'))||{}}catch(e){return{}}}
-function setPortrait(i,data){const o=portraits();if(data)o[i]=data;else delete o[i];try{localStorage.setItem('td.portraits',JSON.stringify(o));return true}catch(e){return false}}
+/* Los retratos se guardan por nombre del compositor. Antes iban por posición: OLDN es ese orden antiguo, para no descolgar los ya subidos. */
+const OLDN=['Erik Satie','Antonio Vivaldi','Joseph Haydn','Claude Debussy','Piotr Chaikovski','Richard Wagner','Johannes Brahms','Ígor Stravinski','Frédéric Chopin','Gabriel Fauré','Bedřich Smetana','Olivier Messiaen','Wolfgang A. Mozart','Johann S. Bach','Ludwig van Beethoven'];
+function portraits(){try{let o=JSON.parse(localStorage.getItem('td.portraits2'));
+  if(!o){o={};const old=JSON.parse(localStorage.getItem('td.portraits'))||{};Object.keys(old).forEach(i=>{if(OLDN[i])o[OLDN[i]]=old[i]});
+   localStorage.removeItem('td.portraits');try{localStorage.setItem('td.portraits2',JSON.stringify(o))}catch(e){localStorage.setItem('td.portraits',JSON.stringify(old));return o}}
+  return o}catch(e){return{}}}
+function setPortrait(i,data){const o=portraits(),k=COMP[i].n;if(data)o[k]=data;else delete o[k];try{localStorage.setItem('td.portraits2',JSON.stringify(o));return true}catch(e){return false}}
 /* Dentro de una sesión los puntos quedan por cobrar y se pagan al terminarla; quien sale antes los pierde. now = pago inmediato (la función del día). */
 function addPts(n,now){if(S)S.pts=(S.pts||0)+n;if(S&&!now){S.pend=(S.pend||0)+n;return}state.rp=(+state.rp||0)+n;state.points=state.rp}
 function payPts(){if(S&&S.pend){state.rp=(+state.rp||0)+S.pend;S.pend=0}state.points=+state.rp||0}
@@ -451,7 +464,7 @@ async function playSeq(ins,ev){
   s.connect(g);s.start(t);s.stop(t+e.dur+rel+.04);live.push({s,g});end=Math.max(end,e.at+e.dur)});
  await new Promise(r=>setTimeout(r,(end+.12)*1000));
  return tok===playTok}
-function ivEv(q,off){off=off||0;const lo=q.root,hi=q.root+q.semi,sp=q.sp||1,gap=q.gap==null?.08:q.gap;
+function ivEv(q,off){off=off||0;const lo=q.root,hi=q.root+q.semi+12*(q.oct||0),sp=q.sp||1,gap=q.gap==null?.08:q.gap;
  /* juntas: primero suena sola la nota de abajo, como referencia, y después las dos. np = sin esa nota previa (segunda mitad de una comparación). */
  if(q.mode==='harm'){const d=Math.max(.45,1.6*sp),pre=q.np?0:harmPre(sp);return(pre?[{n:lo,at:off,dur:pre-.15,v:.8}]:[]).concat([{n:lo,at:off+pre,dur:d,v:.75},{n:hi,at:off+pre,dur:d,v:.75}])}
  const a=q.mode==='asc'?[lo,hi]:[hi,lo],d1=.7*sp;return[{n:a[0],at:off,dur:d1},{n:a[1],at:off+d1+gap,dur:Math.max(.4,1.15*sp)}]}
@@ -523,7 +536,12 @@ function others(f,n){ // preguntas fuera del foco: primero lo fallado en el últ
  while(out.length<n){const p=wpick(pool,pool.map(x=>weak(x[0],x[1])));out.push({semi:p[0],mode:p[1]})}
  return out}
 /* cantar: primera nota en registro cómodo y dentro del rango de todos los instrumentos usados */
-function singQ(semi,mode,ins){return{semi,mode,ins,root:mode==='asc'?50+rnd(8):60+rnd(8)-semi}}
+/* cantar: las dos notas caben en el rango de voz elegido en Ajustes, con dos semitonos de holgura si se puede */
+const VOICES=[['Bajo',40,64],['Barítono',43,67],['Tenor',48,72],['Contralto',53,77],['Mezzo',57,81],['Soprano',60,84]];
+const noteName=m=>NOTE[((m%12)+12)%12]+' '+(Math.floor(m/12)-1);
+function singQ(semi,mode,ins){let[lo,hi]=state.voice||[43,67];if(hi-lo-4>=semi){lo+=2;hi-=2}
+ const root=lo+rnd(Math.max(1,hi-semi-lo+1)),ok=['piano','voz','guitarra','chelo'].filter(i=>INS[i].lo<=root&&INS[i].hi>=root+semi);
+ if(ok.length&&!ok.includes(ins))ins=pick(ok);return{semi,mode,ins,root}}
 function buildLearn(L){
  const f=L.f,it=[];
  Object.entries(state.skills).filter(([k,s])=>s.r.length&&s.due&&s.due<=dayKey()).sort((a,b)=>a[1].box-b[1].box).slice(0,6)
@@ -532,7 +550,10 @@ function buildLearn(L){
  it.push({t:'expo',ph:'Escuchar sin responder',f});
  for(let i=0;i<6;i++){const mode=pickMode(f[0]),ins=pickIns(),I=INS[ins];let a,b;
   if(Math.random()<.25)a=b=pick(f);else{const s=shuffle(f);a=s[0];b=s[1]}
-  const v=pickVar(Math.min(stageOf(a,mode),stageOf(b,mode)));it.push({t:'disc',ph:'Comparar',a,b,mode,ins,sp:v.sp,sb:v.sb,gap:v.gap,gb:v.gb,root:I.lo+rnd(I.hi-Math.max(a,b)-I.lo+1)})}
+  const st=Math.min(stageOf(a,mode),stageOf(b,mode)),v=pickVar(st),span=I.hi-Math.max(a,b)-I.lo+1,root=I.lo+rnd(span);
+  /* desde el nivel 2 de ambas habilidades, cada intervalo parte de una nota distinta: ya no sirve comparar la nota de llegada */
+  let root2=null;if(st>=1){for(let k=0;k<20&&(root2==null||Math.abs(root2-root)<3);k++)root2=I.lo+rnd(span)}
+  it.push({t:'disc',ph:'Comparar',a,b,mode,ins,sp:v.sp,sb:v.sb,gap:v.gap,gb:v.gb,root,root2})}
  for(let i=0;i<4;i++){const semi=f[i%f.length],mode=i%2?'desc':'asc',ins=pick(['piano','voz','guitarra','chelo']);
   it.push({t:'sing',ph:'Cantar',q:singQ(semi,mode,ins)})}
  shuffle(['asc','desc','harm','asc']).forEach((mode,i)=>it.push({t:'kb',ph:'Tocar en el teclado',q:kbQ(f[i%f.length],mode)}));
@@ -544,7 +565,7 @@ function buildLearn(L){
  shuffle(free.concat(others(f,4))).forEach(x=>it.push({t:'id',ph:'Identificar libre',q:mkQ(x.semi,x.mode,x.ins),opts:ALL,hintOk:1,fixed:!!x.ins}));
  return it}
 /* teclado: la octava do4-do5 con sonido real; la primera nota va marcada */
-function kbQ(semi,mode){return{semi,mode,ins:pickIns(),root:60+rnd(12-semi+1),sb:'n',sp:1,gb:'c',gap:.08}}
+function kbQ(semi,mode){return{semi,mode,ins:pickIns(),root:60+rnd(12-semi+1),sb:'n',sp:1,gb:'c',gap:.08,np:1}}
 /* ensayo corto: solo repasos vencidos; si faltan, preguntas del nivel actual */
 function buildShort(L){const it=[];
  Object.entries(state.skills).filter(([k,s])=>s.r.length&&s.due&&s.due<=dayKey()).sort((a,b)=>a[1].box-b[1].box).slice(0,10)
@@ -564,7 +585,25 @@ const NAT=[0,2,4,5,7,9,11],CHR=[0,1,2,3,4,5,6,7,8,9,10,11];
 const NT=[{id:1,t:'Una nota: la, do o mi',set:[9,0,4],len:1},{id:2,t:'Una nota natural',set:NAT,len:1},{id:3,t:'Dos notas naturales',set:NAT,len:2},
  {id:4,t:'Tres notas naturales',set:NAT,len:3},{id:5,t:'Una nota, con teclas negras',set:CHR,len:1},{id:6,t:'Tres notas, con teclas negras',set:CHR,len:3}];
 function ntItem(lv,retry){const seq=[];while(seq.length<lv.len){const k=pick(lv.set);if(!seq.length||k!==seq[seq.length-1])seq.push(k)}
- return{t:'nt',ph:'Después del la',lv,seq,ins:pickIns(),retry:retry||0}}
+ const it={t:'nt',ph:'Después del la',lv,seq,ins:pickIns(),retry:retry||0};
+ /* gira 3: cada nota cae en cualquier octava que el instrumento alcance, y nunca todas en la central */
+ if(lv.wide){const I=INS[it.ins];it.ph='Notas por todo el registro';it.oc=seq.map(k=>{const o=[-2,-1,0,1,2].filter(x=>60+k+12*x>=I.lo&&60+k+12*x<=I.hi),far=o.filter(x=>x!==0);return pick(far.length?far:o)})}
+ return it}
+/* Gira 3: lo mismo que las dos anteriores, pero fuera de la octava. En los intervalos se responde el intervalo simple (sin las octavas);
+   en las notas, la tecla, suene en la octava que suene. kind: iv = intervalos, nt = notas, mix = mitad y mitad. */
+const WD=[{id:1,t:'Intervalos a más de una octava',kind:'iv',oct:[1],modes:['asc','desc']},
+ {id:2,t:'A más de una octava, también juntas',kind:'iv',oct:[1],modes:['asc','desc','harm']},
+ {id:3,t:'A una o dos octavas de distancia',kind:'iv',oct:[1,2],modes:['asc','desc','harm']},
+ {id:4,t:'Una nota natural en cualquier octava',kind:'nt',set:NAT,len:1,wide:1},
+ {id:5,t:'Una nota con teclas negras, en cualquier octava',kind:'nt',set:CHR,len:1,wide:1},
+ {id:6,t:'Gran final: intervalos y notas por todo el registro',kind:'mix',oct:[1,2],modes:['asc','desc','harm'],set:CHR,len:2,wide:1}];
+const CN={1:'9ª menor',2:'9ª mayor',3:'10ª menor',4:'10ª mayor',5:'11ª justa',6:'11ª aumentada',7:'12ª justa',8:'13ª menor',9:'13ª mayor',10:'14ª menor',11:'14ª mayor',12:'doble octava'};
+function wideQ(semi,mode,oct){const tot=semi+12*oct,pool=INS_IDS.filter(i=>INS[i].hi-INS[i].lo>=tot),ins=pickIns(pool.length?pool:['piano']),I=INS[ins];
+ return{semi,mode,oct,ins,root:I.lo+rnd(Math.max(1,I.hi-tot-I.lo+1)),sb:'n',sp:1,gb:'c',gap:.08,np:1}}
+function wideItem(lv,semi){const oct=pick(lv.oct);if(oct===2&&semi===12)semi=7;return{t:'id',ph:'Fuera de la octava',q:wideQ(semi,pick(lv.modes),oct),opts:ALL,fixed:1}}
+function buildWd(lv){const it=[{t:'wdintro',ph:'Gira 3 · Fuera de la octava',lv}],semis=shuffle(ALL);
+ for(let i=0;i<12;i++)it.push(lv.kind==='nt'||(lv.kind==='mix'&&i%2)?ntItem(lv):wideItem(lv,semis[i%12]));
+ return[it[0]].concat(shuffle(it.slice(1)))}
 function buildNt(lv){const it=[{t:'ntintro',ph:'Gira 2 · Notas',lv}];for(let i=0;i<12;i++)it.push(ntItem(lv));return it}
 function buildTest(L,first){
  const f=L.f,combos=[];f.forEach(s=>['asc','desc','harm'].forEach(m=>combos.push([s,m])));
@@ -589,11 +628,11 @@ function curtain(text,sub,hold,cb,fast){const el=$('#curtain');
  setTimeout(()=>{setTimeout(()=>{cb&&cb();el.classList.add('open');setTimeout(()=>{el.className=''},d)},hold)},d)}
 function startSession(kind,L,opt){opt=opt||{};const prem=kind==='test'&&!(state.tests[L.id]&&state.tests[L.id].tries);
  ensureCtx();preload();lastIns='';modeRun=['',0];spRun=['',0];gapRun=['',0];
- S={kind,L,premiere:prem,short:!!opt.short,tonal:!!opt.tonal,nt:opt.nt||null,items:kind==='diag'?buildDiag():kind==='test'?buildTest(L,prem):opt.nt?buildNt(opt.nt):opt.tonal?buildTonal():opt.short?buildShort(L):buildLearn(L),i:0,ok:0,n:0,pts:0,hints:0,t0:Date.now(),tick:Date.now(),log:[]};
+ S={kind,L,premiere:prem,short:!!opt.short,tonal:!!opt.tonal,nt:opt.nt||null,wd:opt.wd||null,items:kind==='diag'?buildDiag():kind==='test'?buildTest(L,prem):opt.wd?buildWd(opt.wd):opt.nt?buildNt(opt.nt):opt.tonal?buildTonal():opt.short?buildShort(L):buildLearn(L),i:0,ok:0,n:0,pts:0,hints:0,t0:Date.now(),tick:Date.now(),log:[]};
  const go=()=>{document.body.classList.add('in-session');document.body.classList.toggle('stage',kind!=='learn');document.body.classList.toggle('room',kind==='learn');document.body.dataset.venue=kind==='test'?String(state.order.indexOf(L.id)):'0';show()};
  if(kind==='test')curtain(L.t,(prem?'Noche de estreno':'Sales al escenario')+' · '+venueOf(L).n,prem?1300:900,go);
  else if(kind==='diag')curtain('Audición','36 intervalos',700,go);
- else curtain(opt.nt?'Gira 2':opt.short?'Ensayo corto':'Ensayo',L.t,220,go,true)}
+ else curtain(opt.wd?'Gira 3':opt.nt?'Gira 2':opt.short?'Ensayo corto':'Ensayo',L.t,220,go,true)}
 function addTime(){const now=Date.now(),d=Math.min(60,(now-S.tick)/1000);S.tick=now;const t=today(),was=t.sec;t.sec+=d;
  if(was<GOAL&&t.sec>=GOAL&&!t.goal){t.goal=1;S.goalHit=1;addPts(30,1)}}
 function next(){stopAll();addTime();S.i++;if(S.i>=S.items.length){finish();return}save();swap('fwd',show)}
@@ -607,7 +646,7 @@ function optBtns(opts,big){const cols=opts.length<=2?2:opts.length===3?3:4;
  return`<div class="opts c${cols}" id="opts">`+opts.map(s=>`<button class="opt" data-a="ans" data-v="${s}">${IV[s].c}${opts.length<=4?`<small>${IV[s].n}</small>`:''}</button>`).join('')+'</div>'}
 /* solo nombra lo que se sale de lo normal */
 const varTxt=q=>(q.sb&&q.sb!=='n'?', '+SPN[q.sb]:'')+(q.gb&&q.gb!=='c'&&q.mode!=='harm'?', '+GPN[q.gb]:'');
-function show(){const it=cur();S.warned=0;updateChrome();main.scrollTop=0;({id:showId,intro:showIntro,expo:showExpo,disc:showDisc,sing:showSing,kb:showKb,tintro:showTintro,nt:showNt,ntintro:showNtintro})[it.t](it)}
+function show(){const it=cur();S.warned=0;updateChrome();main.scrollTop=0;({id:showId,intro:showIntro,expo:showExpo,disc:showDisc,sing:showSing,kb:showKb,tintro:showTintro,nt:showNt,ntintro:showNtintro,wdintro:showWdintro})[it.t](it)}
 
 /* identificar */
 /* Últimas 8 respuestas de la sesión: si acierta casi todo sube una etapa de variación; si baja de 70 % quita una etapa
@@ -618,15 +657,15 @@ function showId(it){it.st='ask';it.hint=false;it.ready=0;
  if(learn&&!it.fixed){const adj=sessionAdj(),st=Math.max(0,Math.min(3,stageOf(it.q.semi,it.q.mode)+adj));let ins=null;
   if(adj<0&&S.insRun&&S.insRun[1]<4){ins=S.insRun[0];S.insRun[1]++}
   it.q=mkQ(it.q.semi,it.q.mode,ins,st);if(!ins)S.insRun=[it.q.ins,1];S.adj=adj}
- main.innerHTML=sHead(it.ph)+`<p class="q">${it.q.mode==='harm'&&it.q.np?'La nota de referencia es la de abajo. ¿Qué intervalo es?':'¿Qué intervalo es?'}</p>${playBtn('Escuchar')}<p class="insl">${it.tonal?'Cadencia en piano, intervalo en '+INS[it.q.ins].n.toLowerCase():'Toca para escuchar de nuevo · '+INS[it.q.ins].n+varTxt(it.q)+(it.q.mode!=='harm'?'':it.q.np?' · suenan juntas, sin nota previa':' · primero la nota de abajo sola, después las dos juntas')}</p>${it.tonal?'<button class="mini" data-a="again" style="align-self:center">Repetir solo el intervalo</button>':''}${optBtns(it.opts)}<div id="fb"></div>`+
+ main.innerHTML=sHead(it.ph)+`<p class="q">${(it.q.mode==='harm'&&it.q.np?'La nota de referencia es la de abajo. ':'')+(it.q.oct?'¿Qué intervalo es, sin contar las octavas?':'¿Qué intervalo es?')}</p>${playBtn('Escuchar')}<p class="insl">${it.tonal?'Cadencia en piano, intervalo en '+INS[it.q.ins].n.toLowerCase():'Toca para escuchar de nuevo · '+INS[it.q.ins].n+varTxt(it.q)+(it.q.mode!=='harm'?'':it.q.np?' · suenan juntas, sin nota previa':' · primero la nota de abajo sola, después las dos juntas')+(it.q.oct?' · a más de una octava':'')}</p>${it.tonal?'<button class="mini" data-a="again" style="align-self:center">Repetir solo el intervalo</button>':''}${optBtns(it.opts)}<div id="fb"></div>`+
   (learn&&it.hintOk?`<button class="mini" data-a="hint" id="hintBtn" style="align-self:center">Pista: comparar con mis canciones</button>`:'')+
   (!learn?`<p class="muted" style="text-align:center">${S.kind==='test'?'Sin pistas. Cambian la velocidad y los silencios. El veredicto llega cuando se llena la sala.':'Responde por instinto. No hay respuestas malas: es para medir.'}</p>`:'');
  playCur()}
 async function playCur(){const it=cur();if(!it)return;setPlaying(1);let done=false;
  if(it.t==='id'){done=await playSeq(it.q.ins,it.tonal?cadEv(it.tonal.T).concat(ivEv(it.q,CADLEN)):ivEv(it.q));if(done&&!it.ready&&cur()===it)it.ready=performance.now()}
  else if(it.t==='kb'){done=await playSeq(it.q.ins,ivEv(it.q))}
- else if(it.t==='nt'){done=await playSeq(it.ins,[{n:69,at:0,dur:1.2,ins:'violin'}].concat(it.seq.map((k,i)=>({n:60+k,at:1.75+i*.8,dur:.7}))))}
- else if(it.t==='disc'){const A={semi:it.a,mode:it.mode,ins:it.ins,root:it.root,sp:it.sp,gap:it.gap},B={semi:it.b,mode:it.mode,ins:it.ins,root:it.root,sp:it.sp,gap:it.gap,np:1};
+ else if(it.t==='nt'){done=await playSeq(it.ins,[{n:69,at:0,dur:1.2,ins:'violin'}].concat(it.seq.map((k,i)=>({n:60+k+12*(it.oc?it.oc[i]:0),at:1.75+i*.8,dur:.7}))))}
+ else if(it.t==='disc'){const A={semi:it.a,mode:it.mode,ins:it.ins,root:it.root,sp:it.sp,gap:it.gap,np:1},B={semi:it.b,mode:it.mode,ins:it.ins,root:it.root2==null?it.root:it.root2,sp:it.sp,gap:it.gap,np:1};
   done=await playSeq(it.ins,ivEv(A).concat(ivEv(B,ivLen(A)+.7)))}
  else if(it.t==='sing'){const q=it.q,first=q.mode==='asc'?q.root:q.root+q.semi;done=await playSeq(q.ins,[{n:first,at:0,dur:1.6}])}
  if(cur()===it)setPlaying(0)}
@@ -640,8 +679,8 @@ function requeue(item,lo,hi){const pos=Math.min(S.items.length,S.i+lo+rnd(hi-lo+
  S.items.splice(pos,0,item)}
 function ansId(v){const it=cur();if(!it||it.t!=='id'||it.st!=='ask')return;
  const a=+v,ms=it.ready?performance.now()-it.ready:0,learn=S.kind==='learn';
- const ok=record(it.q,a,ms,it.hint,learn&&!it.tonal,!!it.tonal);if(it.tonal){state.tonal[0]++;if(ok)state.tonal[1]++}
- const deg=it.tonal?` Eran los grados ${it.tonal.a} y ${it.tonal.b} de la escala.`:'';
+ const ctx_=!!(it.tonal||it.q.oct),ok=record(it.q,a,ms,it.hint,learn&&!ctx_,ctx_);if(it.tonal){state.tonal[0]++;if(ok)state.tonal[1]++}if(it.q.oct){state.wide[0]++;if(ok)state.wide[1]++}
+ const deg=it.tonal?` Eran los grados ${it.tonal.a} y ${it.tonal.b} de la escala.`:it.q.oct?` Sonó una ${IV[it.q.semi].c} más ${it.q.oct===1?'una octava: una '+CN[it.q.semi]:'dos octavas'}.`:'';
  S.n++;if(ok)S.ok++;S.log.push({q:it.q,a,ok,hint:it.hint});
  if(!learn){next();return}
  it.st='done';it.ans=a;if(ok)addPts(it.hint?1:2);
@@ -651,8 +690,8 @@ function ansId(v){const it=cur();if(!it||it.t!=='id'||it.st!=='ask')return;
  if(ok)h=`<div class="fb good"><b class="t">Correcto: ${IV[a].c}</b><span>${IV[a].n}, ${MODES[it.q.mode]}, en ${INS[it.q.ins].n.toLowerCase()}${varTxt(it.q)}.${deg} +${it.hint?1:2}: van ${S.pend||0} puntos por cobrar al terminar.</span></div>`;
  else{h=`<div class="fb bad"><b class="t">Era ${IV[it.q.semi].c}</b><span>Respondiste ${IV[a].c}. ${esc(pairText(it.q.semi,a))}${deg}</span>
   <div class="row"><button class="mini" data-a="cmp">Comparar: la tuya y la correcta</button><button class="mini" data-a="again">Oír la correcta</button></div>${songRowFor(it.q.semi,it.q.mode)}
-  <span class="muted">Cántala una vez antes de seguir. Va a volver más adelante, sin aviso.</span></div>`;
-  if((it.retry||0)<2)requeue(it.tonal?{t:'id',ph:it.ph,q:it.q,opts:it.opts,fixed:1,tonal:it.tonal,retry:(it.retry||0)+1}:{t:'id',ph:it.ph,q:mkQ(it.q.semi,it.q.mode),opts:it.opts,hintOk:it.hintOk,retry:(it.retry||0)+1},3,9)}
+  <span class="muted">${it.q.oct?'':'Cántala una vez antes de seguir. '}Va a volver más adelante, sin aviso.</span></div>`;
+  if((it.retry||0)<2)requeue(it.tonal?{t:'id',ph:it.ph,q:it.q,opts:it.opts,fixed:1,tonal:it.tonal,retry:(it.retry||0)+1}:it.q.oct?{t:'id',ph:it.ph,q:wideQ(it.q.semi,it.q.mode,it.q.oct),opts:it.opts,fixed:1,retry:(it.retry||0)+1}:{t:'id',ph:it.ph,q:mkQ(it.q.semi,it.q.mode),opts:it.opts,hintOk:it.hintOk,retry:(it.retry||0)+1},3,9)}
  $('#fb').innerHTML=h+`<button class="btn" data-a="next" style="margin-top:12px">Continuar</button>`;
  $('.cnt').textContent=(S.i+1)+'/'+S.items.length;save()}
 /* fila con la canción de referencia de un intervalo, para las correcciones */
@@ -701,7 +740,7 @@ function kbHtml(first,cls,act,hl,seven){hl=hl||[];const W=seven?KW.slice(0,7):KW
  const at=k=>(act?` data-a="${act}" data-v="${k}" aria-label="Tecla ${NOTE[k%12]}"`:' tabindex="-1" aria-hidden="true"'),c=k=>(k===first?' first':'')+(hl.includes(k)?' hl':'');
  return`<div class="kbd${cls?' '+cls:''}"${act?' id="kbd"':''}>`+W.map(k=>`<button class="w${c(k)}"${at(k)}>${seven?`<span class="kn">${NOTE[k]}</span>`:''}</button>`).join('')+B.map(([k,l])=>`<button class="b${c(k)}" style="left:${l-bw/2}%;width:${bw}%"${at(k)}></button>`).join('')+'</div>'}
 function showKb(it){it.st='ask';const q=it.q,first=(q.mode==='desc'?q.root+q.semi:q.root)-60;
- main.innerHTML=sHead(it.ph)+`<p class="q">${q.mode==='harm'?'Suena la nota de abajo y después las dos juntas. La de abajo está marcada: toca la otra':'Suenan dos notas. La primera está marcada: toca la segunda'}</p>${playBtn('Escuchar')}<p class="insl">Toca para escuchar de nuevo · ${INS[q.ins].n}</p>${kbHtml(first,'','kkey')}<div id="fb"></div>`;
+ main.innerHTML=sHead(it.ph)+`<p class="q">${q.mode==='harm'?'Suenan dos notas juntas. La de abajo está marcada: toca la otra':'Suenan dos notas. La primera está marcada: toca la segunda'}</p>${playBtn('Escuchar')}<p class="insl">Toca para escuchar de nuevo · ${INS[q.ins].n}</p>${kbHtml(first,'','kkey')}<div id="fb"></div>`;
  playCur()}
 function ansKb(v){const it=cur();if(!it||it.t!=='kb'||it.st!=='ask')return;it.st='done';
  const q=it.q,k=+v,first=(q.mode==='desc'?q.root+q.semi:q.root)-60,target=(q.mode==='desc'?q.root:q.root+q.semi)-60,ok=k===target,d=Math.abs(k-first);
@@ -710,11 +749,14 @@ function ansKb(v){const it=cur();if(!it||it.t!=='kb'||it.st!=='ask')return;it.st
  playSeq(q.ins,[{n:60+k,at:0,dur:.9}]);
  if(!ok&&!it.retry)requeue({t:'kb',ph:'Tocar en el teclado',q:kbQ(q.semi,q.mode),retry:1},3,8);
  $('#fb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b class="t">${ok?'Esa era':'Era la tecla verde'}</b><span>${IV[q.semi].c}, ${IV[q.semi].n.toLowerCase()}, ${MODES[q.mode]}: ${q.semi} ${q.semi===1?'semitono':'semitonos'} en el teclado.${ok?'':d?` Tocaste una ${IV[Math.min(d,12)].c}.`:' Tocaste la misma nota.'}</span>${ok?'':'<div class="row"><button class="mini" data-a="kcmp">Comparar: lo que tocaste y lo correcto</button><button class="mini" data-a="again">Oír el intervalo</button></div>'+songRowFor(q.semi,q.mode)}</div><button class="btn" data-a="next" style="margin-top:12px">Continuar</button>`;it.tap=k;save()}
+function showWdintro(it){const k=it.lv.kind;
+ main.innerHTML=sHead(it.ph)+`<p class="q">${esc(it.lv.t)}</p>${k!=='nt'?`<p>Hasta ahora las dos notas vivían dentro de una octava. Aquí se separan: una tercera mayor puede sonar una o dos octavas más abierta. Tu respuesta es el intervalo de siempre, sin contar las octavas: do grave y mi agudísimo siguen siendo una tercera mayor.</p>`:''}${k!=='iv'?`<p>Después del la del violín, ${it.lv.len===1?'la nota puede':'las notas pueden'} sonar en cualquier octava: muy grave o muy aguda. Tú ${it.lv.len===1?'la tocas':'las tocas en orden'} en el teclado de siempre, que tiene una sola octava: importa qué nota es, no qué tan lejos está.</p>`:''}<p class="muted">Son 12 preguntas. Para abrir el concierto siguiente necesitas 90 % de aciertos en un ensayo.</p>
+  <button class="btn ghost" data-a="wdemo">Oír un ejemplo: la misma tercera, cada vez más abierta</button><button class="btn" data-a="next">Empezar</button>`}
 function showNtintro(it){const n=it.lv.len;
  main.innerHTML=sHead(it.ph)+`<p class="q">${esc(it.lv.t)}</p><p>Antes de un concierto, la orquesta afina con un la. Aquí también: primero suena el la del violín y después ${n===1?'una nota':n+' notas'}. Tú ${n===1?'la tocas':'las tocas en orden'} en el teclado.</p><p class="muted">El la queda marcado en dorado. Para abrir el nivel siguiente necesitas 90 % de aciertos en un ensayo.</p>
   <button class="btn ghost" data-a="la">Oír el la</button><button class="btn" data-a="next">Empezar</button>`}
 function showNt(it){it.st='ask';it.got=[];const n=it.lv.len;
- main.innerHTML=sHead(it.ph)+`<p class="q">${n===1?'Suena el la y después una nota. ¿Cuál es?':`Suena el la y después ${n} notas. Tócalas en orden`}</p>${playBtn('Escuchar')}<p class="insl">La en violín, ${n===1?'la nota':'las notas'} en ${INS[it.ins].n.toLowerCase()}</p>${kbHtml(-1,'','nkey',[9],true)}<p class="insl" id="ntGot">&nbsp;</p><div id="fb"></div>`;
+ main.innerHTML=sHead(it.ph)+`<p class="q">${n===1?'Suena el la y después una nota'+(it.oc?', en cualquier octava':'')+'. ¿Cuál es?':`Suena el la y después ${n} notas${it.oc?', cada una en cualquier octava':''}. Tócalas en orden`}</p>${playBtn('Escuchar')}<p class="insl">La en violín, ${n===1?'la nota':'las notas'} en ${INS[it.ins].n.toLowerCase()}</p>${kbHtml(-1,'','nkey',[9],true)}<p class="insl" id="ntGot">&nbsp;</p><div id="fb"></div>`;
  playCur()}
 function ansNt(v){const it=cur();if(!it||it.t!=='nt'||it.st!=='ask')return;const k=+v;it.got.push(k);playSeq(it.ins,[{n:60+k,at:0,dur:.6}]);
  const names=a=>a.map(x=>NOTE[x]).join(' – '),g=$('#ntGot');if(g)g.textContent='Tocaste: '+names(it.got);
@@ -723,14 +765,14 @@ function ansNt(v){const it=cur();if(!it||it.t!=='nt'||it.st!=='ask')return;const
  const kb=$('#kbd');kb.classList.add('locked');kb.querySelectorAll('button').forEach(b=>{const x=+b.dataset.v,pos=it.seq.map((q,i)=>q===x?i+1:0).filter(Boolean);b.classList.remove('hl');
   if(pos.length){b.classList.add('ok');if(it.seq.length>1)b.dataset.o=pos.join('·')}else if(it.got.includes(x))b.classList.add('no')});
  if(!ok&&!it.retry)requeue(ntItem(it.lv,1),3,7);
- $('#fb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b class="t">${ok?'Afinadísimo':'Casi'}</b><span>${it.seq.length>1?'Eran':'Era'}: ${names(it.seq)}.${ok?'':' Tocaste: '+names(it.got)+'.'}</span>${ok?'':'<button class="mini" data-a="play">Oír de nuevo</button>'}</div><button class="btn" data-a="next" style="margin-top:12px">Continuar</button>`;save()}
+ $('#fb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b class="t">${ok?'Afinadísimo':'Casi'}</b><span>${it.seq.length>1?'Eran':'Era'}: ${it.oc?it.seq.map((x,i)=>noteName(60+x+12*it.oc[i])).join(' – '):names(it.seq)}.${ok?'':' Tocaste: '+names(it.got)+'.'}${it.oc?' El número es la octava; el la de afinación es el la 4.':''}</span>${ok?'':'<button class="mini" data-a="play">Oír de nuevo</button>'}</div><button class="btn" data-a="next" style="margin-top:12px">Continuar</button>`;save()}
 function showTintro(it){
  main.innerHTML=sHead(it.ph)+`<p class="q">Intervalos dentro de una tonalidad</p><p>Primero suena una cadencia: cuatro acordes que le dicen a tu oído dónde está la casa. Después suenan dos notas de esa escala y tú dices qué intervalo forman.</p><p>El mismo intervalo se siente distinto según dónde cae: una tercera mayor desde el grado 1 descansa; desde el grado 5 pide resolver. Al responder vas a ver qué grados eran.</p>
   <button class="btn ghost" data-a="cad">Oír una cadencia de ejemplo</button><button class="btn" data-a="next">Empezar</button>`}
 
 /* comparar */
 function showDisc(it){it.st='ask';
- main.innerHTML=sHead(it.ph)+`<p class="q">Suenan dos intervalos. ¿Cuál es más grande?</p>${playBtn('Escuchar')}<p class="insl">${INS[it.ins].n}, ${MODES[it.mode]}${varTxt(it)}</p>
+ main.innerHTML=sHead(it.ph)+`<p class="q">Suenan dos intervalos. ¿Cuál es más grande?</p>${playBtn('Escuchar')}<p class="insl">${INS[it.ins].n}, ${MODES[it.mode]}${varTxt(it)}${it.root2!=null?' · cada uno parte de una nota distinta':''}</p>
   <div class="opts c1" id="opts"><button class="opt" data-a="dans" data-v="1">El primero</button><button class="opt" data-a="dans" data-v="2">El segundo</button><button class="opt" data-a="dans" data-v="0">Son iguales</button></div><div id="fb"></div>`;
  playCur()}
 function ansDisc(v){const it=cur();if(!it||it.t!=='disc'||it.st!=='ask')return;it.st='done';
@@ -800,13 +842,14 @@ function shelf(){const cell=(icon,cls,title,sub)=>`<div class="tro ${cls}">${ico
  let h=`<section class="card"><h2>Vitrina de premios</h2><p class="muted">Cada ovación en el escenario deja un premio aquí: Premio Pulsar con 18 de 20, Gaviota de Oro con 19 y Grammy con 20. Queda el mejor de cada concierto.</p><div class="shelf">`;
  state.order.forEach(id=>{const L=lvl(id),t=state.tests[id],a=state.passed[id]?Math.max(1,awardOf(t?t.best:18)):0;h+=cell(ICO[AWI[a]],a?'a'+a:'empty',a?AWN[a]:'Vacío',esc(L.t)+(a&&t&&t.prem?', en el estreno':''))});
  h+=`</div><div class="shelf">`+NT.map(l=>{const a=(state.ntp||0)>=l.id;return cell(ICO.cup,a?'a3':'empty',a?'Globo de Oro':'Vacío','Gira 2, concierto '+l.id)}).join('')+`</div>`;
+ h+=`<div class="shelf">`+WD.map(l=>{const a=(state.wdp||0)>=l.id;return cell(ICO.cup2,a?'a3':'empty',a?'Óscar':'Vacío','Gira 3, concierto '+l.id)}).join('')+`</div>`;
  const all=ovations(state)===6;return h+`<div class="shelf one">`+cell(ICO.star,all?'a3':'empty',all?'Nobel de la Escucha':'Vacío','Las seis ovaciones de la gira 1')+`</div></section>`}
 function loadPortrait(file,i){const r=new FileReader();r.onload=()=>{const im=new Image();
   im.onload=()=>{const W=186,H=228,c=document.createElement('canvas');c.width=W;c.height=H;const k=Math.max(W/im.width,H/im.height),w=im.width*k,h=im.height*k;
    c.getContext('2d').drawImage(im,(W-w)/2,(H-h)*.3,w,h);const ok=setPortrait(i,c.toDataURL('image/jpeg',.82));render();
    if(!ok){const m=$('#picMsg');if(m)m.textContent='No quedó guardado: este dispositivo no tiene espacio para más retratos.'}};
   im.onerror=()=>{const m=$('#picMsg');if(m)m.textContent='Ese archivo no se pudo leer como imagen.'};im.src=r.result};r.readAsDataURL(file)}
-function compCard(c,i,open){const w=c.n.split(' '),ini=w[0][0]+w[w.length-1][0],pic=open?portraits()[i]:null;
+function compCard(c,i,open){const w=c.n.split(' '),ini=w[0][0]+w[w.length-1][0],pic=open?portraits()[c.n]:null;
  if(!open)return`<section class="card"><div class="comp lock"><div class="medal">?</div><div class="body"><h3>Marco vacío n.º ${i+1}</h3><p class="muted">${c.need?`Se gana con ${c.need} ovaciones en la gira 1, después de colgar los anteriores. Llevas ${ovations(state)}.`:`Se desbloquea con ${fmtN(c.p)} puntos de ensayo. Te faltan ${fmtN(Math.max(0,c.p-state.points))}.`}</p></div></div></section>`;
  return`<section class="card"><div class="comp"><div class="medal${pic?' pic':''}">${pic?`<img alt="Retrato de ${esc(c.n)}" src="${pic}">`:ini}</div><div class="body"><h2>${esc(c.n)}</h2><p class="muted">${c.y}</p><p>${esc(c.f)}</p><p class="punch">${esc(c.j)}</p>`+
   (c.th?`<div class="songrow"><span>${esc(c.th.t)}: ${esc(c.th.iv)}</span>${c.th.m?`<button class="mini" data-a="theme" data-v="${i}">Oír</button>`:''}</div>`:'')+`<div class="row"><label class="mini" for="pic-${i}">${pic?'Cambiar retrato':'Poner retrato'}<input class="vh" id="pic-${i}" type="file" accept="image/*" data-pic="${i}"></label>${pic?`<button class="mini" data-a="picdel" data-v="${i}">Quitar</button>`:''}</div></div></div></section>`}
@@ -827,7 +870,9 @@ function finish(){
  else if(kind==='learn'){addPts(S.short?8:20);const tm=topMisses(log,3),idn=log.length,noh=log.filter(x=>!x.hint).length,[r,tot]=readiness(L);let verdict='';
   if(S.nt){const p=S.n>0&&S.ok/S.n>=.9;if(p){state.ntp=Math.max(state.ntp||0,S.nt.id);pass_=true}
    verdict=`<p>${p?(S.nt.id<NT.length?'Ovación: se abre el nivel siguiente de la gira.':'Ovación: completaste la gira de notas.'):'Para abrir el nivel siguiente necesitas 90 % de aciertos en un ensayo. Mañana sale.'}</p>`}
-  h=`<p class="phase">${S.nt?'Gira 2 · ensayo terminado':S.short?'Ensayo corto terminado':'Ensayo terminado'}</p><h1>${esc(L.t)}</h1>${verdict}
+  if(S.wd){const p=S.n>0&&S.ok/S.n>=.9;if(p){state.wdp=Math.max(state.wdp||0,S.wd.id);pass_=true}
+   verdict=`<p>${p?(S.wd.id<WD.length?'Ovación: se abre el concierto siguiente de la gira.':'Ovación: completaste la gira fuera de la octava.'):'Para abrir el concierto siguiente necesitas 90 % de aciertos en un ensayo. Mañana sale.'}</p>`}
+  h=`<p class="phase">${S.wd?'Gira 3 · ensayo terminado':S.nt?'Gira 2 · ensayo terminado':S.short?'Ensayo corto terminado':'Ensayo terminado'}</p><h1>${esc(L.t)}</h1>${verdict}
    <div class="tiles"><div class="tile"><b>${S.ok}/${S.n}</b><span>aciertos</span></div><div class="tile"><b>+${S.pts||0}</b><span>puntos cobrados</span></div><div class="tile"><b>${idn?pct(noh,idn)+'%':'–'}</b><span>sin pista</span></div><div class="tile"><b>${Math.max(1,Math.round((Date.now()-S.t0)/60000))} min</b><span>de práctica</span></div></div>`;
   if(idn)h+=`<section class="card"><h2>Lo que más te costó</h2>${tm.length?tm.map(x=>`<div class="songrow"><span>Sonó ${IV[x.t].c}, respondiste ${IV[x.a].c}</span><span class="pill">${x.c} ${x.c===1?'vez':'veces'}</span></div>`).join('')+(L.id?'<p class="muted">Mañana parten en el calentamiento.</p>':''):'<p>Ningún error al identificar. Impecable.</p>'}${L.id&&!S.short?`<p class="muted">Al identificar acertaste ${pct(log.filter(x=>x.ok).length,idn)} %. La app ajusta velocidad, silencios e instrumentos para dejarte cerca de 85 %: ni tan fácil que no aprendas, ni tan difícil que adivines.</p>`:''}</section>`;
   if(L.id)h+=`<section class="card"><h2>Camino al escenario</h2><div class="bar good"><span style="width:${pct(r,tot)}%"></span></div><p class="muted">${r} de ${tot} habilidades dominadas. Dominar pide 90 % en las últimas 20, sin pista, en 3 días y 3 instrumentos. La rapidez no cuenta. En el escenario no se ganan puntos: se ganan premios.</p></section>`}
@@ -852,12 +897,13 @@ const fmtDay=k=>new Date(k+'T12:00').toLocaleDateString('es-CL',{day:'numeric',m
 /* ---------- inicio: giras → conciertos → vista del concierto ---------- */
 let route={v:'tours'};
 const TOURS={1:{t:'Gira 1 · Intervalos',d:'Seis conciertos, uno por cada par de intervalos que se confunden. En cada uno ensayas y, cuando estás listo, sales al escenario.'},
+ 3:{t:'Gira 3 · Fuera de la octava',d:'Todo lo de las giras anteriores, pero las notas se separan una o dos octavas y hay que deducirlas igual. Cada concierto se abre al lograr 90 % en un ensayo del anterior.'},
  2:{t:'Gira 2 · Notas',d:'La orquesta afina en la; después suenan notas y tú las tocas en el teclado. Cada concierto se abre al lograr 90 % en un ensayo del anterior.'}};
 function rowBtn(act,attrs,n,title,sub,pill,open,cls){const tag=open?'button':'div';
  return`<${tag} class="lv rowb ${cls||''}"${open?` data-a="${act}"${attrs}`:''}><span class="n">${n}</span><span class="t">${title}${sub?`<small>${sub}</small>`:''}</span>${pill||''}${open?'<span class="chev" aria-hidden="true">›</span>':''}</${tag}>`}
 const holdNow=()=>sync==='wait'&&!state.updatedAt;
 function vTours(){
- const t=today(),hold=holdNow(),dis=hold?' disabled':'',np=LEVELS.filter(l=>state.passed[l.id]).length,ntp=state.ntp||0;
+ const t=today(),hold=holdNow(),dis=hold?' disabled':'',np=LEVELS.filter(l=>state.passed[l.id]).length,ntp=state.ntp||0,wdp=state.wdp||0;
  let h=`<section class="card"><div class="row sb"><h2>Función de hoy</h2><span class="num">${Math.floor(t.sec/60)} / 15 min</span></div><div class="bar big"><span style="width:${Math.min(100,t.sec/GOAL*100)}%"></span></div><p class="muted">${t.sec>=GOAL?'Función cumplida.':'Un ensayo dura cerca de 15 minutos.'}</p></section>`;
  {const ti=titleIdx(state.best||0),nx=TITLES[ti+1];h+=`<section class="card"><div class="row sb"><h2>${esc(TITLES[ti][1])}</h2><span class="pill">Tu título</span></div><p class="muted">Racha de ${streakNow()} ${streakNow()===1?'día':'días'}; tu mejor racha es de ${state.best||0}.${nx?` El próximo título llega a los ${nx[0]} días seguidos.`:' No queda título por ganar.'}</p></section>`}
  {const x=ixTrend();h+=`<section class="card"><div class="row sb"><h2>Índice de oído</h2><span class="num">${x.now} / 100</span></div><div class="bar good"><span style="width:${x.now}%"></span></div><p class="muted">${x.d==null?'Sube cuando aciertas sin pista en días distintos y baja cuando fallas.':x.d>0?`Subió ${x.d} ${x.d===1?'punto':'puntos'} desde el ${fmtDay(x.since)}.`:x.d<0?`Bajó ${-x.d} ${x.d===-1?'punto':'puntos'} desde el ${fmtDay(x.since)}: toca repasar.`:`Igual que el ${fmtDay(x.since)}.`}</p></section>`}
@@ -870,7 +916,8 @@ function vTours(){
  h+=`<section class="card"><h2>Giras</h2><div class="path">`+
   rowBtn('tour',' data-v="1"',1,'Intervalos','Seis conciertos por pares que se confunden',`<span class="pill${np===6?' ok':''}">${np} de 6</span>`,true,np===6?'done':'cur')+
   rowBtn('tour',' data-v="2"',2,'Notas','Después del la, en el teclado',`<span class="pill${ntp===6?' ok':''}">${ntp} de 6</span>`,true,ntp===6?'done':'open')+
-  rowBtn('','',3,'Acordes','','<span class="pill">Próximamente</span>',false,'lock')+`</div></section>`;
+  rowBtn('tour',' data-v="3"',3,'Fuera de la octava','Intervalos y notas a una o dos octavas',`<span class="pill${wdp===6?' ok':''}">${wdp} de 6</span>`,true,wdp===6?'done':'open')+
+  rowBtn('','',4,'Acordes','','<span class="pill">Próximamente</span>',false,'lock')+`</div></section>`;
  const un=unlockedN(),nx=COMP[un];
  if(nx){const np=LEVELS.filter(l=>state.passed[l.id]).length;
   if(nx.need&&state.points>=nx.p)h+=`<section class="card"><div class="row sb"><h2>Próximo retrato: por ovaciones</h2><span class="num">${np} / ${nx.need}</span></div><div class="bar brassb"><span style="width:${pct(np,nx.need)}%"></span></div><p class="muted">Llevas ${un} de ${COMP.length} retratos. Los tres últimos no se compran con puntos: se ganan con ovaciones en el escenario, y el más grande pide las seis.</p></section>`;
@@ -885,6 +932,8 @@ function vTour(){const T=route.tour,dis=holdNow()?' disabled':'';
   h+=`<section class="card"><h2>Conciertos</h2><div class="path">`+state.order.map((id,i)=>{const L=lvl(id),done=state.passed[id],c=id===curId;
    return rowBtn('open',` data-t="1" data-v="${id}"`,i+1,L.t,VENUES[i%VENUES.length].n,done?'<span class="pill ok">Ovación</span>':c?'<span class="pill now">En cartelera</span>':'<span class="pill">Tras bambalinas</span>',done||c,done?'done':c?'cur':'lock')}).join('')+
    rowBtn('','',7,'Mezcla total','Carnegie Hall','<span class="pill">Próximamente</span>',false,'lock')+`</div></section>`}
+ else if(T===3){const wdp=state.wdp||0;
+  h+=`<section class="card"><h2>Conciertos</h2><div class="path">`+WD.map(l=>{const done=wdp>=l.id,open=wdp+1>=l.id;return rowBtn('open',` data-t="3" data-v="${l.id}"`,l.id,l.t,'',done?'<span class="pill ok">Ovación</span>':open?'<span class="pill now">En cartelera</span>':'<span class="pill">Tras bambalinas</span>',open,done?'done':open?'open':'lock')}).join('')+`</div></section>`}
  else{const ntp=state.ntp||0;
   h+=`<section class="card"><h2>Conciertos</h2><div class="path">`+rowBtn('open',' data-t="2" data-v="0"',0,'Puente: intervalos en tonalidad','Una cadencia y después un intervalo','',true,'open')+
    NT.map(l=>{const done=ntp>=l.id,open=ntp+1>=l.id;return rowBtn('open',` data-t="2" data-v="${l.id}"`,l.id,l.t,'',done?'<span class="pill ok">Ovación</span>':open?'<span class="pill now">En cartelera</span>':'<span class="pill">Tras bambalinas</span>',open,done?'done':open?'open':'lock')}).join('')+`</div></section>`}
@@ -898,6 +947,8 @@ function vConcert(){const T=route.tour,id=route.id,dis=holdNow()?' disabled':'';
    `</div><p class="muted">Cada habilidad sube a lo más un nivel por día, al acertar sin pista; da lo mismo cuánto te demores. En el nivel 2 empieza a cambiar la velocidad, en el 3 el silencio entre las notas y desde el 4 llegan los extremos. Un error la baja y le quita variaciones.</p><p class="muted">${r} de ${tot} habilidades listas para el escenario, que es el test de nivel.</p>
    <button class="btn" data-a="learn" data-v="${L.id}"${dis}>Ensayar · 15 min</button><button class="link" data-a="short" data-v="${L.id}"${dis}>¿Poco tiempo? Ensayo corto de 3 minutos</button>
    <button class="btn ${r===tot?'brass':'ghost'}" data-a="test" data-v="${L.id}"${dis}>${first?(r===tot?'Noche de estreno: salir al escenario':'Estrenar antes de tiempo'):(r===tot||done?'Volver al escenario':'Volver al escenario igual')}</button></section>`}
+ else if(T===3){const lv=WD.find(l=>l.id===id);if(!lv){route={v:'tours'};return vTours()}
+  h+=`<section class="card hero"><div class="row sb"><p class="eyebrow">Concierto ${lv.id} de 6</p>${(state.wdp||0)>=lv.id?'<span class="pill ok">Ovación</span>':''}</div><h1>${esc(lv.t)}</h1>${lv.kind!=='nt'?`<p>Suenan dos notas separadas por más de una octava${lv.oct.length>1?', a veces por más de dos':''}${lv.modes.includes('harm')?', una después de la otra o juntas':', una después de la otra'}. Tú respondes el intervalo de siempre, sin contar las octavas.</p>`:''}${lv.kind!=='iv'?`<p>Suena el la del violín y después ${lv.len===1?'una nota':lv.len+' notas'}, en cualquier octava. Tú ${lv.len===1?'la tocas':'las tocas en orden'} en el teclado de una octava.</p>`:''}<p class="muted">Son 12 preguntas; con 90 % de aciertos se abre el concierto siguiente. No cuenta para el dominio de la gira 1.</p><button class="btn" data-a="wd" data-v="${lv.id}"${dis}>Ensayar</button></section>`}
  else if(id===0)h+=`<section class="card hero"><p class="eyebrow">Puente</p><h1>Intervalos en tonalidad</h1><p>Primero suena una cadencia: cuatro acordes que le dicen a tu oído dónde está la casa. Después suenan dos notas de esa escala y tú dices qué intervalo forman. Al responder ves qué grados eran.</p><p class="muted">Son 12 preguntas. No cuenta para dominar los intervalos de la gira 1: oírlos con una cadencia antes es otra tarea.</p><button class="btn" data-a="tonal"${dis}>Ensayar</button></section>`;
  else{const lv=NT.find(l=>l.id===id);if(!lv){route={v:'tours'};return vTours()}
   h+=`<section class="card hero"><div class="row sb"><p class="eyebrow">Concierto ${lv.id} de 6</p>${(state.ntp||0)>=lv.id?'<span class="pill ok">Ovación</span>':''}</div><h1>${esc(lv.t)}</h1><p>Suena el la del violín, como cuando afina la orquesta, y después ${lv.len===1?'una nota':lv.len+' notas'}. Tú ${lv.len===1?'la tocas':'las tocas en orden'} en el teclado.</p>${kbHtml(-1,'mini','',lv.set.length<12?lv.set:[9],true)}<p class="muted">${lv.set.length===3?'Solo pueden sonar la, do o mi.':lv.set.length===7?'Pueden sonar las siete notas naturales.':'Pueden sonar las doce notas, incluidas las teclas negras.'} Son 12 preguntas; con 90 % de aciertos se abre el concierto siguiente.</p><button class="btn" data-a="nt" data-v="${lv.id}"${dis}>Ensayar</button></section>`}
@@ -943,7 +994,7 @@ function vStats(){
  h+=`<section class="card"><h2>Minutos, últimos 7 días</h2><div class="days">`+ds.map(d=>`<div><span>${Math.round(d[1])||''}</span><i style="height:${Math.round(56*d[1]/dm)}px"></i><span>${d[0]}</span></div>`).join('')+`</div></section>`;
  main.innerHTML=h}
 function vComp(){const u=unlockedN();
- main.innerHTML=`<h1>El foyer</h1><p class="muted">${u} de ${COMP.length} retratos colgados. Las historias son leyendas: se cuentan así y así se quedan.</p>`+shelf()+`<h2>Retratos</h2><p class="muted" id="picMsg">En cada compositor desbloqueado, «Poner retrato» cuelga la imagen que elijas de tu teléfono. Se guarda solo en este dispositivo y todas quedan con el mismo tono.</p>`+COMP.map((c,i)=>compCard(c,i,i<u)).join('')}
+ main.innerHTML=`<h1>El foyer</h1><p class="muted">${u} de ${COMP.length} retratos colgados. Las historias son leyendas: se cuentan así y así se quedan.</p>`+shelf()+`<h2>Retratos</h2><p class="muted" id="picMsg">En cada compositor desbloqueado, «Poner retrato» cuelga la imagen que elijas de tu teléfono. Se recorta al marco, queda a color y se guarda solo en este dispositivo.</p>`+COMP.map((c,i)=>compCard(c,i,i<u)).join('')}
 /* Grabador: el usuario toca el comienzo de su canción y la app guarda notas y ritmo. */
 let rec=null;
 function recM(){if(!rec||!rec.n.length)return[];return rec.n.map((n,i)=>[n,i<rec.n.length-1?Math.round(Math.min(2.5,Math.max(.12,(rec.t[i+1]-rec.t[i])/1000))*100)/100:1.2])}
@@ -974,6 +1025,13 @@ function vSongs(){
  else h+=`<section class="card"><h2>Recordatorio diario</h2>`+(!standalone?`<p class="muted">El iPhone solo deja notificar a apps instaladas. En Safari toca Compartir y después «Agregar a inicio»; abre Tone Deaf desde ese ícono y vuelve a esta pantalla.</p>`:
    `<p class="muted">Elige la hora, activa y pega el código en GitHub. Si después cambias la hora, hay que pegar el código nuevo.</p><div class="field" style="grid-template-columns:auto 1fr"><label for="notifHour" style="font:700 15px var(--body)">Hora</label><select id="notifHour" style="grid-column:2;border:2px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--surface);color:var(--ink);font:inherit">${Array.from({length:24},(_,i)=>`<option value="${i}"${i===hr?' selected':''}>${String(i).padStart(2,'0')}:00</option>`).join('')}</select></div>
    <button class="btn sm" data-a="notif">${lsGet('td.code')?'Cambiar hora y generar código':'Activar y generar código'}</button><div id="notifOut">${notifOut(lsGet('td.code'))}</div>`)+`</section>`;
+ {const[vl,vh]=state.voice;
+  h+=`<section class="card"><h2>Mi voz</h2><p class="muted">Los ejercicios de cantar se quedan dentro de este rango. Elige tu tipo de voz o ajusta las dos notas a mano.</p>
+   <div class="row">${VOICES.map(v=>`<button class="mini${v[1]===vl&&v[2]===vh?' on':''}" data-a="vpre" data-lo="${v[1]}" data-hi="${v[2]}">${v[0]}</button>`).join('')}</div>
+   <label class="rng" for="vlo"><span>Mi nota más grave</span><b id="vloT">${noteName(vl)}</b></label><input type="range" id="vlo" min="36" max="72" step="1" value="${vl}">
+   <label class="rng" for="vhi"><span>Mi nota más aguda</span><b id="vhiT">${noteName(vh)}</b></label><input type="range" id="vhi" min="48" max="88" step="1" value="${vh}">
+   <div class="row"><button class="mini" data-a="vplay" data-v="0">Oír la más grave</button><button class="mini" data-a="vplay" data-v="1">Oír la más aguda</button></div>
+   <p class="muted">El número es la octava: el do 4 es el do central del piano. Entre las dos tiene que haber al menos una octava.</p></section>`}
  h+=`<section class="card"><h2>Respaldo</h2><p class="muted">Copia tu progreso para pasarlo a otro dispositivo o de Claude a la app instalada.</p><button class="btn ghost sm" data-a="exp">Copiar mi progreso</button><p class="muted" id="expMsg"></p>
   <textarea id="impTxt" rows="3" placeholder="Pega aquí un respaldo para importarlo" style="width:100%;border:2px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--surface);color:var(--ink);font:13px/1.3 ui-monospace,monospace"></textarea><div id="impBox"><button class="btn ghost sm" data-a="imp">Importar respaldo</button></div></section>`;
  h+=`<h2>Mis canciones</h2><p class="muted">Escribe la canción que tú asocias a cada intervalo. «Oír» toca el comienzo con su ritmo, en las clásicas y tradicionales. «Oír intervalo» toca solo las dos primeras notas: es lo que hay para las demás canciones y para las que escribas tú, hasta que les grabes las notas. «Grabar notas» abre un teclado para que toques tú el comienzo, con su ritmo, y desde ahí la app lo toca completo. Cada canción suena siempre en el mismo instrumento; toca «Suena en…» para cambiarlo.</p>`;
@@ -1053,6 +1111,8 @@ const ACT={
  kkey(d){ansKb(d.v)},
  nkey(d){ansNt(d.v)},
  la(){playSeq('violin',[{n:69,at:0,dur:1.6}])},
+ wdemo(){ensureCtx();playSeq('piano',[{n:48,at:0,dur:.7},{n:52,at:.8,dur:1},{n:48,at:2.4,dur:.7},{n:64,at:3.2,dur:1},{n:48,at:4.8,dur:.7},{n:76,at:5.6,dur:1.2}])},
+ wd(d){const lv=WD.find(l=>l.id===+d.v);if(lv)startSession('learn',{id:0,t:lv.t,f:[],why:''},{wd:lv})},
  nt(d){const lv=NT.find(l=>l.id===+d.v);if(lv)startSession('learn',{id:0,t:lv.t,f:[],why:''},{nt:lv})},
  short(d){startSession('learn',lvl(+d.v),{short:1})},
  tonal(){startSession('learn',TONAL_L,{tonal:1})},
@@ -1069,11 +1129,13 @@ const ACT={
  rsave(){if(!rec)return;if(rec.n.length<2){const el=$('#recInfo');if(el)el.textContent='Faltan notas: graba al menos dos antes de guardar.';return}
   state.songNotes[rec.k]={m:recM()};save();rec=null;swap('back',()=>{vSongs()})},
  rdel(){if(!rec)return;delete state.songNotes[rec.k];save();vRec()},
+ vpre(d){state.voice=[+d.lo,+d.hi];save();const y=main.scrollTop;vSongs();main.scrollTop=y},
+ vplay(d){ensureCtx();const n=state.voice[+d.v],i=['piano','chelo','guitarra','voz'].find(x=>INS[x].lo<=n&&INS[x].hi>=n)||'piano';playSeq(i,[{n,at:0,dur:1.2}])},
  picdel(d){setPortrait(+d.v,null);const y=main.scrollTop;render();main.scrollTop=y},
  sins(d,b){const[sm,dr]=d.k.split('-'),now=songInfo(+sm,dr).i,nx=INS_IDS[(INS_IDS.indexOf(now)+1)%INS_IDS.length];
   state.songIns[d.k]=nx;save();b.textContent='Suena en '+INS[nx].n.toLowerCase();ensureCtx();playSong(+sm,dr)},
- cmp(){const it=cur();if(!it)return;const I=INS[it.q.ins],root=Math.min(it.q.root,I.hi-Math.max(it.q.semi,it.ans));
-  const X={semi:it.ans,mode:it.q.mode,ins:it.q.ins,root,sp:it.q.sp,gap:it.q.gap},Y={semi:it.q.semi,mode:it.q.mode,ins:it.q.ins,root,sp:it.q.sp,gap:it.q.gap};playSeq(it.q.ins,ivEv(X).concat(ivEv(Y,ivLen(X)+.8)))},
+ cmp(){const it=cur();if(!it)return;const I=INS[it.q.ins],oct=it.q.oct||0,root=Math.max(I.lo,Math.min(it.q.root,I.hi-Math.max(it.q.semi,it.ans)-12*oct));
+  const X={semi:it.ans,mode:it.q.mode,ins:it.q.ins,root,oct,sp:it.q.sp,gap:it.q.gap},Y={semi:it.q.semi,mode:it.q.mode,ins:it.q.ins,root,oct,sp:it.q.sp,gap:it.q.gap,np:1};playSeq(it.q.ins,ivEv(X).concat(ivEv(Y,ivLen(X)+.8)))},
  again(){const it=cur();if(it)playSeq(it.q.ins,ivEv(it.q))},
  rcmp(d){const r=review[+d.v];if(!r)return;ensureCtx();const q=r.q,I=INS[q.ins],root=Math.min(q.root,I.hi-Math.max(q.semi,r.a));
   const X=Object.assign({},q,{semi:r.a,root}),Y=Object.assign({},q,{root});playSeq(q.ins,ivEv(X).concat(ivEv(Y,ivLen(X)+.8)))},
@@ -1088,7 +1150,13 @@ const ACT={
  reset2(){state=fresh();save(true);tab='home';render()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=ACT[b.dataset.a];if(f)f(b.dataset,b)});
-main.addEventListener('change',e=>{const el=e.target;if(el.matches&&el.matches('input[data-pic]')){if(el.files&&el.files[0])loadPortrait(el.files[0],+el.dataset.pic);return}
+main.addEventListener('input',e=>{const el=e.target;if(!el||(el.id!=='vlo'&&el.id!=='vhi'))return;
+ let lo=+$('#vlo').value,hi=+$('#vhi').value;
+ if(hi-lo<12){if(el.id==='vlo'){hi=Math.min(88,lo+12);lo=hi-12}else{lo=Math.max(36,hi-12);hi=lo+12}$('#vlo').value=lo;$('#vhi').value=hi}
+ state.voice=[lo,hi];$('#vloT').textContent=noteName(lo);$('#vhiT').textContent=noteName(hi);
+ main.querySelectorAll('[data-a=vpre]').forEach(b=>b.classList.toggle('on',+b.dataset.lo===lo&&+b.dataset.hi===hi))});
+main.addEventListener('change',e=>{if(e.target&&(e.target.id==='vlo'||e.target.id==='vhi')){save();return}
+ const el=e.target;if(el.matches&&el.matches('input[data-pic]')){if(el.files&&el.files[0])loadPortrait(el.files[0],+el.dataset.pic);return}
  if(!el.matches||!el.matches('input[data-song]'))return;const v=el.value.trim();if(v)state.songs[el.dataset.song]=v;else delete state.songs[el.dataset.song];save();
  const[sm,dr]=el.dataset.song.split('-'),b=el.parentElement.querySelector('[data-a=song]');if(b)b.textContent=songInfo(+sm,dr).m?'Oír':'Oír intervalo'});
 
