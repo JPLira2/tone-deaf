@@ -308,7 +308,7 @@ const SONGS={asc:{
 desc:{
  1:{n:'Para Elisa',m:[[76,0.25],[75,0.25],[76,0.25],[75,0.25],[76,0.25],[71,0.25],[74,0.25],[72,0.25],[69,1]],bpm:66},2:{n:'Mary tenía un corderito',m:[[64,1.5],[62,0.5],[60,1],[62,1],[64,1],[64,1],[64,2]],bpm:126},
  3:{n:'Hey Jude'},4:{n:'5ª sinfonía de Beethoven',m:[[67,0.5],[67,0.5],[67,0.5],[63,4],[null,0.5],[65,0.5],[65,0.5],[65,0.5],[62,4]],bpm:168},
- 5:{n:'Canon en re (Pachelbel), el bajo',m:[[50,1],[45,1],[47,1],[42,1],[43,1],[38,1],[43,1],[45,2]],bpm:84},6:{n:'Overflow'},
+ 5:{n:'Canon en re (Pachelbel), el bajo',m:[[50,1],[45,1],[47,1],[42,1],[43,1],[38,1],[43,1],[45,2]],bpm:84},6:{n:'Even Flow (Pearl Jam)'},
  7:{n:'Los Picapiedra'},8:{n:'Love Story'},9:{n:"Nobody Knows the Trouble I've Seen"},
  10:{n:'Watermelon Man'},11:{n:'I Love You (Cole Porter)'},12:{n:'Willow Weep for Me'}}};
 /* Cada canción suena siempre en el mismo instrumento, para que el timbre sea parte del recuerdo. El usuario puede cambiarlo en Canciones. */
@@ -377,6 +377,7 @@ function migrate(d){const s=Object.assign(fresh(),d||{});const f=fresh();
  /* puntos de ensayo: quien venía de la versión anterior recibe los de sus días ya practicados */
  /* 20 dic: la 3m hacia arriba pasó de Crazy Frog a la Canción de cuna; se limpia una sola vez lo guardado para la anterior */
  if(d&&!s.m3){s.m3=1;if(/crazy|frog|axel/i.test(s.songs['3-asc']||'')){delete s.songs['3-asc'];delete s.songNotes['3-asc'];delete s.songIns['3-asc']}}
+ if(/^\s*overflow\s*$/i.test(s.songs['6-desc']||''))delete s.songs['6-desc']; // el nombre correcto es Even Flow
  if(d&&d.rp===undefined){let r=s.diagPts?50:0;Object.values(s.days).forEach(x=>{r+=(x.ok||0)*2+(x.goal?30:0)});s.rp=r}
  s.rp=+s.rp||0;
  if(!Array.isArray(s.voice)||s.voice.length!==2||!(s.voice[1]-s.voice[0]>=12))s.voice=[43,67];
