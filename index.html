@@ -368,7 +368,7 @@ const titleIdx=b=>{let i=0;TITLES.forEach((t,k)=>{if(b>=t[0])i=k});return i};
 
 /* ---------- estado y guardado ---------- */
 const LS='oido.v1';
-function fresh(){return{v:1,updatedAt:0,points:0,rp:0,pool:{},songNotes:{},voice:[43,67],wdp:0,wide:[0,0],diag:false,order:[1,2,3,4,5,6],passed:{},skills:{},conf:{asc:{},desc:{},harm:{}},ins:{},disc:[0,0],sing:[0,0],kb:[0,0],mic:[0,0],tonal:[0,0],nts:[0,0],ntp:0,auds:[],spd:{},gap:{},days:{},streak:{n:0,last:'',grace:''},best:0,songs:{},songIns:{},misses:[],tests:{},seen:0}}
+function fresh(){return{v:1,updatedAt:0,points:0,rp:0,lib:false,pool:{},songNotes:{},voice:[43,67],wdp:0,wide:[0,0],diag:false,order:[1,2,3,4,5,6],passed:{},skills:{},conf:{asc:{},desc:{},harm:{}},ins:{},disc:[0,0],sing:[0,0],kb:[0,0],mic:[0,0],tonal:[0,0],nts:[0,0],ntp:0,auds:[],spd:{},gap:{},days:{},streak:{n:0,last:'',grace:''},best:0,songs:{},songIns:{},misses:[],tests:{},seen:0}}
 function migrate(d){const s=Object.assign(fresh(),d||{});const f=fresh();
  for(const k of['passed','skills','ins','days','songs','songIns','songNotes','tests','spd','gap','pool'])if(!s[k]||typeof s[k]!=='object')s[k]=f[k];
  if(!s.conf||typeof s.conf!=='object')s.conf=f.conf;for(const m of['asc','desc','harm'])if(!s.conf[m])s.conf[m]={};
@@ -380,7 +380,7 @@ function migrate(d){const s=Object.assign(fresh(),d||{});const f=fresh();
  if(d&&!s.m3){s.m3=1;if(/crazy|frog|axel/i.test(s.songs['3-asc']||'')){delete s.songs['3-asc'];delete s.songNotes['3-asc'];delete s.songIns['3-asc']}}
  if(/^\s*overflow\s*$/i.test(s.songs['6-desc']||''))delete s.songs['6-desc']; // el nombre correcto es Even Flow
  if(d&&d.rp===undefined){let r=s.diagPts?50:0;Object.values(s.days).forEach(x=>{r+=(x.ok||0)*2+(x.goal?30:0)});s.rp=r}
- s.rp=+s.rp||0;
+ s.rp=+s.rp||0;s.lib=!!s.lib;
  if(!Array.isArray(s.voice)||s.voice.length!==2||!(s.voice[1]-s.voice[0]>=12))s.voice=[43,67];
  s.wdp=+s.wdp||0;if(!Array.isArray(s.wide))s.wide=[0,0];
  s.best=Math.max(+s.best||0,s.streak.n||0);
@@ -592,7 +592,8 @@ function singQ(semi,mode,ins){let[lo,hi]=state.voice||[43,67];if(hi-lo-4>=semi){
 function buildLearn(L){
  const f=L.f,it=[],W=[];
  /* 6 cupos de repaso: primero los pendientes, y si sobran cupos, los repasos espaciados que vencen hoy */
- const pp=poolPick(L,POOL_N),got=new Set();
+ /* modo biblioteca: sin cantar. Los cupos de canto pasan a comparar y teclado, y los pendientes de canto esperan. */
+ const lib=!!state.lib,pp=poolPick(L,POOL_N+4).filter(x=>!(lib&&x.type==='sing')).slice(0,POOL_N),got=new Set();
  pp.forEach(x=>{if(x.type==='id')got.add(x.semi+'-'+x.mode);
   W.push(x.type==='id'?{k:'id',z:Math.random()*.8,x:[{t:'id',ph:'Repaso de hoy',q:mkQ(x.semi,x.mode),opts:ALL}]}
    :x.type==='kb'?{k:'kb',z:Math.random(),x:[{t:'kb',ph:'Tocar en el teclado',q:kbQ(x.semi,x.mode)}]}
@@ -606,14 +607,15 @@ function buildLearn(L){
     Cada unidad lleva una posición z de 0 a 1: los repasos y lo que tiene más ayuda tienden a salir antes y lo libre después, pero se cruzan.
     Las parejas de apoyo (fuerte y enseguida débil) viajan juntas como una sola unidad. */
  const U=W;
- const dm=focusPlan(f,6);
- for(let i=0;i<6;i++){const mode=dm[i].mode,ins=pickIns(),I=INS[ins];let a,b;
+ const ND=lib?8:6,dm=focusPlan(f,ND);
+ for(let i=0;i<ND;i++){const mode=dm[i].mode,ins=pickIns(),I=INS[ins];let a,b;
   if(Math.random()<.25)a=b=dm[i].semi;else{a=dm[i].semi;b=pick(f.filter(x=>x!==a));if(Math.random()<.5)[a,b]=[b,a]}
   const st=Math.min(stageOf(a,mode),stageOf(b,mode)),v=pickVar(st),span=I.hi-Math.max(a,b)-I.lo+1,root=I.lo+rnd(span);
   /* desde el nivel 2 de ambas habilidades, cada intervalo parte de una nota distinta: ya no sirve comparar la nota de llegada */
   let root2=null;if(st>=1){for(let k=0;k<20&&(root2==null||Math.abs(root2-root)<3);k++)root2=I.lo+rnd(span)}
   U.push({k:'disc',z:Math.random(),x:[{t:'disc',ph:'Comparar',a,b,mode,ins,sp:v.sp,sb:v.sb,gap:v.gap,gb:v.gb,root,root2}]})}
- {const sg=focusPlan(f,4,['asc','desc']).map(x=>({t:'sing',ph:'Cantar',q:singQ(x.semi,x.mode,pick(['piano','voz','guitarra','chelo']))})),
+ if(lib)focusPlan(f,6).forEach(x=>U.push({k:'kb',z:Math.random(),x:[{t:'kb',ph:'Tocar en el teclado',q:kbQ(x.semi,x.mode)}]}));
+ else{const sg=focusPlan(f,4,['asc','desc']).map(x=>({t:'sing',ph:'Cantar',q:singQ(x.semi,x.mode,pick(['piano','voz','guitarra','chelo']))})),
    kb=focusPlan(f,4).map(x=>({t:'kb',ph:'Tocar en el teclado',q:kbQ(x.semi,x.mode)})),ak=typeAcc(state.kb),as=typeAcc(state.sing);
   /* si un tipo de ejercicio sale claramente mejor que el otro (15 puntos o más), el fuerte va justo antes del débil con el mismo intervalo,
      en las dos primeras parejas; las otras dos van sueltas, para ir retirando el apoyo */
@@ -713,7 +715,7 @@ function curtain(text,sub,hold,cb,fast){const el=$('#curtain');
  setTimeout(()=>{setTimeout(()=>{cb&&cb();el.classList.add('open');setTimeout(()=>{el.className=''},d)},hold)},d)}
 function startSession(kind,L,opt){opt=opt||{};const prem=kind==='test'&&!(state.tests[L.id]&&state.tests[L.id].tries);
  ensureCtx();preload();lastIns='';modeRun=['',0];spRun=['',0];gapRun=['',0];
- S={kind,L,premiere:prem,short:!!opt.short,tonal:!!opt.tonal,nt:opt.nt||null,wd:opt.wd||null,items:kind==='diag'?buildDiag():kind==='test'?buildTest(L,prem):opt.wd?buildWd(opt.wd):opt.nt?buildNt(opt.nt):opt.tonal?buildTonal():opt.short?buildShort(L):buildLearn(L),i:0,ok:0,n:0,pts:0,hints:0,t0:Date.now(),tick:Date.now(),log:[]};
+ S={kind,L,premiere:prem,lib:kind==='learn'&&!!state.lib,short:!!opt.short,tonal:!!opt.tonal,nt:opt.nt||null,wd:opt.wd||null,items:kind==='diag'?buildDiag():kind==='test'?buildTest(L,prem):opt.wd?buildWd(opt.wd):opt.nt?buildNt(opt.nt):opt.tonal?buildTonal():opt.short?buildShort(L):buildLearn(L),i:0,ok:0,n:0,pts:0,hints:0,t0:Date.now(),tick:Date.now(),log:[]};
  const go=()=>{document.body.classList.add('in-session');document.body.classList.toggle('stage',kind!=='learn');document.body.classList.toggle('room',kind==='learn');document.body.dataset.venue=kind==='test'?String(state.order.indexOf(L.id)):'0';show()};
  if(kind==='test')curtain(L.t,(prem?'Noche de estreno':'Sales al escenario')+' · '+venueOf(L).n,prem?1300:900,go);
  else if(kind==='diag')curtain('Audición','36 intervalos',700,go);
@@ -724,7 +726,7 @@ function next(){stopAll();addTime();S.i++;if(S.i>=S.items.length){finish();retur
 function seatRow(n,cols,cls){let h=`<div class="seats" style="--c:${cols}" role="img" aria-label="Butacas: una por pregunta">`;for(let k=0;k<n;k++)h+=`<i class="${cls(k)}"></i>`;return h+'</div>'}
 function sHead(ph){const n=S.items.length;
  if(S.kind!=='learn')return`<div class="shead"><button class="x" data-a="quit">Salir</button><span class="spacer"></span><span class="cnt">${S.i+1}/${n}</span></div>${seatRow(n,S.kind==='test'?10:12,k=>k<S.i?'in':k===S.i?'now':'')}${S.kind==='test'?`<p class="venue">${vIco(venueOf(S.L))}<span>${venueOf(S.L).n}, ${venueOf(S.L).c}</span></p>`:''}<p class="phase">${esc(ph)}</p>`;
- return`<div class="shead"><button class="x" data-a="quit">Salir</button><div class="prog"><span style="width:${Math.round(100*S.i/n)}%"></span></div><span class="cnt">${S.i+1}/${n}</span></div><p class="phase">Sala de ensayo · ${esc(ph)}</p>`}
+ return`<div class="shead"><button class="x" data-a="quit">Salir</button><div class="prog"><span style="width:${Math.round(100*S.i/n)}%"></span></div><span class="cnt">${S.i+1}/${n}</span></div><p class="phase">${S.lib?'Biblioteca':'Sala de ensayo'} · ${esc(ph)}</p>`}
 const playBtn=label=>`<button class="play" id="playBtn" data-a="play" aria-label="${label}"><span class="tri"></span></button>`;
 function setPlaying(on){const b=$('#playBtn');if(b)b.classList.toggle('on',!!on)}
 function optBtns(opts,big){const cols=opts.length<=2?2:opts.length===3?3:4;
@@ -881,10 +883,13 @@ function ansSing(v){const it=cur();if(!it||it.t!=='sing'||it.st!=='rev')return;i
 
 /* ---- micrófono: detección de afinación por autocorrelación ---- */
 /* Devuelve la frecuencia fundamental en Hz, o 0 si no hay un tono claro. Busca entre 70 y 1000 Hz. */
-function detectPitch(buf,sr){const n=buf.length;let rms=0;for(let i=0;i<n;i++)rms+=buf[i]*buf[i];if(Math.sqrt(rms/n)<.01)return 0;
+/* Umbral de volumen para escuchar una nota. Antes era 0,01 y obligaba a cantar fuerte: el iPhone entrega el micrófono con poca ganancia.
+   La afinación se mide por la forma de la onda (autocorrelación normalizada), así que bajar el umbral no la vuelve menos exacta. */
+const MIC_GATE=.002;
+function detectPitch(buf,sr){const n=buf.length;let rms=0;for(let i=0;i<n;i++)rms+=buf[i]*buf[i];if(Math.sqrt(rms/n)<MIC_GATE)return 0;
  const lo=Math.floor(sr/1000),hi=Math.min(Math.floor(sr/70),n>>1),c=new Float32Array(hi+2);let mx=0;
  for(let lag=lo;lag<=hi+1;lag++){let s=0,a=0,b=0;const m=n-lag;for(let i=0;i<m;i++){const x=buf[i],y=buf[i+lag];s+=x*y;a+=x*x;b+=y*y}c[lag]=s/Math.sqrt(a*b+1e-12);if(lag<=hi&&c[lag]>mx)mx=c[lag]}
- if(mx<.6)return 0;
+ if(mx<.5)return 0;
  /* el primer máximo local que llega al 90 % del mejor: evita caer una octava abajo */
  for(let lag=lo+1;lag<=hi;lag++)if(c[lag]>=mx*.9&&c[lag]>=c[lag-1]&&c[lag]>=c[lag+1]){const y0=c[lag-1],y1=c[lag],y2=c[lag+1],d=y0-2*y1+y2;return sr/(lag+(d?(y0-y2)/(2*d):0))}
  return 0}
@@ -894,17 +899,18 @@ function micFail(msg){const f=$('#fb');if(f)f.innerHTML=`<div class="fb bad"><sp
 async function micSing(){const it=cur();if(!it||it.t!=='sing'||it.st!=='ask')return;it.st='mic';stopAll();
  $('#fb').innerHTML=`<div class="fb"><b class="t">Te escucho</b><span>Canta la nota y sostenla un momento.</span><div class="bar good"><span id="micB" style="width:0%"></span></div></div><button class="link" data-a="micoff">Cancelar</button>`;
  try{try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}
-  micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+  micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}})}
  catch(e){micStop();if(cur()===it){it.st='ask';micFail('No pude usar el micrófono. Revisa que la app tenga permiso.')}return}
  if(cur()!==it||it.st!=='mic'){micStop();return}
- ensureCtx();const src=ctx.createMediaStreamSource(micStream),an=ctx.createAnalyser();an.fftSize=2048;src.connect(an);
- const buf=new Float32Array(2048),hist=[],t0=performance.now();
+ ensureCtx();const src=ctx.createMediaStreamSource(micStream),an=ctx.createAnalyser();an.fftSize=4096;src.connect(an); // ventana más larga: más períodos de las notas graves y menos error con voz suave
+ const buf=new Float32Array(4096),hist=[],t0=performance.now();let miss=0;
  const tick=()=>{if(cur()!==it||it.st!=='mic'){try{src.disconnect()}catch(e){}micStop();return}
   an.getFloatTimeDomainData(buf);const hz=detectPitch(buf,ctx.sampleRate);
-  if(hz){hist.push(69+12*Math.log2(hz/440));if(hist.length>7)hist.shift()}else hist.length=0;
+  /* una voz suave se corta de a ratos: se toleran hasta dos lecturas vacías seguidas antes de empezar de nuevo */
+  if(hz){miss=0;hist.push(69+12*Math.log2(hz/440));if(hist.length>7)hist.shift()}else if(++miss>2)hist.length=0;
   const b=$('#micB');if(b)b.style.width=Math.round(hist.length/7*100)+'%';
   if(hist.length>=7){const o=hist.slice().sort((x,y)=>x-y);if(o[6]-o[0]<.8){try{src.disconnect()}catch(e){}micStop();micJudge(it,o[3]);return}}
-  if(performance.now()-t0>12000){try{src.disconnect()}catch(e){}micStop();it.st='ask';micFail('No alcancé a escucharte. Acerca el teléfono y sostén la nota.');return}
+  if(performance.now()-t0>12000){try{src.disconnect()}catch(e){}micStop();it.st='ask';micFail('No alcancé a escucharte. Sostén la nota un poco más; no hace falta cantar fuerte.');return}
   setTimeout(tick,60)};
  tick()}
 /* m: nota cantada en MIDI con decimales. Se compara sin importar la octava. */
@@ -1042,7 +1048,7 @@ function vConcert(){const T=route.tour,id=route.id,dis=holdNow()?' disabled':'';
   h+=`<section class="card hero"><div class="row sb"><p class="eyebrow">Concierto ${pos} de 6</p>${done?'<span class="pill ok">Ovación</span>':first?'<span class="pill">Estreno pendiente</span>':`<span class="pill">Mejor función: ${tt.best} de 20</span>`}</div><h1>${esc(L.t)}</h1><p>${esc(L.why)}</p><p class="venue">${vIco(venueOf(L))}<span>Se presenta en ${venueOf(L).n}, ${venueOf(L).c}. Unas ${fmtN(venueOf(L).cap)} butacas.</span></p><div class="skills">`+
    L.f.map(s=>['asc','desc','harm'].map(m=>{const b=(state.skills[s+'-'+m]||{box:0}).box;return`<div class="sk"><div class="row sb" style="gap:4px"><b>${IV[s].c}</b><span>${MSHORT[m]}</span></div><div class="seg">${[1,2,3,4,5].map(i=>`<i${i<=b?' class="on"':''}></i>`).join('')}</div></div>`}).join('')).join('')+
    `</div>${focusTxt(L)}<p class="muted">Cada habilidad se mueve a lo más un nivel por día, según cómo le fue ese día: con 3 de cada 4 buenas sin pista sube, con menos de la mitad baja. Da lo mismo cuánto te demores. En el nivel 2 empieza a cambiar la velocidad, en el 3 el silencio entre las notas y desde el 4 llegan los extremos.</p><p class="muted">${r} de ${tot} habilidades listas para el escenario, que es el test de nivel.</p>
-   <button class="btn" data-a="learn" data-v="${L.id}"${dis}>Ensayar · 15 min</button><button class="link" data-a="short" data-v="${L.id}"${dis}>¿Poco tiempo? Ensayo corto de 3 minutos</button>
+   <button class="btn" data-a="learn" data-v="${L.id}"${dis}>Ensayar · 15 min</button><button class="mini${state.lib?' on':''}" data-a="lib" aria-pressed="${state.lib?'true':'false'}" style="align-self:center">Modo biblioteca: ${state.lib?'activado, sin cantar':'desactivado'}</button><button class="link" data-a="short" data-v="${L.id}"${dis}>¿Poco tiempo? Ensayo corto de 3 minutos</button>
    <button class="btn ${r===tot?'brass':'ghost'}" data-a="test" data-v="${L.id}"${dis}>${first?(r===tot?'Noche de estreno: salir al escenario':'Estrenar antes de tiempo'):(r===tot||done?'Volver al escenario':'Volver al escenario igual')}</button></section>`}
  else if(T===3){const lv=WD.find(l=>l.id===id);if(!lv){route={v:'tours'};return vTours()}
   h+=`<section class="card hero"><div class="row sb"><p class="eyebrow">Concierto ${lv.id} de 6</p>${(state.wdp||0)>=lv.id?'<span class="pill ok">Ovación</span>':''}</div><h1>${esc(lv.t)}</h1>${lv.kind!=='nt'?`<p>Suenan dos notas separadas por más de una octava${lv.oct.length>1?', a veces por más de dos':''}${lv.modes.includes('harm')?', una después de la otra o juntas':', una después de la otra'}. Tú respondes el intervalo de siempre, sin contar las octavas.</p>`:''}${lv.kind!=='iv'?`<p>Suena el la del violín y después ${lv.len===1?'una nota':lv.len+' notas'}, en cualquier octava. Tú ${lv.len===1?'la tocas':'las tocas en orden'} en el teclado de una octava.</p>`:''}<p class="muted">Son 12 preguntas; con 90 % de aciertos se abre el concierto siguiente. No cuenta para el dominio de la gira 1.</p><button class="btn" data-a="wd" data-v="${lv.id}"${dis}>Ensayar</button></section>`}
@@ -1124,7 +1130,8 @@ function vSongs(){
    `<p class="muted">Elige la hora, activa y pega el código en GitHub. Si después cambias la hora, hay que pegar el código nuevo.</p><div class="field" style="grid-template-columns:auto 1fr"><label for="notifHour" style="font:700 15px var(--body)">Hora</label><select id="notifHour" style="grid-column:2;border:2px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--surface);color:var(--ink);font:inherit">${Array.from({length:24},(_,i)=>`<option value="${i}"${i===hr?' selected':''}>${String(i).padStart(2,'0')}:00</option>`).join('')}</select></div>
    <button class="btn sm" data-a="notif">${lsGet('td.code')?'Cambiar hora y generar código':'Activar y generar código'}</button><div id="notifOut">${notifOut(lsGet('td.code'))}</div>`)+`</section>`;
  {const[vl,vh]=state.voice;
-  h+=`<section class="card"><h2>Mi voz</h2><p class="muted">Los ejercicios de cantar se quedan dentro de este rango. Elige tu tipo de voz o ajusta las dos notas a mano.</p>
+  h+=`<section class="card"><h2>Modo biblioteca</h2><p class="muted">Para ensayar en silencio, con audífonos. El ensayo deja fuera los ejercicios de cantar y los cambia por más teclado y más comparar; dura lo mismo. Los pendientes de canto esperan hasta que lo apagues.</p><button class="mini${state.lib?' on':''}" data-a="lib" aria-pressed="${state.lib?'true':'false'}">${state.lib?'Activado: sin cantar':'Desactivado'}</button></section>
+  <section class="card"><h2>Mi voz</h2><p class="muted">Los ejercicios de cantar se quedan dentro de este rango. Elige tu tipo de voz o ajusta las dos notas a mano.</p>
    <div class="row">${VOICES.map(v=>`<button class="mini${v[1]===vl&&v[2]===vh?' on':''}" data-a="vpre" data-lo="${v[1]}" data-hi="${v[2]}">${v[0]}</button>`).join('')}</div>
    <label class="rng" for="vlo"><span>Mi nota más grave</span><b id="vloT">${noteName(vl)}</b></label><input type="range" id="vlo" min="36" max="72" step="1" value="${vl}">
    <label class="rng" for="vhi"><span>Mi nota más aguda</span><b id="vhiT">${noteName(vh)}</b></label><input type="range" id="vhi" min="48" max="88" step="1" value="${vh}">
@@ -1227,6 +1234,7 @@ const ACT={
  rsave(){if(!rec)return;if(rec.n.length<2){const el=$('#recInfo');if(el)el.textContent='Faltan notas: graba al menos dos antes de guardar.';return}
   state.songNotes[rec.k]={m:recM()};save();rec=null;swap('back',()=>{vSongs()})},
  rdel(){if(!rec)return;delete state.songNotes[rec.k];save();vRec()},
+ lib(){state.lib=!state.lib;save();const y=main.scrollTop;render();main.scrollTop=y},
  vpre(d){state.voice=[+d.lo,+d.hi];save();const y=main.scrollTop;vSongs();main.scrollTop=y},
  vplay(d){ensureCtx();const n=state.voice[+d.v],i=['piano','chelo','guitarra','voz'].find(x=>INS[x].lo<=n&&INS[x].hi>=n)||'piano';playSeq(i,[{n,at:0,dur:1.2}])},
  picdel(d){setPortrait(+d.v,null);const y=main.scrollTop;render();main.scrollTop=y},
