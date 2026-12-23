@@ -19,10 +19,10 @@
 /* Plan: una sala de conciertos en una columna de teléfono. Marfil de partitura, terciopelo rojo para actuar,
    dorado de bronces para premios y foco, negro de piano para el texto. El ensayo es claro y sobrio;
    el test ocurre en el escenario, a sala oscura (clase .stage). El teatro vive en las transiciones, no en la pregunta. */
-:root{--bg:#f4ecdd;--surface:#fffaf0;--ink:#1d1412;--muted:#6a5a52;--line:#e1d3b8;--soft:#ecdfc6;--pri:#8c1c2c;--pri-d:#5d0f1b;--on-pri:#fff4e0;--brass:#c9a24b;--brass-d:#96762b;--brass-ink:#1d1412;--good:#2f6b4f;--on-good:#fff;--bad:#c4561c;--display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#140d0c;--surface:#211614;--ink:#f6ead6;--muted:#b9a797;--line:#3a2a26;--soft:#2c1f1c;--pri:#b8283c;--pri-d:#74121f;--on-pri:#fff4e0;--brass:#d9b25c;--brass-d:#9c7c30;--brass-ink:#1d1412;--good:#7fc7a0;--on-good:#10251b;--bad:#f08a4b}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#140d0c;--surface:#211614;--ink:#f6ead6;--muted:#b9a797;--line:#3a2a26;--soft:#2c1f1c;--pri:#b8283c;--pri-d:#74121f;--on-pri:#fff4e0;--brass:#d9b25c;--brass-d:#9c7c30;--brass-ink:#1d1412;--good:#7fc7a0;--on-good:#10251b;--bad:#f08a4b}
-body.stage{color-scheme:dark;--bg:#140d0c;--surface:#211614;--ink:#f6ead6;--muted:#b9a797;--line:#3a2a26;--soft:#2c1f1c;--pri:#b8283c;--pri-d:#74121f;--on-pri:#fff4e0;--brass:#d9b25c;--brass-d:#9c7c30;--brass-ink:#1d1412;--good:#7fc7a0;--on-good:#10251b;--bad:#f08a4b}
+:root{--s1:#1f6fb5;--s2:#b98900;--s3:#c2417c;--lv1:#86b998;--lv2:#62a07f;--lv3:#428665;--lv4:#2f6b4f;--lv5:#183f2e;--lt1:#1d1412;--lt2:#1d1412;--lt3:#fff;--lt4:#fff;--lt5:#fff;--cal1:#d0ad57;--cal2:#aa8631;--cal3:#80631f;--cal4:#523f12;--bar:#aa8631;--trk:#ecdcae;--dA:#86b998;--dB:#2f6b4f;--bg:#f4ecdd;--surface:#fffaf0;--ink:#1d1412;--muted:#6a5a52;--line:#e1d3b8;--soft:#ecdfc6;--pri:#8c1c2c;--pri-d:#5d0f1b;--on-pri:#fff4e0;--brass:#c9a24b;--brass-d:#96762b;--brass-ink:#1d1412;--good:#2f6b4f;--on-good:#fff;--bad:#c4561c;--display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--s1:#4f9be0;--s2:#c49510;--s3:#e0609a;--lv1:#3f7a5e;--lv2:#57987a;--lv3:#74b393;--lv4:#95cdb0;--lv5:#bfe6d0;--lt1:#fff;--lt2:#10251b;--lt3:#10251b;--lt4:#10251b;--lt5:#10251b;--cal1:#7a6126;--cal2:#a07f31;--cal3:#c9a24b;--cal4:#edcf85;--bar:#c9a24b;--trk:#4a3a18;--dA:#57987a;--dB:#bfe6d0;--bg:#140d0c;--surface:#211614;--ink:#f6ead6;--muted:#b9a797;--line:#3a2a26;--soft:#2c1f1c;--pri:#b8283c;--pri-d:#74121f;--on-pri:#fff4e0;--brass:#d9b25c;--brass-d:#9c7c30;--brass-ink:#1d1412;--good:#7fc7a0;--on-good:#10251b;--bad:#f08a4b}}
+:root[data-theme="dark"]{color-scheme:dark;--s1:#4f9be0;--s2:#c49510;--s3:#e0609a;--lv1:#3f7a5e;--lv2:#57987a;--lv3:#74b393;--lv4:#95cdb0;--lv5:#bfe6d0;--lt1:#fff;--lt2:#10251b;--lt3:#10251b;--lt4:#10251b;--lt5:#10251b;--cal1:#7a6126;--cal2:#a07f31;--cal3:#c9a24b;--cal4:#edcf85;--bar:#c9a24b;--trk:#4a3a18;--dA:#57987a;--dB:#bfe6d0;--bg:#140d0c;--surface:#211614;--ink:#f6ead6;--muted:#b9a797;--line:#3a2a26;--soft:#2c1f1c;--pri:#b8283c;--pri-d:#74121f;--on-pri:#fff4e0;--brass:#d9b25c;--brass-d:#9c7c30;--brass-ink:#1d1412;--good:#7fc7a0;--on-good:#10251b;--bad:#f08a4b}
+body.stage{color-scheme:dark;--s1:#4f9be0;--s2:#c49510;--s3:#e0609a;--lv1:#3f7a5e;--lv2:#57987a;--lv3:#74b393;--lv4:#95cdb0;--lv5:#bfe6d0;--lt1:#fff;--lt2:#10251b;--lt3:#10251b;--lt4:#10251b;--lt5:#10251b;--cal1:#7a6126;--cal2:#a07f31;--cal3:#c9a24b;--cal4:#edcf85;--bar:#c9a24b;--trk:#4a3a18;--dA:#57987a;--dB:#bfe6d0;--bg:#140d0c;--surface:#211614;--ink:#f6ead6;--muted:#b9a797;--line:#3a2a26;--soft:#2c1f1c;--pri:#b8283c;--pri-d:#74121f;--on-pri:#fff4e0;--brass:#d9b25c;--brass-d:#9c7c30;--brass-ink:#1d1412;--good:#7fc7a0;--on-good:#10251b;--bad:#f08a4b}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--body);-webkit-text-size-adjust:100%}
@@ -223,22 +223,22 @@ svg.ch{display:block;width:100%;height:auto;overflow:visible}
 .map .hd{font:700 9.5px var(--body);color:var(--muted);text-align:center}.map .rl{font-size:12px;color:var(--muted)}
 .mc{position:relative;border:0;padding:0;height:32px;border-radius:5px;font:700 12px var(--body);cursor:pointer;background:var(--soft);color:var(--muted)}
 .mc.lx{background:none;box-shadow:inset 0 0 0 1px var(--line)}
-.mc.l1{background:#86b998;color:#1d1412}.mc.l2{background:#62a07f;color:#1d1412}.mc.l3{background:#428665;color:#fff}.mc.l4{background:#2f6b4f;color:#fff}.mc.l5{background:#183f2e;color:#fff}
+.mc.l1{background:var(--lv1);color:var(--lt1)}.mc.l2{background:var(--lv2);color:var(--lt2)}.mc.l3{background:var(--lv3);color:var(--lt3)}.mc.l4{background:var(--lv4);color:var(--lt4)}.mc.l5{background:var(--lv5);color:var(--lt5)}
 .mc.sel{outline:2px solid var(--ink);outline-offset:1px;z-index:1}
 .mc .up,.mc .dn{position:absolute;right:2px;border:3px solid transparent}.mc .up{top:2px;border-top:0;border-bottom:4px solid currentColor}.mc .dn{bottom:2px;border-bottom:0;border-top:4px solid currentColor}
 .mdet{display:flex;flex-direction:column;gap:2px;background:var(--bg);border-radius:10px;padding:10px 12px}
 .goal{display:grid;gap:5px;padding:10px 0;border-top:1px solid var(--line)}.goal:first-of-type{border-top:0;padding-top:0}.goal strong{font-size:14.5px;flex:1;min-width:0}
-.goal .mt{height:8px;border-radius:999px;background:#ecdcae;overflow:hidden}.goal .mt span{display:block;height:100%;border-radius:999px;background:#aa8631}
+.goal .mt{height:8px;border-radius:999px;background:var(--trk);overflow:hidden}.goal .mt span{display:block;height:100%;border-radius:999px;background:var(--bar)}
 .win{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}.win:first-of-type{border-top:0}
 .win svg{flex:none;width:17px;height:17px;color:var(--brass-d);margin-top:2px}.win span{flex:1;min-width:0}.win em{font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap;margin-top:2px}
 .cal{display:grid;grid-template-columns:14px repeat(12,1fr);gap:3px;align-items:center}
-.cal i{aspect-ratio:1;border-radius:4px;background:var(--soft);outline:none}.cal i.f{background:none}.cal i.c1{background:#d0ad57}.cal i.c2{background:#aa8631}.cal i.c3{background:#80631f}.cal i.c4{background:#523f12}
+.cal i{aspect-ratio:1;border-radius:4px;background:var(--soft);outline:none}.cal i.f{background:none}.cal i.c1{background:var(--cal1)}.cal i.c2{background:var(--cal2)}.cal i.c3{background:var(--cal3)}.cal i.c4{background:var(--cal4)}
 .cal i.td{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--ink)}.cal i:focus-visible{box-shadow:0 0 0 2px var(--pri)}
 .cal .rl,.cal .ml{font:600 9.5px var(--body);color:var(--muted)}.cal .ml{white-space:nowrap;overflow:visible}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fact{background:var(--bg);border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
 .fact b{font:600 22px/1.15 var(--body);letter-spacing:-.01em;overflow-wrap:anywhere}.fact span{font-size:12.5px;color:var(--muted);line-height:1.3}.fact em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--brass-d)}
-#tip{position:fixed;z-index:60;max-width:250px;background:var(--ink);color:#fff8ea;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.4;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.28);display:none}
+#tip{position:fixed;z-index:60;max-width:250px;background:#1d1412;color:#fff8ea;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.4;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.28);display:none}
 #tip .h{font-weight:700;opacity:.8;margin-bottom:2px}#tip .r{display:flex;gap:6px;align-items:center}#tip b{font-weight:800;font-variant-numeric:tabular-nums}#tip .k{width:12px;height:2px;border-radius:1px;flex:none}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
@@ -370,7 +370,7 @@ const COMP=[
  {n:'Erik Satie',y:'1866–1925',p:100,f:'Inventó la «música de mobiliario»: música hecha para NO ser escuchada. Dicen que en el estreno corría entre el público rogando que siguieran conversando.',j:'Tú haces lo contrario: gastas 15 minutos diarios en escuchar dos notas. Satie estaría decepcionado.',th:{t:'Gymnopédie n.º 1',iv:'3m hacia arriba',m:[[78,1],[81,1],[79,1],[78,1],[73,1],[71,1],[73,1],[74,1],[69,3]],bpm:76}},
  {n:'Antonio Vivaldi',y:'1678–1741',p:300,f:'En La primavera, la viola tiene una sola misión: ladrar. Literal. La partitura dice «el perro que ladra».',j:'Si un perro logró entrar a un concierto barroco, tú puedes reconocer una tercera mayor.',th:{t:'La primavera',iv:'3M hacia arriba',m:[[64,0.5],[68,0.5],[68,0.5],[68,0.5],[66,0.25],[64,0.25],[71,1.5]],bpm:104}},
  {n:'Joseph Haydn',y:'1732–1809',p:550,f:'En su sinfonía «La sorpresa» metió un acordazo en medio de un pasaje suavecito. La leyenda dice que era para despertar a los que roncaban en primera fila.',j:'El primer jump scare de la historia. La alarma de tu celular le debe derechos de autor.',th:{t:'Sinfonía «La sorpresa»',iv:'3M hacia arriba',m:[[60,0.5],[60,0.5],[64,0.5],[64,0.5],[67,0.5],[67,0.5],[64,1],[65,0.5],[65,0.5],[62,0.5],[62,0.5],[59,0.5],[59,0.5],[55,1]],bpm:92}},
- {n:'Claude Debussy',y:'1862–1918',p:850,f:'En la Exposición de París de 1889 escuchó un gamelán de Java y quedó tan volado que nunca más compuso igual.',j:'Moraleja: escucha cosas raras. Sí, eso incluye la playlist de tu primo.',th:{t:'Claro de luna',iv:'abre con una 3m sonando junta'}},
+ {n:'Claude Debussy',y:'1862–1918',p:850,f:'En la Exposición de París de 1889 escuchó un gamelán de Java y quedó tan volado que nunca más compuso igual.',j:'Moraleja: escucha cosas raras. Sí, eso incluye la playlist de tu primo.',th:{t:'Claro de luna',iv:'abre con una 3m sonando junta',h:3}},
  {n:'Frédéric Chopin',y:'1810–1849',p:1200,f:'Tocaba tan suave que odiaba las salas grandes: dio apenas unos 30 conciertos públicos en toda su vida. Prefería los salones chicos, y ojalá a oscuras.',j:'El rey del «mejor juntémonos en mi casa».',th:{t:'Nocturno Op. 9 n.º 2',iv:'6M hacia arriba',m:[[70,0.5],[79,2.5],[77,0.5],[79,1],[77,0.5],[75,1.5]],bpm:88}},
  {n:'Piotr Chaikovski',y:'1840–1893',p:1600,f:'En París oyó un instrumento recién inventado, la celesta, y quedó loco con el sonido. Mandó a comprar una a escondidas y pidió que no se la mostraran a nadie: no fuera a ser que Rimski-Kórsakov la usara antes que él. La estrenó en el Hada de Azúcar de El cascanueces.',j:'Escondió un instrumento entero para que nadie lo oyera primero. Tú no aguantas ni guardar el regalo del amigo secreto.',th:{t:'El lago de los cisnes',iv:'5J hacia abajo',m:[[78,2],[71,0.5],[73,0.5],[74,0.5],[76,0.5],[78,1.5],[74,0.5],[78,1.5],[74,0.5],[78,1.5],[71,0.5],[74,0.5],[71,0.5],[67,0.5],[74,0.5],[71,2]],bpm:100}},
  {n:'Serguéi Rajmáninov',y:'1873–1943',p:2050,f:'Su primera sinfonía fue un desastre tan grande que pasó tres años sin poder componer. Lo sacó un médico que lo hipnotizaba a diario repitiéndole lo mismo: «Vas a escribir tu concierto. Va a ser excelente».',j:'De tanto oírlo, se lo creyó, y salió el Concierto n.º 2. Tu mamá tenía razón: a punta de repetir, entra. Esta app funciona igual.',th:{t:'Preludio en do sostenido menor',iv:'2m hacia abajo',m:[[57,2],[56,2],[49,4]],bpm:66}},
@@ -948,10 +948,12 @@ function ansId(v){const it=cur();if(!it||it.t!=='id'||it.st!=='ask')return;
  if(hm&&learn&&!ok)setTimeout(()=>{if(cur()===it&&it.st==='done')playSeq(it.q.ins,ivEv(Object.assign({},it.q,{arp:1})))},450);
  $('.cnt').textContent=(S.i+1)+'/'+S.items.length;save()}
 /* fila con la canción de referencia de un intervalo, para las correcciones */
-/* Referencias para intervalos juntos: obras que empiezan con las dos notas a la vez. ch: [[notas], segundos].
-   Claro de luna (Debussy, 1905): la mano derecha parte con fa–la bemol, una 3m, y baja en terceras. */
-const HSONGS={3:{n:'Claro de luna, de Debussy: el comienzo',ch:[[[77,80],2.4],[[73,77],.55],[[72,75],.55],[[73,77],1.1],[[72,75],2.2]]}};
-function playHsong(semi){const g=HSONGS[semi];if(!g)return;const ev=[];let t=0;g.ch.forEach(([ns,d])=>{ns.forEach(n=>ev.push({n,at:t,dur:d+.3,v:.62}));t+=d});stopAll();return playSeq('piano',ev)}
+/* Referencias para intervalos juntos: obras que empiezan con las dos notas a la vez. ev: [inicio, duración, [notas], fuerza], en corcheas; e = segundos por corchea.
+   Claro de luna (Debussy; ed. Fromont, 1905), compases 1 y 2, en 9/8 y sin el silencio inicial: entra la tercera fa–la bemol abajo, una corchea después
+   la misma tercera una octava arriba, que se queda cuatro corcheas; baja a re bemol–fa (cuatro corcheas, ligada al compás 2), después
+   do–mi bemol y re bemol–fa de una corchea cada una, y reposa en do–mi bemol. La mano izquierda sostiene fa–la bemol y luego sol bemol–si doble bemol. */
+const HSONGS={3:{n:'Claro de luna, de Debussy: el comienzo',e:.46,ev:[[0,8,[65,68],.4],[1,4,[77,80],.6],[5,4,[73,77],.56],[8,9,[66,69],.38],[9,1,[72,75],.52],[10,1,[73,77],.54],[11,6,[72,75],.56]]}};
+function playHsong(semi){const g=HSONGS[semi];if(!g)return;const ev=[];g.ev.forEach(([t,d,ns,v])=>ns.forEach(n=>ev.push({n,at:t*g.e,dur:d*g.e+.4,v})));stopAll();return playSeq('piano',ev)}
 const hsongRow=semi=>HSONGS[semi]?`<div class="songrow"><span>Tu referencia para la ${IV[semi].c} juntas: <strong>${esc(HSONGS[semi].n)}</strong></span><button class="mini" data-a="hsong" data-s="${semi}">Oír</button></div>`:'';
 function songRowFor(semi,mode){if(mode==='harm'&&HSONGS[semi])return hsongRow(semi);const d=mode==='desc'?'desc':'asc',g=songInfo(semi,d);
  return g.n?`<div class="songrow"><span>Tu canción para la ${IV[semi].c} ${MODES[d]}: <strong>${esc(g.n)}</strong></span><button class="mini" data-a="song" data-s="${semi}" data-d="${d}">Oír</button></div>`:''}
@@ -1148,7 +1150,7 @@ function loadPortrait(file,i){const r=new FileReader();r.onload=()=>{const im=ne
 function compCard(c,i,open){const w=c.n.split(' '),ini=w[0][0]+w[w.length-1][0],pic=open?portraits()[c.n]:null;
  if(!open)return`<section class="card"><div class="comp lock"><div class="medal">?</div><div class="body"><h3>Marco vacío n.º ${i+1}</h3><p class="muted">${c.need?`Se gana con ${c.need} ovaciones en la gira 1, después de colgar los anteriores. Llevas ${ovations(state)}.`:`Se desbloquea con ${fmtN(c.p)} puntos de ensayo. Te faltan ${fmtN(Math.max(0,c.p-state.points))}.`}</p></div></div></section>`;
  return`<section class="card"><div class="comp"><div class="medal${pic?' pic':''}">${pic?`<img alt="Retrato de ${esc(c.n)}" src="${pic}">`:ini}</div><div class="body"><h2>${esc(c.n)}</h2><p class="muted">${c.y}</p><p>${esc(c.f)}</p><p class="punch">${esc(c.j)}</p>`+
-  (c.th?`<div class="songrow"><span>${esc(c.th.t)}: ${esc(c.th.iv)}</span>${c.th.m?`<button class="mini" data-a="theme" data-v="${i}">Oír</button>`:''}</div>`:'')+`<div class="row"><label class="mini" for="pic-${i}">${pic?'Cambiar retrato':'Poner retrato'}<input class="vh" id="pic-${i}" type="file" accept="image/*" data-pic="${i}"></label>${pic?`<button class="mini" data-a="picdel" data-v="${i}">Quitar</button>`:''}</div></div></div></section>`}
+  (c.th?`<div class="songrow"><span>${esc(c.th.t)}: ${esc(c.th.iv)}</span>${c.th.m||c.th.h?`<button class="mini" data-a="theme" data-v="${i}">Oír</button>`:''}</div>`:'')+`<div class="row"><label class="mini" for="pic-${i}">${pic?'Cambiar retrato':'Poner retrato'}<input class="vh" id="pic-${i}" type="file" accept="image/*" data-pic="${i}"></label>${pic?`<button class="mini" data-a="picdel" data-v="${i}">Quitar</button>`:''}</div></div></div></section>`}
 const unlockedN=()=>unlockedFor(state);
 function finish(){
  const kind=S.kind,L=S.L,log=S.log,before=state.points;let h='',pass_=false,prem_=false,adv_=false,apl_=0;const ti0=titleIdx(state.best||0);markDay();
@@ -1266,10 +1268,11 @@ function audCard(){const A=state.auds;if(!A.length)return'';const f=A[0],l=A[A.l
    Cuatro pestañas. Resumen responde «cómo voy» y «qué sigue»; Evolución muestra el cambio en el tiempo; Hábito, la constancia y los récords;
    Detalle conserva las tablas de siempre. Criterios (base-cientifica.md, sección 15): mostrar avances chicos y frecuentes, comparar contigo mismo
    y no con otros, poner a la vista las metas más cercanas, y no dejar que una racha cortada borre lo acumulado.
-   Colores validados sobre el marfil de la app: tres series (azul, ocre, magenta) y dos rampas de un solo tono (verde = nivel, bronce = minutos). */
+   Los colores son variables CSS (--s1..3, --lv1..5, --cal1..4) con un juego para el modo claro y otro para el oscuro, cada uno validado sobre su fondo:
+   tres series (azul, ocre, magenta) y dos rampas de un solo tono (verde = nivel, bronce = minutos). En SVG van por style, no por atributo. */
 let statTab='res',statSel=null,trendMode='acc',tipFor=null;
-const MD3=['asc','desc','harm'],SER={asc:['Sube','#1f6fb5'],desc:['Baja','#b98900'],harm:['Juntas','#c2417c']};
-const LVC=['','#86b998','#62a07f','#428665','#2f6b4f','#183f2e'],CALC=['','#d0ad57','#aa8631','#80631f','#523f12'];
+const MD3=['asc','desc','harm'],SER={asc:['Sube','var(--s1)'],desc:['Baja','var(--s2)'],harm:['Juntas','var(--s3)']};
+const LVC=['','var(--lv1)','var(--lv2)','var(--lv3)','var(--lv4)','var(--lv5)'],CALC=['','var(--cal1)','var(--cal2)','var(--cal3)','var(--cal4)'];
 const DOW=['dom','lun','mar','mié','jue','vie','sáb'],MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const dObj=k=>new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10));
 const dLab=k=>{const d=dObj(k);return DOW[d.getDay()]+' '+d.getDate()+' '+MES[d.getMonth()]};
@@ -1304,9 +1307,9 @@ function lineChart(keys,series,o){const W=324,H=o.h||168,L=o.L||34,R=12,T=12,B=2
  const every=n>10?3:n>6?2:1;keys.forEach((k,i)=>{if((n-1-i)%every===0)s+=`<text class="ax" x="${x(i).toFixed(1)}" y="${H-6}" text-anchor="middle">${i===n-1&&k===dayKey()?'hoy':dObj(k).getDate()}</text>`});
  s+=`<line class="xh" y1="${T}" y2="${T+ph}"/>`;
  series.forEach(S=>{let d='',last=-1;S.pts.forEach((p,i)=>{if(!p)return;d+=(d?'L':'M')+x(i).toFixed(1)+' '+y(p.v).toFixed(1);last=i});
-  if(o.area&&d&&last>=0){const first=S.pts.findIndex(Boolean);s+=`<path d="${d}L${x(last).toFixed(1)} ${T+ph}L${x(first).toFixed(1)} ${T+ph}Z" fill="${S.color}" opacity=".1"/>`}
-  if(d)s+=`<path class="ln" d="${d}" stroke="${S.color}"/>`;
-  S.pts.forEach((p,i)=>{if(p)s+=`<circle class="pt" cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${i===last?4.5:3}" fill="${S.color}"/>`});
+  if(o.area&&d&&last>=0){const first=S.pts.findIndex(Boolean);s+=`<path d="${d}L${x(last).toFixed(1)} ${T+ph}L${x(first).toFixed(1)} ${T+ph}Z" style="fill:${S.color}" opacity=".12"/>`}
+  if(d)s+=`<path class="ln" d="${d}" style="stroke:${S.color}"/>`;
+  S.pts.forEach((p,i)=>{if(p)s+=`<circle class="pt" cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${i===last?4.5:3}" style="fill:${S.color}"/>`});
   if(o.endLabel&&last>=0)s+=`<text class="vl" x="${Math.min(W-2,x(last)+8).toFixed(1)}" y="${(y(S.pts[last].v)-8).toFixed(1)}" text-anchor="end">${o.endLabel(S.pts[last].v)}</text>`});
  keys.forEach((k,i)=>{const rows=series.map(S=>S.pts[i]?S.pts[i].tip+'|'+S.name+'|'+S.color:null).filter(Boolean);
   if(rows.length)s+=`<rect class="hit" tabindex="0" x="${(x(i)-Math.max(12,stp/2)).toFixed(1)}" y="${T}" width="${Math.max(24,stp).toFixed(1)}" height="${ph}" data-cx="${x(i).toFixed(1)}" data-tip="${esc([dLab(k)].concat(rows).join('\n'))}"/>`});
@@ -1320,14 +1323,14 @@ function weekCard(){const K=dkeys(7),A=aggDays(K),B=aggDays(dkeys(7,7)),hasB=B.n
  const mins=K.map(k=>state.days[k]?(state.days[k].sec||0)/60:0),best=Math.max(...mins),mx=Math.max(20,best*1.15),W=324,H=124,L=4,R=4,T=18,Bm=20,pw=W-L-R,ph=H-T-Bm,bw=24,stp=pw/7,y=v=>T+ph*(1-v/mx);
  let s=`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Minutos de ensayo por día en los últimos 7 días">`,bars='',labs='',hits='';
  K.forEach((k,i)=>{const v=mins[i],D=state.days[k],cx=L+stp*(i+.5),td=i===6,h=v>0?Math.max(3,ph*v/mx):0;
-  if(v>0)bars+=`<path d="${rbar(cx-bw/2,T+ph-h,bw,h,4)}" fill="${td?'var(--pri)':'#aa8631'}"/>`;
+  if(v>0)bars+=`<path d="${rbar(cx-bw/2,T+ph-h,bw,h,4)}" style="fill:${td?'var(--pri)':'var(--bar)'}"/>`;
   if(Math.round(v)>0&&(td||v===best))labs+=`<text class="vl halo" x="${cx.toFixed(1)}" y="${(T+ph-h-5).toFixed(1)}" text-anchor="middle">${Math.round(v)}</text>`;
   labs+=`<text class="ax${td?' on':''}" x="${cx.toFixed(1)}" y="${H-5}" text-anchor="middle">${td?'hoy':DOW[dObj(k).getDay()]}</text>`;
   hits+=`<rect class="hit" tabindex="0" x="${(cx-stp/2).toFixed(1)}" y="${T}" width="${stp.toFixed(1)}" height="${ph}" data-tip="${esc(dLab(k)+'\n'+Math.round(v)+' min|de ensayo'+(D?'\n'+((D.q||0)+(D.o||0))+'|preguntas':''))}"/>`});
  s+=bars+`<line class="gl" x1="${L}" x2="${W-R}" y1="${T+ph}" y2="${T+ph}"/><line class="ref" x1="${L}" x2="${W-R}" y1="${y(15).toFixed(1)}" y2="${y(15).toFixed(1)}"/>`+labs+hits+'</svg>';
  return`<section class="card hero"><p class="eyebrow">Últimos 7 días</p><h2>${head}</h2>
   <div class="kpi"><div><b>${fmtN(min)}</b><span>minutos</span>${dl(min,minB,' min')}</div><div><b>${fmtN(qs)}</b><span>preguntas</span>${dl(qs,B.q+B.o,'')}</div><div><b>${acc==null?'–':acc+' %'}</b><span>aciertos sin pista</span>${dl(acc,accB,' pts')}</div></div>
-  ${hasB?'<p class="muted sm">Las flechas comparan con los 7 días anteriores.</p>':''}<div class="lg"><span><i class="sq" style="background:#aa8631"></i>Minutos por día</span><span><i class="sq" style="background:var(--pri)"></i>Hoy</span><span><i class="dsh"></i>Meta diaria: 15 min</span></div>${s}
+  ${hasB?'<p class="muted sm">Las flechas comparan con los 7 días anteriores.</p>':''}<div class="lg"><span><i class="sq" style="background:var(--bar)"></i>Minutos por día</span><span><i class="sq" style="background:var(--pri)"></i>Hoy</span><span><i class="dsh"></i>Meta diaria: 15 min</span></div>${s}
   ${tvTable(['Día','Minutos','Preguntas'],K.map((k,i)=>[dLab(k),Math.round(mins[i]),state.days[k]?(state.days[k].q||0)+(state.days[k].o||0):0]))}</section>`}
 function winsCard(){const lim=addDays(-14),W=state.wins.filter(w=>w.d>=lim).slice(-6).reverse();let h=`<section class="card"><h2>Victorias recientes</h2>`;
  if(W.length)h+=W.map(w=>`<div class="win">${STAR}<span>${esc(winTxt(w))}</span><em>${dRel(w.d)}</em></div>`).join('');
@@ -1386,11 +1389,11 @@ function baCard(){const A0=state.auds[0];if(!A0||!A0.c)return'';
  let s=`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Aciertos por intervalo: primera audición frente a ${span}">`;
  [0,50,100].forEach(t=>{s+=`<line class="gl" x1="${x(t)}" x2="${x(t)}" y1="${T-4}" y2="${H-2}"/><text class="ax" x="${x(t)}" y="10" text-anchor="middle">${t} %</text>`});
  rows.forEach((r,j)=>{const cy=T+RH*j+RH/2,d=Math.round(r.a-r.b);
-  s+=`<text class="lb" x="0" y="${cy+4}">${IV[r.i].c}</text><line x1="${x(r.b).toFixed(1)}" x2="${x(r.a).toFixed(1)}" y1="${cy}" y2="${cy}" stroke="#86b998" stroke-width="2"/>`+
-   `<circle class="pt" cx="${x(r.b).toFixed(1)}" cy="${cy}" r="5" fill="#86b998"/><circle class="pt" cx="${x(r.a).toFixed(1)}" cy="${cy}" r="5" fill="#2f6b4f"/><text class="vl" x="${W}" y="${cy+4}" text-anchor="end">${Math.round(r.a)} %</text>`+
-   `<rect class="hit" tabindex="0" x="0" y="${cy-RH/2}" width="${W}" height="${RH}" data-tip="${esc(IV[r.i].c+' · '+IV[r.i].n+'\n'+Math.round(r.b)+' %|en la audición ('+r.bo+' de '+r.bn+')|#86b998\n'+Math.round(r.a)+' %|ahora ('+r.ao+' de '+r.an+')|#2f6b4f\n'+(d>0?'+':'')+d+' pts|de diferencia')}"/>`});
+  s+=`<text class="lb" x="0" y="${cy+4}">${IV[r.i].c}</text><line x1="${x(r.b).toFixed(1)}" x2="${x(r.a).toFixed(1)}" y1="${cy}" y2="${cy}" style="stroke:var(--dA)" stroke-width="2"/>`+
+   `<circle class="pt" cx="${x(r.b).toFixed(1)}" cy="${cy}" r="5" style="fill:var(--dA)"/><circle class="pt" cx="${x(r.a).toFixed(1)}" cy="${cy}" r="5" style="fill:var(--dB)"/><text class="vl" x="${W}" y="${cy+4}" text-anchor="end">${Math.round(r.a)} %</text>`+
+   `<rect class="hit" tabindex="0" x="0" y="${cy-RH/2}" width="${W}" height="${RH}" data-tip="${esc(IV[r.i].c+' · '+IV[r.i].n+'\n'+Math.round(r.b)+' %|en la audición ('+r.bo+' de '+r.bn+')|var(--dA)\n'+Math.round(r.a)+' %|ahora ('+r.ao+' de '+r.an+')|var(--dB)\n'+(d>0?'+':'')+d+' pts|de diferencia')}"/>`});
  return`<section class="card"><h2>Antes y ahora</h2><p class="muted">Cada intervalo que ya ensayas: cómo te fue en tu primera audición y cómo te va en ${span}, sin pistas.</p>
-  <div class="lg"><span><i class="sq" style="background:#86b998;border-radius:50%"></i>Audición del ${dLab(A0.d)}</span><span><i class="sq" style="background:#2f6b4f;border-radius:50%"></i>Ahora</span></div>${s}</svg>
+  <div class="lg"><span><i class="sq" style="background:var(--dA);border-radius:50%"></i>Audición del ${dLab(A0.d)}</span><span><i class="sq" style="background:var(--dB);border-radius:50%"></i>Ahora</span></div>${s}</svg>
   <p class="muted sm">La audición fueron 3 preguntas por intervalo, así que es una referencia gruesa. A los 28 días la app te ofrece repetirla.</p>
   ${tvTable(['Intervalo','Audición','Ahora'],rows.map(r=>[IV[r.i].c,Math.round(r.b)+' % ('+r.bo+' de '+r.bn+')',Math.round(r.a)+' % ('+r.ao+' de '+r.an+')']))}</section>`}
 function pairTotals(){const tot={};MD3.forEach(m=>Object.keys(state.conf[m]).forEach(p=>{const[a,b]=p.split('>').map(Number);if(a!==b){const k=Math.min(a,b)+'-'+Math.max(a,b);tot[k]=(tot[k]||0)+state.conf[m][p]}}));return tot}
@@ -1403,7 +1406,7 @@ function confCard(){const tot=pairTotals(),top=Object.keys(tot).sort((a,b)=>tot[
 function ixCard(){const x=ixTrend(),ks=Object.keys(state.days).filter(k=>state.days[k].ix!=null).sort().slice(-30);
  let h=`<section class="card"><div class="row sb"><h2>Índice de oído</h2><span class="num">${x.now} de 100</span></div><p class="muted">Suma los niveles de tus 36 habilidades. No es tu porcentaje de aciertos: sube solo cuando consolidas.${x.d!=null&&x.d!==0?` En la última semana: ${x.d>0?'+':''}${x.d}.`:''}</p>`;
  if(ks.length>1){const mx=Math.max(10,Math.ceil(Math.max(...ks.map(k=>state.days[k].ix))*1.25/10)*10);
-  h+=lineChart(ks,[{name:'Índice de oído',color:'#2f6b4f',pts:ks.map(k=>({v:state.days[k].ix,tip:state.days[k].ix+' puntos'}))}],{min:0,max:mx,ticks:[0,mx/2,mx],fmt:v=>v,L:22,h:140,area:1,endLabel:v=>v,label:'Índice de oído por día ensayado'})+
+  h+=lineChart(ks,[{name:'Índice de oído',color:'var(--good)',pts:ks.map(k=>({v:state.days[k].ix,tip:state.days[k].ix+' puntos'}))}],{min:0,max:mx,ticks:[0,mx/2,mx],fmt:v=>v,L:22,h:140,area:1,endLabel:v=>v,label:'Índice de oído por día ensayado'})+
    `<p class="muted sm">Un punto por día ensayado; abajo, el día del mes.</p>`+tvTable(['Día','Índice'],ks.map(k=>[dLab(k),state.days[k].ix]))}
  else h+=`<p class="muted sm">Con dos días de ensayo aparece la curva.</p>`;return h+'</section>'}
 function stEvo(){return trendCard()+baCard()+confCard()+ixCard()}
@@ -1418,7 +1421,7 @@ function calCard(){const t=new Date(),tk=dayKey(t),dow=(t.getDay()+6)%7,WK=12,st
  const wkRows=[];for(let w=WK-1;w>=0&&wkRows.length<8;w--){let n=0,sec=0;const d0=new Date(start);d0.setDate(start.getDate()+7*w);for(let r=0;r<7;r++){const d=new Date(d0);d.setDate(d0.getDate()+r);const D=state.days[dayKey(d)];if(D&&((D.sec||0)>=60||D.q||D.o)){n++;sec+=D.sec||0}}if(n)wkRows.push([dLab(dayKey(d0)),n+' de 7',Math.round(sec/60)])}
  return`<section class="card"><h2>Calendario de ensayo</h2><div class="kpi"><div><b>${streakNow()}</b><span>${streakNow()===1?'día':'días'} de racha</span></div><div><b>${state.best||0}</b><span>racha más larga</span></div><div><b>${act}</b><span>${act===1?'día ensayado':'días ensayados'}</span></div></div>
   <div class="cal" role="img" aria-label="Calendario de las últimas 12 semanas">${h}</div>
-  <div class="lg"><span>Menos</span>${[0,1,2,3,4].map(b=>`<span><i class="sq" style="background:${b?CALC[b]:'var(--soft)'}"></i></span>`).join('')}<span>Más</span><span>Los dos tonos más oscuros: meta de 15 min cumplida</span></div>
+  <div class="lg"><span>Menos</span>${[0,1,2,3,4].map(b=>`<span><i class="sq" style="background:${b?CALC[b]:'var(--soft)'}"></i></span>`).join('')}<span>Más</span><span>Los dos tonos de la derecha: meta de 15 min cumplida</span></div>
   <p class="muted sm">Los días ensayados no se pierden aunque la racha se corte. Toca un día para ver sus minutos.</p>${wkRows.length?tvTable(['Semana del','Días','Minutos'],wkRows):''}</section>`}
 function recCard(){let dq=[0,''],dm=[0,''],da=[0,''],bg=null;Object.keys(state.days).forEach(k=>{const D=state.days[k],q=(D.q||0)+(D.o||0),m=(D.sec||0)/60;if(q>dq[0])dq=[q,k];if(m>dm[0])dm=[m,k];if((D.q||0)>=20){const a=100*D.ok/D.q;if(a>da[0])da=[a,k]}});
  Object.keys(state.tests).forEach(id=>{const t=state.tests[id];if(t&&t.best!=null&&(!bg||t.best>bg[0]))bg=[t.best,+id,t.bd||'']});
@@ -1448,8 +1451,8 @@ function dianaCard(){const C=state.cn||[];if(!C.length)return state.mic[0]||MIC?
  const v=C.map(c=>c[0]),n=v.length,hit=v.filter(c=>Math.abs(c)<=15).length,okn=v.filter(c=>Math.abs(c)<=50).length,srt=[...v].sort((a,b)=>a-b),med=srt[Math.floor(n/2)];
  const W=324,H=104,L=8,R=8,T=14,ph=58,pw=W-L-R,x=c=>L+pw*(Math.max(-100,Math.min(100,c))+100)/200;
  let s=`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Desviación en cents de tus últimas ${n} notas cantadas">`+
-  `<rect x="${x(-50)}" y="${T}" width="${x(50)-x(-50)}" height="${ph}" rx="6" fill="#86b998" opacity=".22"/><rect x="${x(-15)}" y="${T}" width="${x(15)-x(-15)}" height="${ph}" rx="4" fill="#86b998" opacity=".5"/><line class="gl" x1="${x(0)}" x2="${x(0)}" y1="${T-4}" y2="${T+ph+4}"/>`;
- v.forEach((c,i)=>{const out=Math.abs(c)>100,cy=T+8+((i*37)%(ph-16));s+=`<circle class="pt" cx="${x(c).toFixed(1)}" cy="${cy}" r="4" fill="${out?'none':'#1f6fb5'}" ${out?'stroke="#1f6fb5" style="stroke:#1f6fb5;stroke-width:1.5"':''}/>`});
+  `<rect x="${x(-50)}" y="${T}" width="${x(50)-x(-50)}" height="${ph}" rx="6" style="fill:var(--dA)" opacity=".22"/><rect x="${x(-15)}" y="${T}" width="${x(15)-x(-15)}" height="${ph}" rx="4" style="fill:var(--dA)" opacity=".5"/><line class="gl" x1="${x(0)}" x2="${x(0)}" y1="${T-4}" y2="${T+ph+4}"/>`;
+ v.forEach((c,i)=>{const out=Math.abs(c)>100,cy=T+8+((i*37)%(ph-16));s+=`<circle class="pt" cx="${x(c).toFixed(1)}" cy="${cy}" r="4" style="${out?'fill:none;stroke:var(--s1);stroke-width:1.5':'fill:var(--s1)'}"/>`});
  [-100,-50,0,50,100].forEach(t=>{s+=`<text class="ax" x="${x(t)}" y="${T+ph+16}" text-anchor="${t===-100?'start':t===100?'end':'middle'}">${t>0?'+':''}${t}</text>`});
  s+=`<text class="ax" x="${L}" y="${H-2}">← más grave</text><text class="ax" x="${W-R}" y="${H-2}" text-anchor="end">más agudo →</text></svg>`;
  return`<section class="card"><h2>Diana de afinación</h2><p class="muted">Tus últimas ${n} notas cantadas con micrófono: cada punto es cuántos cents quedaste de la nota (100 cents = un semitono).</p>
@@ -1656,7 +1659,7 @@ const ACT={
  arp(){const it=cur();if(it&&it.q)playSeq(it.q.ins,ivEv(Object.assign({},it.q,{arp:1})))},
  pre(){const it=cur();if(it&&it.q)playSeq(it.q.ins,ivEv(Object.assign({},it.q,{np:0})))},
  resol(d){const it=cur(),semi=+d.s,q=it&&it.q&&it.q.semi===semi?it.q:null;ensureCtx();playResol(semi,q?q.root:60,q?q.ins:'piano')},
- theme(d){ensureCtx();const c=COMP[+d.v];if(c&&c.th&&c.th.m)playNotes(c.th.i,c.th)},
+ theme(d){ensureCtx();const c=COMP[+d.v];if(c&&c.th&&c.th.h)playHsong(c.th.h);else if(c&&c.th&&c.th.m)playNotes(c.th.i,c.th)},
  mf(d){statMode=d.v;const y=main.scrollTop;render();main.scrollTop=y},
  st(d){statTab=d.v;statSel=null;render();main.scrollTop=0},
  ms(d){statSel=statSel===d.v?null:d.v;const y=main.scrollTop;render();main.scrollTop=y},
