@@ -198,9 +198,51 @@ input[type=range]{width:100%;accent-color:var(--pri);height:32px}
 body.stage .grade{border-color:var(--brass);color:var(--brass)}
 .critic h2{font-style:italic}
 /* estadísticas */
+/* estadísticas: pestañas, cifras, gráficos */
+.sgm{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--soft);border-radius:12px;padding:4px}
+.sgm button{border:0;background:none;border-radius:9px;padding:9px 2px;font:700 13px var(--body);color:var(--muted);cursor:pointer}
+.sgm button[aria-selected="true"],.sgm button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(29,20,18,.14)}
+.sgm.sm button{font-size:12.5px;padding:7px 2px}
+.muted.sm{font-size:12.5px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi div{min-width:0}
+.kpi b{display:block;font:600 27px/1.1 var(--body);letter-spacing:-.01em}.kpi span{display:block;font-size:12.5px;color:var(--muted);line-height:1.25}
+.dl{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px}.dl.up{color:var(--good)}
+svg.ch{display:block;width:100%;height:auto;overflow:visible}
+.ch .gl{stroke:var(--line);stroke-width:1}.ch .ax{font:500 10px var(--body);fill:var(--muted);font-variant-numeric:tabular-nums}.ch .ax.on{font-weight:800;fill:var(--ink)}
+.ch .lb{font:700 12px var(--display);fill:var(--ink)}.ch .vl{font:700 11px var(--body);fill:var(--ink);font-variant-numeric:tabular-nums}
+.ch .halo{paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+.ch .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ch .pt{stroke:var(--surface);stroke-width:2}
+.ch .ref{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 4}.ch .xh{stroke:var(--muted);stroke-width:1;display:none}
+.ch .hit{fill:transparent;cursor:pointer;outline:none}.ch .hit:focus-visible{fill:rgba(29,20,18,.06)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--muted);align-items:center}.lg span{display:inline-flex;align-items:center;gap:5px}
+.lg i{width:14px;height:2px;border-radius:1px;flex:none}.lg i.sq{width:11px;height:11px;border-radius:3px}.lg b{color:var(--ink);font-variant-numeric:tabular-nums}.lg i.dsh{height:0;width:16px;border-top:2px dashed var(--muted);border-radius:0}
+.tv summary{font-size:12.5px;color:var(--muted);cursor:pointer;font-weight:700}
+.tv table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px;font-variant-numeric:tabular-nums}
+.tv td,.tv th{padding:4px 6px;border-top:1px solid var(--line);text-align:right;font-weight:500}.tv th{color:var(--muted);font-weight:700;border-top:0}.tv td:first-child,.tv th:first-child{text-align:left}
+.map{display:grid;grid-template-columns:42px repeat(12,1fr);gap:2px;align-items:center}
+.map .hd{font:700 9.5px var(--body);color:var(--muted);text-align:center}.map .rl{font-size:12px;color:var(--muted)}
+.mc{position:relative;border:0;padding:0;height:32px;border-radius:5px;font:700 12px var(--body);cursor:pointer;background:var(--soft);color:var(--muted)}
+.mc.lx{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.mc.l1{background:#86b998;color:#1d1412}.mc.l2{background:#62a07f;color:#1d1412}.mc.l3{background:#428665;color:#fff}.mc.l4{background:#2f6b4f;color:#fff}.mc.l5{background:#183f2e;color:#fff}
+.mc.sel{outline:2px solid var(--ink);outline-offset:1px;z-index:1}
+.mc .up,.mc .dn{position:absolute;right:2px;border:3px solid transparent}.mc .up{top:2px;border-top:0;border-bottom:4px solid currentColor}.mc .dn{bottom:2px;border-bottom:0;border-top:4px solid currentColor}
+.mdet{display:flex;flex-direction:column;gap:2px;background:var(--bg);border-radius:10px;padding:10px 12px}
+.goal{display:grid;gap:5px;padding:10px 0;border-top:1px solid var(--line)}.goal:first-of-type{border-top:0;padding-top:0}.goal strong{font-size:14.5px;flex:1;min-width:0}
+.goal .mt{height:8px;border-radius:999px;background:#ecdcae;overflow:hidden}.goal .mt span{display:block;height:100%;border-radius:999px;background:#aa8631}
+.win{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}.win:first-of-type{border-top:0}
+.win svg{flex:none;width:17px;height:17px;color:var(--brass-d);margin-top:2px}.win span{flex:1;min-width:0}.win em{font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap;margin-top:2px}
+.cal{display:grid;grid-template-columns:14px repeat(12,1fr);gap:3px;align-items:center}
+.cal i{aspect-ratio:1;border-radius:4px;background:var(--soft);outline:none}.cal i.f{background:none}.cal i.c1{background:#d0ad57}.cal i.c2{background:#aa8631}.cal i.c3{background:#80631f}.cal i.c4{background:#523f12}
+.cal i.td{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--ink)}.cal i:focus-visible{box-shadow:0 0 0 2px var(--pri)}
+.cal .rl,.cal .ml{font:600 9.5px var(--body);color:var(--muted)}.cal .ml{white-space:nowrap;overflow:visible}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fact{background:var(--bg);border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.fact b{font:600 22px/1.15 var(--body);letter-spacing:-.01em;overflow-wrap:anywhere}.fact span{font-size:12.5px;color:var(--muted);line-height:1.3}.fact em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--brass-d)}
+#tip{position:fixed;z-index:60;max-width:250px;background:var(--ink);color:#fff8ea;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.4;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.28);display:none}
+#tip .h{font-weight:700;opacity:.8;margin-bottom:2px}#tip .r{display:flex;gap:6px;align-items:center}#tip b{font-weight:800;font-variant-numeric:tabular-nums}#tip .k{width:12px;height:2px;border-radius:1px;flex:none}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
-.tile b{display:block;font:800 26px/1 var(--display);font-variant-numeric:tabular-nums}.tile span{font-size:13px;color:var(--muted)}
+.tile b{display:block;font:600 24px/1.1 var(--body);letter-spacing:-.01em}.tile span{font-size:13px;color:var(--muted)}
 .mx{display:grid;grid-template-columns:26px repeat(12,1fr);gap:2px;font-size:10px;font-variant-numeric:tabular-nums}
 .mx div{aspect-ratio:1;display:grid;place-items:center;border-radius:4px;background:var(--soft);min-width:0}.mx div.v{color:#1d1412;font-weight:700}
 .mx .h{background:none;font-weight:700;color:var(--muted);font-size:9.5px}
@@ -373,7 +415,7 @@ const titleIdx=b=>{let i=0;TITLES.forEach((t,k)=>{if(b>=t[0])i=k});return i};
 
 /* ---------- estado y guardado ---------- */
 const LS='oido.v1';
-function fresh(){return{v:1,updatedAt:0,points:0,rp:0,lib:false,pool:{},adv:{},rot:{},m23:1,songNotes:{},voice:[43,67],wdp:0,wide:[0,0],diag:false,order:[1,2,3,4,5,6],passed:{},skills:{},conf:{asc:{},desc:{},harm:{}},ins:{},disc:[0,0],sing:[0,0],kb:[0,0],mic:[0,0],tonal:[0,0],nts:[0,0],ntp:0,auds:[],spd:{},gap:{},days:{},streak:{n:0,last:'',grace:''},best:0,songs:{},songIns:{},misses:[],tests:{},seen:0}}
+function fresh(){return{v:1,updatedAt:0,points:0,rp:0,lib:false,pool:{},adv:{},rot:{},m23:1,m24:1,wins:[],rec:{},snap:null,cn:[],old:{sec:0,q:0,ok:0,o:0,n:0},run:0,tixAll:0,x0:dayKey(),songNotes:{},voice:[43,67],wdp:0,wide:[0,0],diag:false,order:[1,2,3,4,5,6],passed:{},skills:{},conf:{asc:{},desc:{},harm:{}},ins:{},disc:[0,0],sing:[0,0],kb:[0,0],mic:[0,0],tonal:[0,0],nts:[0,0],ntp:0,auds:[],spd:{},gap:{},days:{},streak:{n:0,last:'',grace:''},best:0,songs:{},songIns:{},misses:[],tests:{},seen:0}}
 /* Nota del crítico: letra según los aciertos sobre 20. */
 const GRADES=[[20,'S'],[19,'A+'],[18,'A'],[17,'B+'],[16,'B'],[15,'C+'],[14,'C'],[12,'D'],[0,'F']];
 const gradeOf=sc=>GRADES.find(g=>sc>=g[0])[1];
@@ -389,6 +431,14 @@ function migrate(d){const s=Object.assign(fresh(),d||{});const f=fresh();
  if(/^\s*overflow\s*$/i.test(s.songs['6-desc']||''))delete s.songs['6-desc']; // el nombre correcto es Even Flow
  if(d&&d.rp===undefined){let r=s.diagPts?50:0;Object.values(s.days).forEach(x=>{r+=(x.ok||0)*2+(x.goal?30:0)});s.rp=r}
  s.rp=+s.rp||0;s.lib=!!s.lib;
+ if(!Array.isArray(s.wins))s.wins=[];if(!s.rec||typeof s.rec!=='object')s.rec={};if(!Array.isArray(s.cn))s.cn=[];
+ if(!s.old||typeof s.old!=='object')s.old={sec:0,q:0,ok:0,o:0,n:0};s.run=+s.run||0;s.tixAll=+s.tixAll||0;
+ /* 23 dic (estadísticas): cada día guarda ahora aciertos por habilidad, confusiones y niveles. Lo que queda en el historial de cada
+    habilidad (sus últimas 20 respuestas) se reparte una vez en los días ya practicados, para que los gráficos no partan vacíos. */
+ if(d&&!d.m24){s.m24=1;s.x0=dayKey();
+  Object.keys(s.skills).forEach(k=>(s.skills[k].r||[]).forEach(r=>{const D=s.days[r[4]];if(!D||r[2])return;const m=D.s||(D.s={}),e=m[k]||(m[k]=[0,0]);e[0]++;if(r[0])e[1]++}));
+  Object.keys(s.tests).forEach(id=>{const t=s.tests[id],i=Math.max(0,(s.order||[]).indexOf(+id));if(t&&t.best!=null)s.tixAll+=Math.round(VENUES[i%VENUES.length].cap*t.best/20)})}
+ if(!s.x0)s.x0=dayKey();
  /* 23 dic: (1) el nivel de las juntas se había ganado sobre todo con la nota previa, que ahora es una pista; se deja en 1 como máximo
     si las últimas respuestas sin nota previa no llegan a 75 %, para que partan en piano y sin variaciones. (2) Conciertos ya dados con 16 o 17
     cuentan como aprobados para avanzar. (3) Se quitan de pendientes los de conciertos futuros que pasen de 4. */
@@ -431,7 +481,10 @@ function queueRemote(now){if(!docRef||!remoteOk)return;dirty=true;clearTimeout(r
 async function flush(){if(writing||!dirty)return;writing=true;dirty=false;
  try{await docRef.set(JSON.parse(JSON.stringify(state)))}catch(e){if(e&&(e.code==='invalid_argument'||e.code==='revoked'||e.code==='not_granted')){remoteOk=false;setSync('local')}}
  writing=false;if(dirty)queueRemote(true)}
-function prune(){const ks=Object.keys(state.days).sort();while(ks.length>60)delete state.days[ks.shift()]}
+/* Los días se guardan livianos por 400 días (minutos, preguntas, índice); el detalle por habilidad, solo 60. Lo que se borra queda sumado en state.old. */
+function prune(){const ks=Object.keys(state.days).sort(),lim=addDays(-60);
+ while(ks.length>400){const k=ks.shift(),d=state.days[k],o=state.old||(state.old={sec:0,q:0,ok:0,o:0,n:0});o.sec+=d.sec||0;o.q+=d.q||0;o.ok+=d.ok||0;o.o+=d.o||0;o.n++;delete state.days[k]}
+ for(const k of ks){if(k>=lim)break;const d=state.days[k];if(d.s||d.x||d.lv){delete d.s;delete d.x;delete d.lv}}}
 function save(now){state.updatedAt=Date.now();prune();saveLocal();queueRemote(now)}
 async function initRemote(){
  if(!(window.claude&&window.claude.use)){setSync('local');return}
@@ -449,6 +502,28 @@ async function initRemote(){
   },()=>{clearTimeout(timer);remoteOk=false;setSync('local')});
  }catch(e){clearTimeout(timer);setSync('local')}
 }
+function cntO(){const t=today();t.o=(t.o||0)+1} // preguntas de comparar, cantar y teclado del día
+/* foto del día: índice y nivel de las 36 habilidades («-» = sin ensayar), en el orden 2m sube, 2m baja, 2m juntas, 2M sube… */
+function stampDay(){const t=today();t.ix=earIndex();t.lv=ALL.map(i=>['asc','desc','harm'].map(m=>{const k=state.skills[i+'-'+m];return k&&k.r&&k.r.length?Math.max(0,Math.min(5,+k.box||0)):'-'}).join('')).join('')}
+/* Victorias: se comparan dos fotos del progreso (antes y después de cada sesión) y lo que mejoró queda anotado con su fecha. */
+function snapNow(){const b={},g={};Object.keys(state.skills).forEach(k=>b[k]=+state.skills[k].box||0);Object.keys(state.tests).forEach(id=>g[id]=+state.tests[id].best||0);
+ let dq=0;Object.values(state.days).forEach(d=>{dq=Math.max(dq,(d.q||0)+(d.o||0))});
+ return{b,g,ix:earIndex(),u:unlockedFor(state),ti:titleIdx(state.best||0),run:(state.rec.run||[0])[0],dq,pool:Object.keys(state.pool)}}
+function addWin(w){w.d=dayKey();const W=state.wins,same=W.findIndex(x=>x.d===w.d&&x.t===w.t&&(w.t==='up'||w.t==='run'||w.t==='dq'||w.t==='ix'||(w.t==='grade'&&x.id===w.id)));
+ if(same>=0){if(w.t==='up')w.ks=[...new Set(W[same].ks.concat(w.ks))];W.splice(same,1)}W.push(w);if(W.length>60)W.shift()}
+function detectWins(){const now=snapNow(),was=state.snap;state.snap=now;if(!was)return;
+ const up=[];Object.keys(now.b).forEach(k=>{const a=(was.b||{})[k]||0,b=now.b[k];if(b>a){if(b>=5)addWin({t:'top',k});else up.push(k)}});if(up.length)addWin({t:'up',ks:up});
+ (was.pool||[]).forEach(k=>{if(!state.pool[k])addWin({t:'pool',k})});
+ Object.keys(now.g).forEach(id=>{const a=(was.g||{})[id]||0,b=now.g[id];if(b>a&&b>=14)addWin({t:'grade',id:+id,sc:b})});
+ for(let i=was.u||0;i<now.u;i++)addWin({t:'comp',i});
+ if(now.ti>(was.ti||0))addWin({t:'title',i:now.ti});
+ if(Math.floor(now.ix/5)>Math.floor((was.ix||0)/5))addWin({t:'ix',v:Math.floor(now.ix/5)*5});
+ if(now.run>(was.run||0)&&now.run>=8)addWin({t:'run',v:now.run});
+ if(now.dq>(was.dq||0)&&now.dq>=40&&Object.keys(state.days).length>1)addWin({t:'dq',v:now.dq});
+ /* una confusión frecuente que lleva 7 días sin aparecer, habiendo tenido oportunidades */
+ if(state.x0&&dayDiff(state.x0,dayKey())>=7){const tot={};['asc','desc','harm'].forEach(m=>Object.keys(state.conf[m]).forEach(p=>{const[a,b]=p.split('>').map(Number);if(a!==b){const k=Math.min(a,b)+'-'+Math.max(a,b);tot[k]=(tot[k]||0)+state.conf[m][p]}}));
+  const err={},opp={};for(let i=0;i<7;i++){const D=state.days[addDays(-i)];if(!D)continue;Object.keys(D.x||{}).forEach(p=>{const[a,b]=p.split('>').map(Number),k=Math.min(a,b)+'-'+Math.max(a,b);err[k]=(err[k]||0)+D.x[p]});Object.keys(D.s||{}).forEach(k=>{const i2=k.split('-')[0];opp[i2]=(opp[i2]||0)+D.s[k][0]})}
+  const lim=addDays(-21);Object.keys(tot).forEach(k=>{const[a,b]=k.split('-');if(tot[k]>=4&&!err[k]&&(opp[a]||0)+(opp[b]||0)>=10&&!state.wins.some(w=>w.t==='conf'&&w.a===+a&&w.b===+b&&w.d>=lim))addWin({t:'conf',a:+a,b:+b})})}}
 function today(){const k=dayKey();return state.days[k]||(state.days[k]={sec:0,q:0,ok:0,h:0,goal:0})}
 function sk(semi,mode){const k=semi+'-'+mode;return state.skills[k]||(state.skills[k]={box:0,due:'',r:[]})}
 function streakNow(){const s=state.streak;if(!s.last)return 0;const d=dayDiff(s.last,dayKey());
@@ -501,11 +576,26 @@ const ivLen=q=>{const sp=q.sp||1,gap=q.gap==null?.08:q.gap;return q.mode==='harm
 function cadEv(T){const ev=[];[[0,4,7],[0,5,9],[-1,2,7],[0,4,7]].forEach((c,i)=>c.forEach(x=>ev.push({n:T+x,at:i*.62,dur:i===3?.9:.52,v:.42,ins:'piano'})));return ev}
 const CADLEN=2.9;
 /* aplausos sintetizados: cientos de palmadas cortas de ruido, filtradas */
-function applause(){if(!ensureCtx())return;const sr=ctx.sampleRate,len=Math.floor(sr*3.4),b=ctx.createBuffer(1,len,sr),d=b.getChannelData(0);
- for(let k=0;k<1100;k++){const t0=Math.floor(Math.random()*(len-sr*.05)),n=Math.floor(sr*(.005+Math.random()*.012)),a=.2+Math.random()*.5;for(let i=0;i<n;i++)d[t0+i]+=(Math.random()*2-1)*a*Math.exp(-6*i/n)}
- for(let i=0;i<len;i++){const t=i/sr;d[i]*=Math.min(1,t/.25)*Math.min(1,(3.4-t)/1.3)}
- const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=2300;f.Q.value=.5;g.gain.value=.55;
+/* Aplausos: tres grabaciones (FluidR3_GM, la misma colección de los instrumentos) superpuestas y desfasadas, con una envolvente
+   que crece rápido y se apaga de a poco. level 1 = aplausos (nota B), 2 = ovación (A), 3 = ovación larga (A+ y S).
+   Si las grabaciones no alcanzan a cargar, suena una versión sintética mucho más densa que la anterior. */
+const APL=['aplauso_1','aplauso_2','aplauso_3'];
+function loadApl(){if(!ctx)return[];return APL.map(k=>bufs[k]||(bufs[k]=fetch('snd/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((res,rej)=>ctx.decodeAudioData(a,res,rej))).catch(()=>null)))}
+function applauseSynth(level){const sr=ctx.sampleRate,T=[0,3,4.4,5.6][level],len=Math.floor(sr*T),b=ctx.createBuffer(1,len,sr),d=b.getChannelData(0);
+ for(let k=0;k<2300*T;k++){const t0=Math.floor(Math.random()*(len-sr*.06)),n=Math.floor(sr*(.012+Math.random()*.03)),a=.05+Math.random()*.12;for(let i=0;i<n;i++)d[t0+i]+=(Math.random()*2-1)*a*Math.exp(-5*i/n)}
+ for(let i=0;i<len;i++){const t=i/sr;d[i]*=Math.min(1,t/.5)*Math.min(1,(T-t)/(T*.5))}
+ const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=1900;f.Q.value=.7;g.gain.value=[0,.5,.8,.95][level];
  s.connect(f);f.connect(g);g.connect(master);s.start();live.push({s,g})}
+async function applause(level){if(!ensureCtx())return;level=Math.max(1,Math.min(3,level||2));
+ const B=(await Promise.race([Promise.all(loadApl()),new Promise(r=>setTimeout(()=>r([]),1500))])).filter(Boolean);
+ if(!B.length){applauseSynth(level);return}
+ const dur=[0,3.8,6.2,8.6][level],peak=[0,.8,1.1,1.3][level],t0=ctx.currentTime+.05,out=ctx.createGain(),og=out.gain;
+ og.setValueAtTime(0,t0);og.linearRampToValueAtTime(peak,t0+(level>1?.7:.45));og.setValueAtTime(peak,t0+dur*.42);og.linearRampToValueAtTime(peak*.5,t0+dur*.72);og.linearRampToValueAtTime(0,t0+dur);out.connect(master);
+ let i=Math.floor(Math.random()*B.length);
+ for(let at=0;at<dur-.5;at+=.8,i++){const b=B[i%B.length],s=ctx.createBufferSource(),g=ctx.createGain(),rate=.93+Math.random()*.14,len=Math.min(b.duration/rate-.05,dur-at),st=t0+at;
+  s.buffer=b;s.playbackRate.value=rate;g.gain.setValueAtTime(1,st);g.gain.setValueAtTime(1,st+Math.max(.1,len-.55));g.gain.linearRampToValueAtTime(0,st+len);
+  let node=g;if(ctx.createStereoPanner){const pn=ctx.createStereoPanner();pn.pan.value=[-.55,.5,0,.3,-.3][i%5];g.connect(pn);node=pn}
+  s.connect(g);node.connect(out);s.start(st);s.stop(st+len+.05);live.push({s,g})}}
 function fit(notes,ins){const I=INS[ins],r=notes.filter(n=>n!=null);let sh=0;const mn=Math.min(...r),mx=Math.max(...r);
  while(mn+sh<I.lo)sh+=12;while(mx+sh>I.hi)sh-=12;return notes.map(n=>n==null?null:n+sh)}
 /* toca una melodía con su ritmo: song = {m:[[nota,negras],...], bpm} */
@@ -577,6 +667,10 @@ function record(q,ans,ms,hint,srs,ctxOnly){
  const c=state.conf[q.mode],k=q.semi+'>'+ans;c[k]=(c[k]||0)+1;
  const i=state.ins[q.ins]||(state.ins[q.ins]=[0,0]);i[0]++;if(ok)i[1]++;
  const t=today();t.q++;if(ok)t.ok++;if(hint)t.h++;
+ if(!ctxOnly){const sk_=q.semi+'-'+q.mode;
+  if(!hint){const m=t.s||(t.s={}),e=m[sk_]||(m[sk_]=[0,0]);e[0]++;if(ok)e[1]++}   // aciertos sin pista ni apoyo, por habilidad y por día
+  if(!ok){const x=t.x||(t.x={});x[k]=(x[k]||0)+1}                                  // confusiones del día: «sonó>respondí»
+  if(!ok)state.run=0;else if(!hint){state.run=(+state.run||0)+1;if(state.run>((state.rec.run||[0])[0]))state.rec.run=[state.run,dayKey()]}}
  if(q.sb){const v=state.spd[q.sb]||(state.spd[q.sb]=[0,0]);v[0]++;if(ok)v[1]++}
  if(q.gb&&q.mode!=='harm'){const v=state.gap[q.gb]||(state.gap[q.gb]=[0,0]);v[0]++;if(ok)v[1]++}
  /* El nivel se mueve a lo más un paso por día y lo decide el día completo de esa habilidad: con 75 % o más de aciertos sin apoyo sube uno,
@@ -660,7 +754,7 @@ function buildLearn(L){
   const bx=Math.min(boxOf(a,mode),boxOf(b,mode)),ins=pickIns(insAt(mode,bx)),I=INS[ins],st=Math.min(stageOf(a,mode),stageOf(b,mode)),v=pickVar(st),[lo,hi]=rootRange(I,Math.max(a,b),mode,bx),root=lo+rnd(hi-lo+1);
   /* desde el nivel 2 de ambas habilidades, cada intervalo parte de una nota distinta: ya no sirve comparar la nota de llegada */
   let root2=null;if(st>=1&&hi-lo>=6){for(let k=0;k<20&&(root2==null||Math.abs(root2-root)<3);k++)root2=lo+rnd(hi-lo+1)}
-  U.push({k:'disc',z:Math.random(),x:[{t:'disc',ph:'Comparar',a,b,mode,ins,sp:v.sp,sb:v.sb,gap:v.gap,gb:v.gb,root,root2}]})}
+  U.push({k:'disc',z:Math.random(),x:[{t:'disc',ph:'Comparar',a,b,mode,ins,sp:v.sp,sb:v.sb,gap:v.gap,gb:v.gb,root,root2,small:bx>=3&&Math.random()<.5?1:0}]})}
  /* ---- cantar y teclado: por turno, para que todas las combinaciones salgan cada pocos ensayos ----
     Antes se repartían según el nivel de identificar, y lo que ya se identificaba bien dejaba de cantarse.
     El teclado con notas juntas (tocar la nota que falta) es el ejercicio que más entrena separar las dos notas: lleva cupos propios mientras las juntas estén bajas. */
@@ -669,6 +763,7 @@ function buildLearn(L){
  const kb=rotate('k'+L.id,cK,weakH?KN-2:KN).concat(weakH?focusPlan(f,2,['harm']):[]).map(x=>({t:'kb',ph:'Tocar en el teclado',q:kbQ(x.semi,x.mode)}));
  if(lib)kb.forEach(x=>U.push({k:'kb',z:Math.random(),x:[x]}));
  else{const sg=rotate('s'+L.id,cS,3).concat(focusPlan(f,1,['asc','desc'])).map(x=>({t:'sing',ph:'Cantar',q:singQ(x.semi,x.mode,pick(['piano','voz','guitarra','chelo']))})),ak=typeAcc(state.kb),as=typeAcc(state.sing);
+  if(sg.length>1&&sg.every(x=>x.q.mode===sg[0].q.mode)){const z=sg[sg.length-1],o=z.q.mode==='asc'?'desc':'asc';z.q=singQ(z.q.semi,o,z.q.ins)} // nunca un ensayo entero en una sola dirección
   /* si un tipo de ejercicio sale claramente mejor que el otro (15 puntos o más), el fuerte va justo antes del débil con el mismo intervalo,
      en las dos primeras parejas; lo demás va suelto, para ir retirando el apoyo */
   if(ak!=null&&as!=null&&Math.abs(ak-as)>=.15){const kbFirst=ak>as;
@@ -707,9 +802,9 @@ function buildLearn(L){
    Desde la nota marcada siempre quedan teclas más allá de la respuesta: al menos 3 semitonos, o hasta completar la octava.
    Así el borde del teclado nunca descarta la confusión típica (4J con 5J, 6m con 6M). */
 const KB_TOP=76,KB_INS=INS_IDS.filter(i=>INS[i].lo<=60&&INS[i].hi>=KB_TOP-1);
-function kbQ(semi,mode){const m=Math.min(12,semi+3),ref=mode==='desc'?60+m+rnd(KB_TOP-60-m+1):60+rnd(KB_TOP-m-60+1);
+function kbQ(semi,mode){const top=mode==='harm'&&boxOf(semi,'harm')>=3&&Math.random()<.5,dn=mode==='desc'||top,m=Math.min(12,semi+3),ref=dn?60+m+rnd(KB_TOP-60-m+1):60+rnd(KB_TOP-m-60+1);
  const pool=KB_INS.filter(i=>insFor(semi,mode).includes(i));
- return{semi,mode,ins:pickIns(pool.length?pool:['piano']),root:mode==='desc'?ref-semi:ref,sb:'n',sp:1,gb:'c',gap:.08,np:1}}
+ return{semi,mode,ins:pickIns(pool.length?pool:['piano']),root:dn?ref-semi:ref,top:top?1:0,sb:'n',sp:1,gb:'c',gap:.08,np:1}}
 const KW10=[0,2,4,5,7,9,11,12,14,16],KB10=[[1,10],[3,20],[6,40],[8,50],[10,60],[13,80],[15,90]];
 function kbWide(first,act){const at=k=>` data-a="${act}" data-v="${k}" aria-label="Tecla ${NOTE[k%12]}"`,c=k=>k===first?' first':'';
  return`<div class="kbd kbd10" id="kbd">`+KW10.map(k=>`<button class="w${c(k)}"${at(k)}></button>`).join('')+KB10.map(([k,l])=>`<button class="b${c(k)}" style="left:${l-3.25}%;width:6.5%"${at(k)}></button>`).join('')+'</div>'}
@@ -777,7 +872,7 @@ function curtain(text,sub,hold,cb,fast){const el=$('#curtain');
  el.className='on open pre'+f;void el.offsetWidth;el.className='on'+f;
  setTimeout(()=>{setTimeout(()=>{cb&&cb();el.classList.add('open');setTimeout(()=>{el.className=''},d)},hold)},d)}
 function startSession(kind,L,opt){opt=opt||{};const prem=kind==='test'&&!(state.tests[L.id]&&state.tests[L.id].tries);
- ensureCtx();preload();lastIns='';modeRun=['',0];spRun=['',0];gapRun=['',0];
+ ensureCtx();preload();if(kind==='test')loadApl();lastIns='';modeRun=['',0];spRun=['',0];gapRun=['',0];
  S={kind,L,premiere:prem,lib:kind==='learn'&&!!state.lib,short:!!opt.short,tonal:!!opt.tonal,nt:opt.nt||null,wd:opt.wd||null,items:kind==='diag'?buildDiag():kind==='test'?buildTest(L,prem):opt.wd?buildWd(opt.wd):opt.nt?buildNt(opt.nt):opt.tonal?buildTonal():opt.short?buildShort(L):buildLearn(L),i:0,ok:0,n:0,pts:0,hints:0,t0:Date.now(),tick:Date.now(),log:[]};
  S.box0={};Object.keys(state.skills).forEach(k=>S.box0[k]=state.skills[k].box||0);
  const go=()=>{document.body.classList.add('in-session');document.body.classList.toggle('stage',kind!=='learn');document.body.classList.toggle('room',kind==='learn');document.body.dataset.venue=kind==='test'?String(state.order.indexOf(L.id)):'0';show()};
@@ -853,7 +948,12 @@ function ansId(v){const it=cur();if(!it||it.t!=='id'||it.st!=='ask')return;
  if(hm&&learn&&!ok)setTimeout(()=>{if(cur()===it&&it.st==='done')playSeq(it.q.ins,ivEv(Object.assign({},it.q,{arp:1})))},450);
  $('.cnt').textContent=(S.i+1)+'/'+S.items.length;save()}
 /* fila con la canción de referencia de un intervalo, para las correcciones */
-function songRowFor(semi,mode){const d=mode==='desc'?'desc':'asc',g=songInfo(semi,d);
+/* Referencias para intervalos juntos: obras que empiezan con las dos notas a la vez. ch: [[notas], segundos].
+   Claro de luna (Debussy, 1905): la mano derecha parte con fa–la bemol, una 3m, y baja en terceras. */
+const HSONGS={3:{n:'Claro de luna, de Debussy: el comienzo',ch:[[[77,80],2.4],[[73,77],.55],[[72,75],.55],[[73,77],1.1],[[72,75],2.2]]}};
+function playHsong(semi){const g=HSONGS[semi];if(!g)return;const ev=[];let t=0;g.ch.forEach(([ns,d])=>{ns.forEach(n=>ev.push({n,at:t,dur:d+.3,v:.62}));t+=d});stopAll();return playSeq('piano',ev)}
+const hsongRow=semi=>HSONGS[semi]?`<div class="songrow"><span>Tu referencia para la ${IV[semi].c} juntas: <strong>${esc(HSONGS[semi].n)}</strong></span><button class="mini" data-a="hsong" data-s="${semi}">Oír</button></div>`:'';
+function songRowFor(semi,mode){if(mode==='harm'&&HSONGS[semi])return hsongRow(semi);const d=mode==='desc'?'desc':'asc',g=songInfo(semi,d);
  return g.n?`<div class="songrow"><span>Tu canción para la ${IV[semi].c} ${MODES[d]}: <strong>${esc(g.n)}</strong></span><button class="mini" data-a="song" data-s="${semi}" data-d="${d}">Oír</button></div>`:''}
 function songInfo(semi,dir){const k=semi+'-'+dir,def=SONGS[dir][semi]||{n:''},own=(state.songs[k]||'').trim();
  const i=INS[state.songIns[k]]?state.songIns[k]:def.i||'piano',cu=state.songNotes[k];
@@ -867,7 +967,7 @@ const RESOL={5:[0,-1,'una 3M: la nota de arriba baja medio tono y descansa'],6:[
 function playResol(semi,root,ins){const r=RESOL[semi];if(!r)return;const I=INS[ins];root=Math.max(I.lo+1,Math.min(root,I.hi-semi-1));
  return playSeq(ins,[{n:root,at:0,dur:1.3,v:.75},{n:root+semi,at:0,dur:1.3,v:.75},{n:root+r[0],at:1.45,dur:1.8,v:.75},{n:root+semi+r[1],at:1.45,dur:1.8,v:.75}])}
 function showHint(){const it=cur();if(!it||it.st!=='ask')return;it.hint=true;S.hints++;
- if(it.q.mode==='harm'){$('#hintBtn').outerHTML=`<div class="fb"><b>Con la nota de abajo primero</b><span>Suena sola la nota de abajo y después las dos juntas. Canta por dentro la de abajo y busca cuánto hay que subir hasta la otra. Esta respuesta cuenta como «con pista».</span><div class="row"><button class="mini" data-a="pre">Oír otra vez con la nota de abajo</button></div></div>`;
+ if(it.q.mode==='harm'){$('#hintBtn').outerHTML=`<div class="fb"><b>Con la nota de abajo primero</b><span>Suena sola la nota de abajo y después las dos juntas. Canta por dentro la de abajo y busca cuánto hay que subir hasta la otra. Esta respuesta cuenta como «con pista».</span><div class="row"><button class="mini" data-a="pre">Oír otra vez con la nota de abajo</button></div>${hsongRow(it.q.semi)}</div>`;
   stopAll();playSeq(it.q.ins,ivEv(Object.assign({},it.q,{np:0})));return}
  const dir=it.q.mode==='desc'?'desc':'asc',cand=it.opts.length<=4?it.opts:levelOf(it.q.semi).f;
  $('#hintBtn').outerHTML=`<div class="fb"><b>Tus canciones, ${MODES[dir]}</b>`+cand.map(s=>{const g=songInfo(s,dir);
@@ -882,7 +982,7 @@ function showIntro(it){
    <div class="songrow"><span>Sube: ${a.n?esc(a.n):'sin canción'}</span><button class="mini" data-a="song" data-s="${s}" data-d="asc">Oír</button></div>
    <div class="songrow"><span>Baja: ${d.n?esc(d.n):'sin canción'}</span><button class="mini" data-a="song" data-s="${s}" data-d="desc">Oír</button></div></section>`}).join('')+
   `<section class="card"><h2>Cómo oír las juntas</h2><p>Cuando las dos notas suenan a la vez, lo que más sirve no es el «color» sino la distancia entre ellas. El truco: canta por dentro la nota de abajo y sube hasta la de arriba. Ahí ya tienes un intervalo separado, que es lo que mejor te sale.</p>`+
-   it.f.map(s=>`<div class="songrow"><b>${IV[s].c}</b><span>Juntas suena ${HCOL[s]}.</span>${RESOL[s]?`<button class="mini" data-a="resol" data-s="${s}">Cómo se resuelve</button>`:''}</div>`).join('')+
+   it.f.map(s=>`<div class="songrow"><b>${IV[s].c}</b><span>Juntas suena ${HCOL[s]}.</span>${RESOL[s]?`<button class="mini" data-a="resol" data-s="${s}">Cómo se resuelve</button>`:''}${HSONGS[s]?`<button class="mini" data-a="hsong" data-s="${s}">${esc(HSONGS[s].n.split(',')[0])}</button>`:''}</div>`).join('')+
    `<p class="muted">En las preguntas, «Pista» deja oír primero la nota de abajo. Después de responder, «Desarmar» toca las dos por separado.</p></section>`+
   `<p class="insl" id="introIns">Cada habilidad parte en piano; los demás instrumentos entran a medida que sube de nivel.</p><button class="btn" data-a="next">Continuar</button>`}
 
@@ -906,12 +1006,12 @@ const KW=[0,2,4,5,7,9,11,12],KB=[[1,12.5],[3,25],[6,50],[8,62.5],[10,75]],KB7=[[
 function kbHtml(first,cls,act,hl,seven){hl=hl||[];const W=seven?KW.slice(0,7):KW,B=seven?KB7:KB,bw=seven?9:8;
  const at=k=>(act?` data-a="${act}" data-v="${k}" aria-label="Tecla ${NOTE[k%12]}"`:' tabindex="-1" aria-hidden="true"'),c=k=>(k===first?' first':'')+(hl.includes(k)?' hl':'');
  return`<div class="kbd${cls?' '+cls:''}"${act?' id="kbd"':''}>`+W.map(k=>`<button class="w${c(k)}"${at(k)}>${seven?`<span class="kn">${NOTE[k]}</span>`:''}</button>`).join('')+B.map(([k,l])=>`<button class="b${c(k)}" style="left:${l-bw/2}%;width:${bw}%"${at(k)}></button>`).join('')+'</div>'}
-function showKb(it){it.st='ask';const q=it.q,first=(q.mode==='desc'?q.root+q.semi:q.root)-60;
- main.innerHTML=sHead(it.ph)+`<p class="q">${q.mode==='harm'?'Suenan dos notas juntas. La de abajo está marcada: toca la otra':'Suenan dos notas. La primera está marcada: toca la segunda'}</p>${playBtn('Escuchar')}<p class="insl">Toca para escuchar de nuevo · ${INS[q.ins].n}</p>${kbWide(first,'kkey')}<div id="fb"></div>`;
+function showKb(it){it.st='ask';const q=it.q,first=(q.mode==='desc'||q.top?q.root+q.semi:q.root)-60;
+ main.innerHTML=sHead(it.ph)+`<p class="q">${q.mode==='harm'?'Suenan dos notas juntas. La de '+(q.top?'<strong>arriba</strong>':'abajo')+' está marcada: toca la otra':'Suenan dos notas. La primera está marcada: toca la segunda'}</p>${playBtn('Escuchar')}<p class="insl">Toca para escuchar de nuevo · ${INS[q.ins].n}</p>${kbWide(first,'kkey')}<div id="fb"></div>`;
  playCur()}
 function ansKb(v){const it=cur();if(!it||it.t!=='kb'||it.st!=='ask')return;it.st='done';
- const q=it.q,k=+v,first=(q.mode==='desc'?q.root+q.semi:q.root)-60,target=(q.mode==='desc'?q.root:q.root+q.semi)-60,ok=k===target,d=Math.abs(k-first);
- S.n++;state.kb[0]++;if(ok){S.ok++;state.kb[1]++;addPts(1)}
+ const q=it.q,k=+v,dn=q.mode==='desc'||q.top,first=(dn?q.root+q.semi:q.root)-60,target=(dn?q.root:q.root+q.semi)-60,ok=k===target,d=Math.abs(k-first);
+ S.n++;cntO();state.kb[0]++;if(ok){S.ok++;state.kb[1]++;addPts(1)}
  const kb=$('#kbd');kb.classList.add('locked');kb.querySelectorAll('button').forEach(b=>{const x=+b.dataset.v;if(x===target)b.classList.add('ok');else if(x===k)b.classList.add('no')});
  playSeq(q.ins,[{n:60+k,at:0,dur:.9}]);
  if(S.kind==='learn'&&!S.nt&&!S.wd){if(ok)poolHit('kb',q.semi,q.mode);else poolAdd('kb',q.semi,q.mode)}
@@ -939,11 +1039,11 @@ function showTintro(it){
 
 /* comparar */
 function showDisc(it){it.st='ask';
- main.innerHTML=sHead(it.ph)+`<p class="q">Suenan dos intervalos. ¿Cuál es más grande?</p>${playBtn('Escuchar')}<p class="insl">${INS[it.ins].n}, ${MODES[it.mode]}${varTxt(it)}${it.root2!=null?' · cada uno parte de una nota distinta':''}</p>
+ main.innerHTML=sHead(it.ph)+`<p class="q">Suenan dos intervalos. ¿Cuál es más ${it.small?'<strong>corto</strong>':'grande'}?</p>${playBtn('Escuchar')}<p class="insl">${INS[it.ins].n}, ${MODES[it.mode]}${varTxt(it)}${it.root2!=null?' · cada uno parte de una nota distinta':''}</p>
   <div class="opts c1" id="opts"><button class="opt" data-a="dans" data-v="1">El primero</button><button class="opt" data-a="dans" data-v="2">El segundo</button><button class="opt" data-a="dans" data-v="0">Son iguales</button></div><div id="fb"></div>`;
  playCur()}
 function ansDisc(v){const it=cur();if(!it||it.t!=='disc'||it.st!=='ask')return;it.st='done';
- const right=it.a>it.b?'1':it.a<it.b?'2':'0',ok=v===right;S.n++;state.disc[0]++;if(ok){S.ok++;state.disc[1]++;addPts(1)}
+ const right=it.a===it.b?'0':(it.a>it.b)!==!!it.small?'1':'2',ok=v===right;S.n++;cntO();state.disc[0]++;if(ok){S.ok++;state.disc[1]++;addPts(1)}
  const o=$('#opts');o.classList.add('locked');o.querySelectorAll('.opt').forEach(b=>{if(b.dataset.v===right)b.classList.add('ok');else if(b.dataset.v===v)b.classList.add('no')});
  $('#fb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b class="t">${ok?'Correcto':'No esta vez'}</b><span>Primero sonó ${IV[it.a].c} y después ${IV[it.b].c}.${it.a!==it.b?' '+esc(pairText(it.a,it.b)):' Era el mismo intervalo dos veces.'}</span></div><button class="btn" data-a="next" style="margin-top:12px">Continuar</button>`;save()}
 
@@ -956,7 +1056,7 @@ function showSing(it){it.st='ask';const q=it.q,g=songInfo(q.semi,q.mode);
 async function revealSing(){const it=cur();if(!it||it.t!=='sing'||it.st!=='ask')return;it.st='rev';const q=it.q;
  $('#fb').innerHTML=`<p class="q" style="font-size:19px;margin-bottom:10px">¿Cantaste esa nota?</p><div class="opts c2" id="opts"><button class="opt" data-a="sans" data-v="1">Le achunté</button><button class="opt" data-a="sans" data-v="0">No le achunté</button></div><button class="mini" data-a="reveal2" style="margin-top:10px">Oír la respuesta otra vez</button>`;
  const tgt=q.mode==='asc'?q.root+q.semi:q.root;setPlaying(1);await playSeq(q.ins,[{n:tgt,at:0,dur:1.5}].concat(ivEv(q,2)));if(cur()===it)setPlaying(0)}
-function ansSing(v){const it=cur();if(!it||it.t!=='sing'||it.st!=='rev')return;it.st='done';const ok=v==='1';if(!it.again){S.n++;state.sing[0]++}
+function ansSing(v){const it=cur();if(!it||it.t!=='sing'||it.st!=='rev')return;it.st='done';const ok=v==='1';if(!it.again){S.n++;cntO();state.sing[0]++}
  if(ok){if(!it.again){S.ok++;state.sing[1]++;addPts(1);poolHit('sing',it.q.semi,it.q.mode)}}else if(!it.again)poolAdd('sing',it.q.semi,it.q.mode);
  $('#fb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b class="t">${ok?'Bien cantada':'Vuelve en un rato'}</b><span>${ok?'Cantarla es lo que la fija.':'Escúchala de nuevo y cántala encima antes de seguir.'}</span>${ok?'':'<button class="mini" data-a="again">Oír el intervalo</button>'}</div><button class="btn" data-a="next" style="margin-top:12px">Continuar</button>`;save()}
 
@@ -997,7 +1097,7 @@ function micVerdict(q,m){const first=q.mode==='asc'?q.root:q.root+q.semi,T=q.mod
  const diff=(((m-T)%12)+18)%12-6,cents=Math.round(diff*100),d=(((Math.round(m)-first)%12)+12)%12;
  return{ok:Math.abs(cents)<=50,cents,sung:q.mode==='asc'?d:(12-d)%12}}
 function micJudge(it,m){const q=it.q,v=micVerdict(q,m),again=!!it.again;it.st='done';
- if(!again){S.n++;state.sing[0]++;state.mic[0]++;
+ if(!again){S.n++;cntO();state.sing[0]++;state.mic[0]++;state.cn.push([v.cents,dayKey()]);if(state.cn.length>60)state.cn.shift();
   if(v.ok){S.ok++;state.sing[1]++;state.mic[1]++;addPts(1);poolHit('sing',q.semi,q.mode)}else poolAdd('sing',q.semi,q.mode)}
  const how=Math.abs(v.cents)<=15?'clavada':v.cents>0?v.cents+' cents arriba':-v.cents+' cents abajo';
  /* si falló: decir qué cantó, hacia dónde corregir, y dejar cantar de nuevo. El primer intento ya quedó contado. */
@@ -1051,7 +1151,7 @@ function compCard(c,i,open){const w=c.n.split(' '),ini=w[0][0]+w[w.length-1][0],
   (c.th?`<div class="songrow"><span>${esc(c.th.t)}: ${esc(c.th.iv)}</span>${c.th.m?`<button class="mini" data-a="theme" data-v="${i}">Oír</button>`:''}</div>`:'')+`<div class="row"><label class="mini" for="pic-${i}">${pic?'Cambiar retrato':'Poner retrato'}<input class="vh" id="pic-${i}" type="file" accept="image/*" data-pic="${i}"></label>${pic?`<button class="mini" data-a="picdel" data-v="${i}">Quitar</button>`:''}</div></div></div></section>`}
 const unlockedN=()=>unlockedFor(state);
 function finish(){
- const kind=S.kind,L=S.L,log=S.log,before=state.points;let h='',pass_=false,prem_=false,adv_=false;const ti0=titleIdx(state.best||0);markDay();
+ const kind=S.kind,L=S.L,log=S.log,before=state.points;let h='',pass_=false,prem_=false,adv_=false,apl_=0;const ti0=titleIdx(state.best||0);markDay();
  if(kind==='diag'){const firstAud=!state.auds.length&&!Object.keys(state.passed).length,prev=state.auds[state.auds.length-1];state.diag=true;if(!state.diagPts){state.diagPts=1;addPts(50)}
   const ac={};log.forEach(x=>{const k=x.q.semi+'>'+x.a;ac[k]=(ac[k]||0)+1});state.auds.push({d:dayKey(),ok:S.ok,n:S.n,c:ac});if(state.auds.length>8)state.auds.splice(1,1);
   const err=id=>log.filter(x=>!x.ok&&(lvl(id).f.includes(x.q.semi)||lvl(id).f.includes(x.a))).length;
@@ -1073,20 +1173,20 @@ function finish(){
   if(L.id)h+=boxSum()+poolSum();
   if(idn)h+=`<section class="card"><h2>Lo que más te costó</h2>${tm.length?tm.map(x=>`<div class="songrow"><span>Sonó ${IV[x.t].c}, respondiste ${IV[x.a].c}</span><span class="pill">${x.c} ${x.c===1?'vez':'veces'}</span></div>`).join('')+(L.id?'<p class="muted">No se repitieron hoy: quedaron pendientes para los próximos ensayos.</p>':''):'<p>Ningún error al identificar. Impecable.</p>'}${L.id&&!S.short?`<p class="muted">Al identificar acertaste ${pct(log.filter(x=>x.ok).length,idn)} %. La app ajusta velocidad, silencios e instrumentos para dejarte cerca de 85 %: ni tan fácil que no aprendas, ni tan difícil que adivines.</p>`:''}</section>`;
   if(L.id)h+=`<section class="card"><h2>Camino al escenario</h2><div class="bar good"><span style="width:${pct(r,tot)}%"></span></div><p class="muted">${r} de ${tot} habilidades dominadas. Dominar pide 90 % en las últimas 20, sin pista, en 3 días y 3 instrumentos. La rapidez no cuenta. En el escenario no se ganan puntos: se ganan premios.</p></section>`}
- else{const sc=Math.round(20*S.ok/S.n),gr=gradeOf(sc),pass=sc>=18,adv=sc>=16;pass_=pass;adv_=adv&&!pass;const miss=log.filter(x=>!x.ok),t=state.tests[L.id]||(state.tests[L.id]={tries:0,best:0});if(!t.tries)t.first=dayKey();t.tries++;prem_=!!S.premiere;t.best=Math.max(t.best,S.ok);t.grade=gradeOf(Math.round(20*t.best/S.n));if(adv)state.adv[L.id]=1;
+ else{const sc=Math.round(20*S.ok/S.n),gr=gradeOf(sc),pass=sc>=18,adv=sc>=16;pass_=pass;adv_=adv&&!pass;const miss=log.filter(x=>!x.ok),t=state.tests[L.id]||(state.tests[L.id]={tries:0,best:0});if(!t.tries)t.first=dayKey();t.tries++;prem_=!!S.premiere;if(S.ok>=t.best)t.bd=dayKey();t.best=Math.max(t.best,S.ok);t.grade=gradeOf(Math.round(20*t.best/S.n));if(adv)state.adv[L.id]=1;
   if(pass){state.passed[L.id]=1;state.misses=[]}else state.misses=miss.map(x=>({semi:x.q.semi,mode:x.q.mode,ins:x.q.ins}));
   miss.forEach(x=>poolAdd('id',x.q.semi,x.q.mode));
-  if(pass&&prem_)t.prem=1;const V=venueOf(L),tix=Math.round(V.cap*S.ok/S.n),aw=pass?awardOf(S.ok):0,bestAw=pass||state.passed[L.id]?awardOf(t.best):0;
+  if(pass&&prem_)t.prem=1;const V=venueOf(L),tix=Math.round(V.cap*S.ok/S.n),aw=pass?awardOf(S.ok):0,apl0=(apl_=sc>=19?3:sc>=18?2:sc>=16?1:0,state.tixAll=(+state.tixAll||0)+tix),bestAw=pass||state.passed[L.id]?awardOf(t.best):0;
   h=`<p class="phase">${prem_?'Noche de estreno':'En el escenario'} · ${esc(L.t)}</p><h1>${pass?(prem_?'Ovación en el estreno':'Ovación'):adv?'Aplausos':'Ensayo general'}: ${S.ok} de ${S.n}</h1>${seatRow(log.length,10,k=>log[k].ok?'ok':'no')}<p>${pass?'La sala de pie: ovación y premio para la vitrina.':adv?'Con nota B o mejor se abre el concierto siguiente, así que puedes avanzar. La ovación (18 de 20) queda esperando: vuelve por ella cuando quieras. Lo que fallaste queda pendiente y te sigue a los próximos ensayos.':(prem_?'El estreno no salió redondo, y pasa en las mejores orquestas. ':'Todavía no. ')+'Con 16 de 20 (nota B) se abre el concierto siguiente y con 18 hay ovación. Lo que fallaste queda pendiente para los próximos ensayos.'}</p>${criticCard(log,sc,gr)}<p class="venue">${vIco(V)}<span>${V.n}: vendiste ${fmtN(tix)} de ${fmtN(V.cap)} boletos${S.ok===S.n?'. Sala llena':''}.</span></p>${aw?`<section class="card hero" style="align-items:center;text-align:center"><p class="eyebrow" style="align-self:center">Premio</p><div class="tro a${aw}">${ICO[AWI[aw]]}</div><h1>${AWN[aw]}</h1><p class="muted">${aw<bestAw?'Por este concierto ya tienes en la vitrina un premio mayor: '+AWN[bestAw]+'. Ese es el que queda.':'Queda en tu vitrina del foyer.'}${aw<3?' Con '+(aw===1?'19 de 20 te llevas la Gaviota de Oro y con ':'')+'20 de 20, el Grammy.':''}</p></section>`:''}
-   <section class="card"><h2>Pregunta por pregunta</h2><p class="muted">${miss.length?'En el escenario no hay correcciones; van aquí, junto con lo que sí te salió. «Comparar» toca primero tu respuesta y después la correcta.':'Sala completa: las 20 buenas.'}</p>${tally(log)}
-   ${log.map((x,i)=>`<div class="songrow"><i class="dot ${x.ok?'ok':'no'}" aria-hidden="true"></i><span><strong>${i+1}. ${IV[x.q.semi].c}</strong> ${MODES[x.q.mode]}, en ${INS[x.q.ins].n.toLowerCase()}. ${x.ok?'Bien.':`Respondiste <strong>${IV[x.a].c}</strong>.`}</span><button class="mini" data-a="${x.ok?'rplay':'rcmp'}" data-v="${i}" aria-label="${x.ok?'Oír':'Comparar'} la pregunta ${i+1}">${x.ok?'Oír':'Comparar'}</button></div>`).join('')}</section>`;review=log.map(x=>({q:x.q,a:x.a}))}
+   <section class="card"><h2>Pregunta por pregunta</h2><p class="muted">${miss.length?'En el escenario no hay correcciones; van aquí, junto con lo que sí te salió. «Oír la correcta» toca el intervalo que era.':'Sala completa: las 20 buenas.'}</p>${tally(log)}
+   ${log.map((x,i)=>`<div class="songrow"><i class="dot ${x.ok?'ok':'no'}" aria-hidden="true"></i><span><strong>${i+1}. ${IV[x.q.semi].c}</strong> ${MODES[x.q.mode]}, en ${INS[x.q.ins].n.toLowerCase()}. ${x.ok?'Bien.':`Respondiste <strong>${IV[x.a].c}</strong>.`}</span><button class="mini" data-a="rplay" data-v="${i}" aria-label="Oír ${x.ok?'':'la respuesta correcta de '}la pregunta ${i+1}">${x.ok?'Oír':'Oír la correcta'}</button></div>`).join('')}</section>`;review=log.map(x=>({q:x.q,a:x.a}))}
  if(S.goalHit)h+=`<section class="card"><h2>Función de hoy cumplida</h2><p>15 minutos de práctica.</p></section>`;
  if(titleIdx(state.best)>ti0)h+=`<section class="card hero"><p class="eyebrow">Nuevo título</p><h1>${esc(TITLES[titleIdx(state.best)][1])}</h1><p class="muted">Por ${state.best} ${state.best===1?'día':'días'} de racha. Es tuyo aunque la racha se corte.</p></section>`;
- payPts();state.points=calcPts(state);today().ix=earIndex();const u=unlockedN();
+ payPts();state.points=calcPts(state);stampDay();detectWins();const u=unlockedN();
  if(u>state.seen){h+=`<p class="phase">Nuevo retrato en el foyer</p>`+COMP.slice(state.seen,u).map((c,i)=>compCard(c,state.seen+i,true)).join('');state.seen=u}
  h+=`<button class="btn" data-a="home">Volver</button>`;
  S=null;summary=h;save(true);
- const done=()=>{document.body.classList.remove('in-session','room');if(kind==='learn')document.body.classList.remove('stage');render(kind==='test'?null:'fwd');if(pass_)setTimeout(applause,250)};
+ const done=()=>{document.body.classList.remove('in-session','room');if(kind==='learn')document.body.classList.remove('stage');render(kind==='test'?null:'fwd');if(apl_)setTimeout(()=>applause(apl_),250)};
  if(kind==='test')curtain(pass_?(prem_?'¡Ovación en el estreno!':'¡Ovación!'):adv_?'Aplausos':'Ensayo general','Se cierra la función',900,done);else done()}
 
 /* ---------- vistas ---------- */
@@ -1162,37 +1262,242 @@ function audCard(){const A=state.auds;if(!A.length)return'';const f=A[0],l=A[A.l
  if(A.length>1)h+=`<div class="duo"><div><p class="muted">Primera · ${fmtDay(f.d)}</p>${miniMx(f.c)}</div><div><p class="muted">Última · ${fmtDay(l.d)}</p>${miniMx(l.c)}</div></div><p class="muted">Verde en la diagonal es acierto; todo lo que queda fuera es confusión. Si el método funciona, la segunda se ve más limpia.</p>`;
  else h+=`<p class="muted">Con una segunda audición vas a ver aquí las dos matrices lado a lado. El inicio te la ofrece a los 28 días.</p>`;
  return h+`<button class="mini" data-a="diag" style="align-self:flex-start">Repetir la audición ahora</button></section>`}
-function vStats(){
- const M=confM(statMode),A=confM('all');let tot=0,ok=0,mx=1;
+/* ================= Estadísticas =================
+   Cuatro pestañas. Resumen responde «cómo voy» y «qué sigue»; Evolución muestra el cambio en el tiempo; Hábito, la constancia y los récords;
+   Detalle conserva las tablas de siempre. Criterios (base-cientifica.md, sección 15): mostrar avances chicos y frecuentes, comparar contigo mismo
+   y no con otros, poner a la vista las metas más cercanas, y no dejar que una racha cortada borre lo acumulado.
+   Colores validados sobre el marfil de la app: tres series (azul, ocre, magenta) y dos rampas de un solo tono (verde = nivel, bronce = minutos). */
+let statTab='res',statSel=null,trendMode='acc',tipFor=null;
+const MD3=['asc','desc','harm'],SER={asc:['Sube','#1f6fb5'],desc:['Baja','#b98900'],harm:['Juntas','#c2417c']};
+const LVC=['','#86b998','#62a07f','#428665','#2f6b4f','#183f2e'],CALC=['','#d0ad57','#aa8631','#80631f','#523f12'];
+const DOW=['dom','lun','mar','mié','jue','vie','sáb'],MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const dObj=k=>new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10));
+const dLab=k=>{const d=dObj(k);return DOW[d.getDay()]+' '+d.getDate()+' '+MES[d.getMonth()]};
+const dRel=k=>{if(!k)return'';const n=dayDiff(k,dayKey());return n===0?'hoy':n===1?'ayer':dLab(k)};
+const dkeys=(n,off)=>{const o=[];for(let i=n-1;i>=0;i--)o.push(addDays(-i-(off||0)));return o};
+const skN=k=>{const[x,m]=k.split('-');return IV[x].c+' '+MSHORT[m]};
+const f1=x=>(Math.round(x*10)/10).toLocaleString('es-CL');
+const hm=sec=>{const m=Math.round(sec/60);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')};
+const rbar=(x,y,w,h,r)=>{r=Math.min(r,h,w/2);return`M${x} ${y+h}V${y+r}a${r} ${r} 0 0 1 ${r} ${-r}H${x+w-r}a${r} ${r} 0 0 1 ${r} ${r}V${y+h}Z`};
+const STAR='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.7 6.3 6.8.6-5.2 4.5 1.6 6.7L12 17l-5.9 3.6 1.6-6.7-5.2-4.5 6.8-.6z"/></svg>';
+const tvTable=(head,rows)=>`<details class="tv"><summary>Ver los números</summary><table><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></details>`;
+function aggDays(keys){const o={sec:0,q:0,ok:0,o:0,n:0,un:0,uok:0,m:{asc:[0,0],desc:[0,0],harm:[0,0]},iv:{},x:{}};
+ keys.forEach(k=>{const d=state.days[k];if(!d)return;o.sec+=d.sec||0;o.q+=d.q||0;o.ok+=d.ok||0;o.o+=d.o||0;if((d.sec||0)>=60||d.q||d.o)o.n++;
+  Object.keys(d.s||{}).forEach(sk=>{const[i,m]=sk.split('-'),e=d.s[sk];if(!o.m[m])return;o.un+=e[0];o.uok+=e[1];o.m[m][0]+=e[0];o.m[m][1]+=e[1];const v=o.iv[i]||(o.iv[i]=[0,0]);v[0]+=e[0];v[1]+=e[1]});
+  Object.keys(d.x||{}).forEach(p=>{o.x[p]=(o.x[p]||0)+d.x[p]})});return o}
+function winTxt(w){switch(w.t){
+ case'top':return`Llevaste la ${skN(w.k)} al nivel 5, el máximo`;
+ case'up':return w.ks.length===1?`La ${skN(w.ks[0])} subió de nivel`:`Subieron de nivel ${w.ks.length} habilidades: ${w.ks.slice(0,3).map(skN).join(', ')}${w.ks.length>3?' y '+(w.ks.length-3)+' más':''}`;
+ case'pool':{const[ty,k]=w.k.split(':');return`Saldaste un pendiente: ${skN(k)} (${PTYPE[ty]||ty})`}
+ case'grade':return`Nota ${gradeOf(w.sc)} en «${lvl(w.id)?lvl(w.id).t:'el concierto'}»: ${w.sc} de 20`;
+ case'comp':return`Nuevo retrato en el foyer: ${COMP[w.i]?COMP[w.i].n:''}`;
+ case'title':return`Nuevo título: ${TITLES[w.i]?TITLES[w.i][1]:''}`;
+ case'ix':return`Tu índice de oído pasó los ${w.v} puntos`;
+ case'run':return`Récord: ${w.v} aciertos seguidos sin pista`;
+ case'dq':return`Récord: ${w.v} preguntas en un día`;
+ case'conf':return`Siete días sin confundir ${IV[w.a].c} con ${IV[w.b].c}`}return''}
+
+/* ---------- gráfico de líneas (una o varias series) ---------- */
+function lineChart(keys,series,o){const W=324,H=o.h||168,L=o.L||34,R=12,T=12,B=22,pw=W-L-R,ph=H-T-B,n=keys.length,x=i=>L+(n===1?pw/2:pw*i/(n-1)),y=v=>T+ph*(1-(v-o.min)/(o.max-o.min)),stp=n>1?pw/(n-1):pw;
+ let s=`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label)}">`;
+ o.ticks.forEach(t=>{s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}"/><text class="ax" x="${L-6}" y="${(y(t)+3.5).toFixed(1)}" text-anchor="end">${o.fmt(t)}</text>`});
+ const every=n>10?3:n>6?2:1;keys.forEach((k,i)=>{if((n-1-i)%every===0)s+=`<text class="ax" x="${x(i).toFixed(1)}" y="${H-6}" text-anchor="middle">${i===n-1&&k===dayKey()?'hoy':dObj(k).getDate()}</text>`});
+ s+=`<line class="xh" y1="${T}" y2="${T+ph}"/>`;
+ series.forEach(S=>{let d='',last=-1;S.pts.forEach((p,i)=>{if(!p)return;d+=(d?'L':'M')+x(i).toFixed(1)+' '+y(p.v).toFixed(1);last=i});
+  if(o.area&&d&&last>=0){const first=S.pts.findIndex(Boolean);s+=`<path d="${d}L${x(last).toFixed(1)} ${T+ph}L${x(first).toFixed(1)} ${T+ph}Z" fill="${S.color}" opacity=".1"/>`}
+  if(d)s+=`<path class="ln" d="${d}" stroke="${S.color}"/>`;
+  S.pts.forEach((p,i)=>{if(p)s+=`<circle class="pt" cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${i===last?4.5:3}" fill="${S.color}"/>`});
+  if(o.endLabel&&last>=0)s+=`<text class="vl" x="${Math.min(W-2,x(last)+8).toFixed(1)}" y="${(y(S.pts[last].v)-8).toFixed(1)}" text-anchor="end">${o.endLabel(S.pts[last].v)}</text>`});
+ keys.forEach((k,i)=>{const rows=series.map(S=>S.pts[i]?S.pts[i].tip+'|'+S.name+'|'+S.color:null).filter(Boolean);
+  if(rows.length)s+=`<rect class="hit" tabindex="0" x="${(x(i)-Math.max(12,stp/2)).toFixed(1)}" y="${T}" width="${Math.max(24,stp).toFixed(1)}" height="${ph}" data-cx="${x(i).toFixed(1)}" data-tip="${esc([dLab(k)].concat(rows).join('\n'))}"/>`});
+ return s+'</svg>'}
+
+/* ---------- Resumen ---------- */
+function weekCard(){const K=dkeys(7),A=aggDays(K),B=aggDays(dkeys(7,7)),hasB=B.n>0,min=Math.round(A.sec/60),minB=Math.round(B.sec/60),qs=A.q+A.o,acc=A.un>=5?pct(A.uok,A.un):null,accB=B.un>=5?pct(B.uok,B.un):null;
+ const dl=(a,b,u)=>!hasB||a==null||b==null?'':a===b?'<em class="dl">= igual</em>':`<em class="dl${a>b?' up':''}">${a>b?'▲':'▼'} ${fmtN(Math.abs(a-b))}${u}</em>`;
+ const ups=new Set();state.wins.forEach(w=>{if(w.d>=K[0]){if(w.t==='up')w.ks.forEach(k=>ups.add(k));if(w.t==='top')ups.add(w.k)}});
+ const head=ups.size?`Subiste de nivel ${ups.size===1?'una habilidad':ups.size+' habilidades'} en 7 días.`:A.n>=5?`Ensayaste ${A.n} de los últimos 7 días.`:A.n?`${A.n===1?'Un día':A.n+' días'} de ensayo en la última semana.`:'Semana en blanco. Un ensayo corto de 3 minutos la echa a andar.';
+ const mins=K.map(k=>state.days[k]?(state.days[k].sec||0)/60:0),best=Math.max(...mins),mx=Math.max(20,best*1.15),W=324,H=124,L=4,R=4,T=18,Bm=20,pw=W-L-R,ph=H-T-Bm,bw=24,stp=pw/7,y=v=>T+ph*(1-v/mx);
+ let s=`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Minutos de ensayo por día en los últimos 7 días">`,bars='',labs='',hits='';
+ K.forEach((k,i)=>{const v=mins[i],D=state.days[k],cx=L+stp*(i+.5),td=i===6,h=v>0?Math.max(3,ph*v/mx):0;
+  if(v>0)bars+=`<path d="${rbar(cx-bw/2,T+ph-h,bw,h,4)}" fill="${td?'var(--pri)':'#aa8631'}"/>`;
+  if(Math.round(v)>0&&(td||v===best))labs+=`<text class="vl halo" x="${cx.toFixed(1)}" y="${(T+ph-h-5).toFixed(1)}" text-anchor="middle">${Math.round(v)}</text>`;
+  labs+=`<text class="ax${td?' on':''}" x="${cx.toFixed(1)}" y="${H-5}" text-anchor="middle">${td?'hoy':DOW[dObj(k).getDay()]}</text>`;
+  hits+=`<rect class="hit" tabindex="0" x="${(cx-stp/2).toFixed(1)}" y="${T}" width="${stp.toFixed(1)}" height="${ph}" data-tip="${esc(dLab(k)+'\n'+Math.round(v)+' min|de ensayo'+(D?'\n'+((D.q||0)+(D.o||0))+'|preguntas':''))}"/>`});
+ s+=bars+`<line class="gl" x1="${L}" x2="${W-R}" y1="${T+ph}" y2="${T+ph}"/><line class="ref" x1="${L}" x2="${W-R}" y1="${y(15).toFixed(1)}" y2="${y(15).toFixed(1)}"/>`+labs+hits+'</svg>';
+ return`<section class="card hero"><p class="eyebrow">Últimos 7 días</p><h2>${head}</h2>
+  <div class="kpi"><div><b>${fmtN(min)}</b><span>minutos</span>${dl(min,minB,' min')}</div><div><b>${fmtN(qs)}</b><span>preguntas</span>${dl(qs,B.q+B.o,'')}</div><div><b>${acc==null?'–':acc+' %'}</b><span>aciertos sin pista</span>${dl(acc,accB,' pts')}</div></div>
+  ${hasB?'<p class="muted sm">Las flechas comparan con los 7 días anteriores.</p>':''}<div class="lg"><span><i class="sq" style="background:#aa8631"></i>Minutos por día</span><span><i class="sq" style="background:var(--pri)"></i>Hoy</span><span><i class="dsh"></i>Meta diaria: 15 min</span></div>${s}
+  ${tvTable(['Día','Minutos','Preguntas'],K.map((k,i)=>[dLab(k),Math.round(mins[i]),state.days[k]?(state.days[k].q||0)+(state.days[k].o||0):0]))}</section>`}
+function winsCard(){const lim=addDays(-14),W=state.wins.filter(w=>w.d>=lim).slice(-6).reverse();let h=`<section class="card"><h2>Victorias recientes</h2>`;
+ if(W.length)h+=W.map(w=>`<div class="win">${STAR}<span>${esc(winTxt(w))}</span><em>${dRel(w.d)}</em></div>`).join('');
+ else{const L=[],ov=ovations(state),u=unlockedN(),hi=Object.values(state.skills).filter(k=>(+k.box||0)>=4).length,ap=Object.keys(state.adv).filter(id=>!state.passed[id]).length;
+  if(ov)L.push(ov===1?'Una ovación en el escenario':ov+' ovaciones en el escenario');if(ap)L.push(ap===1?'Un concierto aprobado con nota B o más':ap+' conciertos aprobados con nota B o más');
+  if(hi)L.push(hi===1?'Una habilidad en nivel 4 o 5':hi+' habilidades en nivel 4 o 5');if(u)L.push(u+' de '+COMP.length+' retratos colgados en el foyer');if((state.best||0)>=2)L.push('Racha más larga: '+state.best+' días');
+  h+=L.length?`<p class="muted">Lo que ya tienes ganado. Desde hoy, cada nivel que suba, cada pendiente saldado y cada récord quedan anotados aquí con su fecha.</p>`+L.map(t=>`<div class="win">${STAR}<span>${esc(t)}</span></div>`).join(''):`<p class="muted">Cada nivel que suba, cada pendiente saldado y cada récord quedan anotados aquí con su fecha.</p>`}
+ return h+'</section>'}
+function goalList(){const G=[],add=(t,have,total,unit,note)=>{if(total>0&&have<total&&have>=0)G.push({t,have,total,unit,note,f:have/total})};
+ const u=unlockedN(),c=COMP[u];if(c){const ov=ovations(state);if(c.need&&ov<c.need)add('Retrato de '+c.n,ov,c.need,['ovación','ovaciones']);else{const prev=u?COMP[u-1].p:0;if(c.p>state.points)G.push({t:'Retrato de '+c.n,have:state.points-prev,total:c.p-prev,left:c.p-state.points,unit:['punto','puntos'],f:Math.max(0,(state.points-prev)/Math.max(1,c.p-prev))})}}
+ const ti=titleIdx(state.best||0),nx=TITLES[ti+1];if(nx)add('Próximo título por racha',streakNow(),nx[0],['día de racha','días de racha']);
+ state.order.forEach(id=>{const t=state.tests[id];if(!t||t.best==null||state.passed[id])return;if(t.best>=16)add('Ovación en «'+lvl(id).t+'»',t.best,18,['acierto','aciertos'],'tu mejor función: '+t.best+' de 20');else if(t.best>=10)add('Abrir el concierto que sigue a «'+lvl(id).t+'»',t.best,16,['acierto','aciertos'],'tu mejor función: '+t.best+' de 20')});
+ Object.keys(state.pool).filter(k=>state.pool[k].n===POOL_OUT-1).slice(0,2).forEach(k=>add('Saldar el pendiente de '+skN(k.split(':')[1]),POOL_OUT-1,POOL_OUT,['acierto en otro día','aciertos en otros días']));
+ const ix=earIndex(),nxI=Math.floor(ix/10)*10+10;if(ix<100)G.push({t:'Índice de oído '+nxI,have:ix-(nxI-10),total:10,left:nxI-ix,unit:['punto','puntos'],f:(ix-(nxI-10))/10});
+ const L=curLevel();if(L&&L.f){let n=0;L.f.forEach(x=>MD3.forEach(m=>{if(boxOf(x,m)>=4)n++}));add('Todo «'+L.t+'» en nivel 4 o más',n,L.f.length*3,['habilidad','habilidades'])}
+ const rr=(state.rec.run||[0])[0];if(rr>=8&&state.run>=rr*.5&&state.run<=rr)add('Batir tu récord de aciertos seguidos',state.run,rr+1,['acierto','aciertos'],'récord: '+rr);
+ return G.sort((a,b)=>b.f-a.f).slice(0,4)}
+function goalsCard(){const G=goalList();if(!G.length)return'';
+ return`<section class="card"><h2>A un paso</h2><p class="muted">Tus metas más cercanas, la más próxima primero.</p>`+G.map(g=>{const left=g.left!=null?g.left:g.total-g.have,un=g.unit[left===1?0:1];
+  /* al principio se muestra lo avanzado y cerca del final lo que falta: en ambos casos, la parte chica */
+  const tx=g.f>=.5?`Te ${left===1?'falta':'faltan'} ${fmtN(left)} ${un}`:`Llevas ${fmtN(g.have)} de ${fmtN(g.total)} ${g.unit[1]}`;
+  return`<div class="goal"><div class="row sb"><strong>${esc(g.t)}</strong><span class="num">${Math.round(100*g.f)} %</span></div><div class="mt" role="img" aria-label="${Math.round(100*g.f)} % del camino"><span style="width:${Math.max(3,Math.round(100*g.f))}%"></span></div><span class="muted sm">${tx}${g.note?' · '+esc(g.note):''}</span></div>`}).join('')+'</section>'}
+function mapCard(){const wk=addDays(-7);let ref=null;Object.keys(state.days).sort().forEach(k=>{if(state.days[k].lv&&k<=wk)ref=state.days[k].lv});
+ let tried=0,high=0,cells='<span></span>'+ALL.map(i=>`<span class="hd">${IV[i].c}</span>`).join('');
+ MD3.forEach((m,mi)=>{cells+=`<span class="rl">${SER[m][0]}</span>`;ALL.forEach(i=>{const k=i+'-'+m,sk=state.skills[k],pr=sk&&sk.r&&sk.r.length,b=pr?Math.max(0,Math.min(5,+sk.box||0)):null;if(pr){tried++;if(b>=4)high++}
+   const pv=ref?ref[(i-1)*3+mi]:null,dlt=pv!=null&&pv!=='-'&&b!=null?b-(+pv):0;
+   cells+=`<button class="mc l${b==null?'x':b}${statSel===k?' sel':''}" data-a="ms" data-v="${k}" aria-label="${IV[i].c} ${MSHORT[m]}: ${b==null?'sin ensayar':'nivel '+b}${dlt>0?', subió esta semana':dlt<0?', bajó esta semana':''}">${b==null?'':b}${dlt>0?'<i class="up"></i>':dlt<0?'<i class="dn"></i>':''}</button>`})});
+ let det='<p class="muted sm">Toca una casilla para ver el detalle de esa habilidad.</p>';
+ if(statSel){const[x,m]=statSel.split('-'),sk=state.skills[statSel],pr=sk&&sk.r&&sk.r.length;
+  if(!pr)det=`<div class="mdet"><strong>${IV[x].c} ${MODES[m]}</strong><span class="muted sm">Todavía sin ensayar. Llega con su concierto, o antes como sorpresa.</span></div>`;
+  else{const u=sk.r.filter(r=>!r[2]),ok=u.filter(r=>r[0]).length,b=Math.max(0,Math.min(5,+sk.box||0)),dd=sk.due?dayDiff(dayKey(),sk.due):null;
+   det=`<div class="mdet"><strong>${IV[x].c} ${MODES[m]} · nivel ${b} de 5</strong><span class="muted sm">${u.length?`Últimas ${u.length} sin pista: ${ok} ${ok===1?'buena':'buenas'}. `:''}Le tocan: ${insAt(m,b).map(i=>INS[i].n.toLowerCase()).join(', ')}.${dd==null?'':dd<=0?' Repaso: hoy.':dd===1?' Repaso: mañana.':' Repaso: en '+dd+' días.'}</span></div>`}}
+ return`<section class="card"><div class="row sb"><h2>Mapa del oído</h2><span class="num">${high} de 36</span></div><p class="muted">Tus 36 habilidades, del nivel 0 al 5. Van ${tried} ensayadas y ${high} en nivel 4 o 5.</p>
+  <div class="map">${cells}</div>
+  <div class="lg"><span>Nivel</span>${[0,1,2,3,4,5].map(b=>`<span><i class="sq" style="background:${b?LVC[b]:'var(--soft)'}"></i>${b}</span>`).join('')}<span><i class="sq" style="background:none;box-shadow:inset 0 0 0 1px var(--line)"></i>sin ensayar</span>${ref?'<span>▲ subió en 7 días</span>':''}</div>${det}</section>`}
+function stRes(){if(!Object.keys(state.days).length&&!Object.keys(state.skills).length)return`<section class="card"><p>Todavía no hay nada que contar. Haz la audición y el primer ensayo, y aquí aparecen tus avances, tus metas más cercanas y el mapa de tu oído.</p></section>`;
+ return weekCard()+winsCard()+goalsCard()+mapCard()}
+
+/* ---------- Evolución ---------- */
+function trendCard(){let K=dkeys(14);const acc=trendMode==='acc',f0=K.findIndex(k=>{const D=state.days[k];return D&&(acc?D.s:D.lv)});if(f0>0)K=K.slice(Math.min(f0,7));let any=0; // sin días vacíos al comienzo, pero al menos una semana
+ const series=MD3.map((m,mi)=>{const pts=K.map(k=>{const D=state.days[k];if(!D)return null;
+   if(acc){let n=0,o=0;Object.keys(D.s||{}).forEach(sk=>{if(sk.split('-')[1]===m){n+=D.s[sk][0];o+=D.s[sk][1]}});return n>=3?{v:100*o/n,tip:pct(o,n)+' % ('+o+' de '+n+')'}:null}
+   if(!D.lv)return null;let n=0,t=0;for(let i=0;i<12;i++){const c=D.lv[i*3+mi];if(c!==undefined&&c!=='-'){n++;t+=+c}}return n?{v:t/n,tip:'nivel '+f1(t/n)+' ('+n+(n===1?' habilidad)':' habilidades)')}:null});
+  any=Math.max(any,pts.filter(Boolean).length);return{name:SER[m][0],color:SER[m][1],pts}});
+ let h=`<section class="card"><h2>Sube, baja y juntas</h2><div class="sgm sm">`+[['acc','Aciertos sin pista'],['lv','Nivel medio']].map(t=>`<button aria-pressed="${trendMode===t[0]}" data-a="tm" data-v="${t[0]}">${t[1]}</button>`).join('')+`</div>`;
+ h+=`<div class="lg">`+series.map(S=>{const last=[...S.pts].reverse().find(Boolean);return`<span><i style="background:${S.color}"></i>${S.name}${last?' <b>'+(acc?Math.round(last.v)+' %':f1(last.v))+'</b>':''}</span>`}).join('')+`</div>`;
+ if(any>=2)h+=lineChart(K,series,acc?{min:0,max:100,ticks:[0,50,100],fmt:v=>v+' %',label:'Aciertos sin pista por día, separados en sube, baja y juntas, últimos 14 días'}:{min:0,max:5,ticks:[0,1,2,3,4,5],fmt:v=>v,L:22,label:'Nivel medio de las habilidades ensayadas por dirección, últimos 14 días'});
+ else h+=`<p class="muted">${any?'Con un segundo día de ensayo aparece la curva.':acc?'Todavía no hay respuestas suficientes.':'Esta medida se guarda desde el 23 dic: con el próximo ensayo aparece el primer punto.'}</p>`;
+ h+=`<p class="muted sm">${acc?'Porcentaje de aciertos sin pista ni apoyo, por día (días con 3 respuestas o más). El número junto a cada nombre es el del último día con datos. Ojo: la app sube la dificultad cuando aciertas, así que una línea que se mantiene alta ya es avance.':'Promedio del nivel (0 a 5) de las habilidades ya ensayadas en cada dirección. Esta sí sube solo cuando consolidas.'}</p>`;
+ if(any)h+=tvTable(['Día'].concat(series.map(S=>S.name)),K.map((k,i)=>series.some(S=>S.pts[i])?[dLab(k)].concat(series.map(S=>S.pts[i]?S.pts[i].tip:'–')):null).filter(Boolean));
+ return h+'</section>'}
+function baCard(){const A0=state.auds[0];if(!A0||!A0.c)return'';
+ const mk=src=>ALL.map(i=>{const e=src.iv[i];if(!e||e[0]<5)return null;let n=0,o=0;ALL.forEach(a=>{const c=A0.c[i+'>'+a]||0;n+=c;if(a===i)o+=c});return n?{i,b:100*o/n,bn:n,bo:o,a:100*e[1]/e[0],an:e[0],ao:e[1]}:null}).filter(Boolean);
+ let span='los últimos 7 días',rows=mk(aggDays(dkeys(7)));if(rows.length<2){rows=mk(aggDays(dkeys(30)));span='los últimos 30 días'}if(!rows.length)return'';
+ const W=324,RH=28,L=30,R=44,T=20,pw=W-L-R,H=T+rows.length*RH+2,x=v=>L+pw*v/100;
+ let s=`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Aciertos por intervalo: primera audición frente a ${span}">`;
+ [0,50,100].forEach(t=>{s+=`<line class="gl" x1="${x(t)}" x2="${x(t)}" y1="${T-4}" y2="${H-2}"/><text class="ax" x="${x(t)}" y="10" text-anchor="middle">${t} %</text>`});
+ rows.forEach((r,j)=>{const cy=T+RH*j+RH/2,d=Math.round(r.a-r.b);
+  s+=`<text class="lb" x="0" y="${cy+4}">${IV[r.i].c}</text><line x1="${x(r.b).toFixed(1)}" x2="${x(r.a).toFixed(1)}" y1="${cy}" y2="${cy}" stroke="#86b998" stroke-width="2"/>`+
+   `<circle class="pt" cx="${x(r.b).toFixed(1)}" cy="${cy}" r="5" fill="#86b998"/><circle class="pt" cx="${x(r.a).toFixed(1)}" cy="${cy}" r="5" fill="#2f6b4f"/><text class="vl" x="${W}" y="${cy+4}" text-anchor="end">${Math.round(r.a)} %</text>`+
+   `<rect class="hit" tabindex="0" x="0" y="${cy-RH/2}" width="${W}" height="${RH}" data-tip="${esc(IV[r.i].c+' · '+IV[r.i].n+'\n'+Math.round(r.b)+' %|en la audición ('+r.bo+' de '+r.bn+')|#86b998\n'+Math.round(r.a)+' %|ahora ('+r.ao+' de '+r.an+')|#2f6b4f\n'+(d>0?'+':'')+d+' pts|de diferencia')}"/>`});
+ return`<section class="card"><h2>Antes y ahora</h2><p class="muted">Cada intervalo que ya ensayas: cómo te fue en tu primera audición y cómo te va en ${span}, sin pistas.</p>
+  <div class="lg"><span><i class="sq" style="background:#86b998;border-radius:50%"></i>Audición del ${dLab(A0.d)}</span><span><i class="sq" style="background:#2f6b4f;border-radius:50%"></i>Ahora</span></div>${s}</svg>
+  <p class="muted sm">La audición fueron 3 preguntas por intervalo, así que es una referencia gruesa. A los 28 días la app te ofrece repetirla.</p>
+  ${tvTable(['Intervalo','Audición','Ahora'],rows.map(r=>[IV[r.i].c,Math.round(r.b)+' % ('+r.bo+' de '+r.bn+')',Math.round(r.a)+' % ('+r.ao+' de '+r.an+')']))}</section>`}
+function pairTotals(){const tot={};MD3.forEach(m=>Object.keys(state.conf[m]).forEach(p=>{const[a,b]=p.split('>').map(Number);if(a!==b){const k=Math.min(a,b)+'-'+Math.max(a,b);tot[k]=(tot[k]||0)+state.conf[m][p]}}));return tot}
+function confCard(){const tot=pairTotals(),top=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]).slice(0,5);if(!top.length)return'';
+ const wk=aggDays(dkeys(7)),pv=aggDays(dkeys(7,7)),cnt=(A,k)=>{const[a,b]=k.split('-');return(A.x[a+'>'+b]||0)+(A.x[b+'>'+a]||0)},opp=(A,k)=>{const[a,b]=k.split('-');return((A.iv[a]||[0])[0])+((A.iv[b]||[0])[0])},since=state.x0?dayDiff(state.x0,dayKey()):0;
+ return`<section class="card"><h2>Confusiones en retirada</h2><p class="muted">Tus cinco confusiones más repetidas y cuántas veces aparecieron en los últimos 7 días${since>=14?', frente a los 7 anteriores':''}.</p>`+
+  top.map(k=>{const[a,b]=k.split('-'),n=cnt(wk,k),p=cnt(pv,k),op=opp(wk,k),gone=since>=7&&!n&&op>=10;
+   return`<div class="goal"><div class="row sb"><strong>${IV[a].c} con ${IV[b].c}</strong><span class="pill${gone||(since>=14&&n<p)?' ok':''}">${gone?'✓ 7 días sin caer':n+' en 7 días'+(since>=14?(n<p?' · bajó desde '+p:n>p?' · antes '+p:' · igual que antes'):'')}</span></div><span class="muted sm">${tot[k]} ${tot[k]===1?'vez':'veces'} en total${op?' · '+op+' oportunidades en estos 7 días':''}</span></div>`}).join('')+
+  `<p class="muted sm">La cuenta por semana partió el ${state.x0?dLab(state.x0):'23 dic'}; el total viene de antes.</p></section>`}
+function ixCard(){const x=ixTrend(),ks=Object.keys(state.days).filter(k=>state.days[k].ix!=null).sort().slice(-30);
+ let h=`<section class="card"><div class="row sb"><h2>Índice de oído</h2><span class="num">${x.now} de 100</span></div><p class="muted">Suma los niveles de tus 36 habilidades. No es tu porcentaje de aciertos: sube solo cuando consolidas.${x.d!=null&&x.d!==0?` En la última semana: ${x.d>0?'+':''}${x.d}.`:''}</p>`;
+ if(ks.length>1){const mx=Math.max(10,Math.ceil(Math.max(...ks.map(k=>state.days[k].ix))*1.25/10)*10);
+  h+=lineChart(ks,[{name:'Índice de oído',color:'#2f6b4f',pts:ks.map(k=>({v:state.days[k].ix,tip:state.days[k].ix+' puntos'}))}],{min:0,max:mx,ticks:[0,mx/2,mx],fmt:v=>v,L:22,h:140,area:1,endLabel:v=>v,label:'Índice de oído por día ensayado'})+
+   `<p class="muted sm">Un punto por día ensayado; abajo, el día del mes.</p>`+tvTable(['Día','Índice'],ks.map(k=>[dLab(k),state.days[k].ix]))}
+ else h+=`<p class="muted sm">Con dos días de ensayo aparece la curva.</p>`;return h+'</section>'}
+function stEvo(){return trendCard()+baCard()+confCard()+ixCard()}
+
+/* ---------- Hábito y récords ---------- */
+function calCard(){const t=new Date(),tk=dayKey(t),dow=(t.getDay()+6)%7,WK=12,start=new Date(t);start.setDate(t.getDate()-dow-7*(WK-1));
+ let h='<span></span>',lastM=-1,act=0;for(let w=0;w<WK;w++){const d=new Date(start);d.setDate(start.getDate()+7*w);const m=d.getMonth();h+=`<span class="ml">${m!==lastM?MES[m]:''}</span>`;lastM=m}
+ for(let r=0;r<7;r++){h+=`<span class="rl">${'LMMJVSD'[r]}</span>`;for(let w=0;w<WK;w++){const d=new Date(start);d.setDate(start.getDate()+7*w+r);const k=dayKey(d),D=state.days[k],m=D?(D.sec||0)/60:0,q=D?(D.q||0)+(D.o||0):0;
+   if(k>tk){h+='<i class="f"></i>';continue}const lv=!D||(m<1&&!q)?0:m<5?1:m<15?2:m<30?3:4;
+   h+=`<i class="c${lv}${k===tk?' td':''}" tabindex="0" data-tip="${esc(dLab(k)+'\n'+(lv?Math.round(m)+' min|de ensayo\n'+q+'|preguntas':'sin ensayo'))}"></i>`}}
+ Object.values(state.days).forEach(D=>{if((D.sec||0)>=60||D.q||D.o)act++});act+=(state.old&&state.old.n)||0;
+ const wkRows=[];for(let w=WK-1;w>=0&&wkRows.length<8;w--){let n=0,sec=0;const d0=new Date(start);d0.setDate(start.getDate()+7*w);for(let r=0;r<7;r++){const d=new Date(d0);d.setDate(d0.getDate()+r);const D=state.days[dayKey(d)];if(D&&((D.sec||0)>=60||D.q||D.o)){n++;sec+=D.sec||0}}if(n)wkRows.push([dLab(dayKey(d0)),n+' de 7',Math.round(sec/60)])}
+ return`<section class="card"><h2>Calendario de ensayo</h2><div class="kpi"><div><b>${streakNow()}</b><span>${streakNow()===1?'día':'días'} de racha</span></div><div><b>${state.best||0}</b><span>racha más larga</span></div><div><b>${act}</b><span>${act===1?'día ensayado':'días ensayados'}</span></div></div>
+  <div class="cal" role="img" aria-label="Calendario de las últimas 12 semanas">${h}</div>
+  <div class="lg"><span>Menos</span>${[0,1,2,3,4].map(b=>`<span><i class="sq" style="background:${b?CALC[b]:'var(--soft)'}"></i></span>`).join('')}<span>Más</span><span>Los dos tonos más oscuros: meta de 15 min cumplida</span></div>
+  <p class="muted sm">Los días ensayados no se pierden aunque la racha se corte. Toca un día para ver sus minutos.</p>${wkRows.length?tvTable(['Semana del','Días','Minutos'],wkRows):''}</section>`}
+function recCard(){let dq=[0,''],dm=[0,''],da=[0,''],bg=null;Object.keys(state.days).forEach(k=>{const D=state.days[k],q=(D.q||0)+(D.o||0),m=(D.sec||0)/60;if(q>dq[0])dq=[q,k];if(m>dm[0])dm=[m,k];if((D.q||0)>=20){const a=100*D.ok/D.q;if(a>da[0])da=[a,k]}});
+ Object.keys(state.tests).forEach(id=>{const t=state.tests[id];if(t&&t.best!=null&&(!bg||t.best>bg[0]))bg=[t.best,+id,t.bd||'']});
+ const run=state.rec.run,T=(v,l,d)=>`<div class="fact"><b>${v}</b><span>${l}</span>${d?`<em>${d}</em>`:''}</div>`,tq=(today().q||0)+(today().o||0);
+ let ch='';if(run&&run[0]>=8&&state.run>=run[0]*.6&&state.run<run[0])ch=`Llevas ${state.run} aciertos seguidos: a ${run[0]-state.run+1} de batir tu récord.`;
+ else if(dq[0]>=40&&dq[1]!==dayKey()&&tq>=dq[0]*.6)ch=`Hoy llevas ${tq} preguntas: a ${dq[0]-tq+1} de batir tu récord.`;
+ return`<section class="card"><h2>Récords personales</h2><p class="muted">Tus mejores marcas. La única comparación es contigo.</p><div class="facts">`+
+  T(state.best?state.best+(state.best===1?' día':' días'):'–','racha más larga')+
+  T(run?run[0]:'–','aciertos seguidos sin pista',run?dRel(run[1]):'se cuenta desde el 23 dic')+
+  T(dq[0]?fmtN(dq[0]):'–','preguntas en un día',dRel(dq[1]))+T(dm[0]>=1?Math.round(dm[0])+' min':'–','de ensayo en un día',dRel(dm[1]))+
+  T(da[0]?Math.round(da[0])+' %':'–','mejor día de aciertos (con 20 preguntas o más)',dRel(da[1]))+
+  T(bg?gradeOf(bg[0]):'–',bg?'mejor nota del crítico: '+bg[0]+' de 20 en «'+esc(lvl(bg[1]).t)+'»':'mejor nota del crítico',bg?dRel(bg[2]):'')+
+  `</div>${ch?`<p><strong>A tiro de récord.</strong> ${ch}</p>`:''}</section>`}
+const WORKS=[[4.55,'4′33″ de John Cage'],[15,'el Bolero de Ravel'],[33,'la Quinta de Beethoven'],[67,'la Novena de Beethoven'],[165,'la Pasión según San Mateo de Bach'],[900,'El anillo del nibelungo de Wagner entero']];
+function factsCard(){const O=state.old||{},all=aggDays(Object.keys(state.days)),sec=all.sec+(O.sec||0),qs=all.q+all.o+(O.q||0)+(O.o||0),min=sec/60;if(!qs&&min<1)return'';
+ const F=(v,l)=>`<div class="fact"><b>${v}</b><span>${l}</span></div>`;let h='',w=null;WORKS.forEach(x=>{if(min>=x[0])w=x});
+ h+=F(hm(sec),'de ensayo. '+(w?(min/w[0]<1.05?'Justo lo que dura ':'Unas '+f1(min/w[0])+' veces ')+w[1]+(w[0]<5?', con la diferencia de que aquí sí suena algo.':'.'):'Todavía menos que 4′33″ de John Cage, que es puro silencio.'));
+ h+=F(fmtN(qs),qs===1?'pregunta respondida.':'preguntas respondidas.');
+ if(state.sing[0])h+=F(fmtN(state.sing[0]),(state.sing[0]===1?'nota cantada':'notas cantadas')+'; '+state.sing[1]+(state.sing[1]===1?' afinada.':' afinadas.'));
+ if(state.tixAll){const cap=VENUES[0].cap,r=state.tixAll/cap;h+=F(fmtN(state.tixAll),'boletos vendidos en el escenario'+(r>=1?': llenarías '+f1(r)+(f1(r)==='1'?' vez':' veces')+' el '+VENUES[0].n+'.':'. Te faltan '+fmtN(cap-state.tixAll)+' para llenar el '+VENUES[0].n+'.'))}
+ const ins=INS_IDS.map(i=>[i,state.ins[i]||[0,0]]).filter(x=>x[1][0]>=15).map(x=>[x[0],100*x[1][1]/x[1][0]]).sort((a,b)=>b[1]-a[1]);
+ if(ins.length>=2&&ins[0][1]-ins[ins.length-1][1]>=5){h+=F(INS[ins[0][0]].n,'tu instrumento más amigo: '+Math.round(ins[0][1])+' % de aciertos.')+F(INS[ins[ins.length-1][0]].n,'el que más te engaña: '+Math.round(ins[ins.length-1][1])+' %.')}
+ const A=confM('all'),iv=ALL.map(t=>{let n=0;for(let a=1;a<=12;a++)n+=A[t][a];return[t,n,n?100*A[t][t]/n:0]}).filter(x=>x[1]>=10).sort((a,b)=>b[2]-a[2]);
+ if(iv.length>=2&&iv[0][2]-iv[iv.length-1][2]>=5){h+=F(IV[iv[0][0]].c,'tu intervalo más firme: '+Math.round(iv[0][2])+' % de aciertos.')+F(IV[iv[iv.length-1][0]].c,'el más porfiado: '+Math.round(iv[iv.length-1][2])+' %.')}
+ return`<section class="card"><h2>En números</h2><div class="facts">${h}</div><p class="muted sm">Las duraciones de las obras son aproximadas.</p></section>`}
+function dianaCard(){const C=state.cn||[];if(!C.length)return state.mic[0]||MIC?`<section class="card"><h2>Diana de afinación</h2><p class="muted">Canta con micrófono y aquí aparece qué tan cerca caes de cada nota. Se mide desde el 23 dic.</p></section>`:'';
+ const v=C.map(c=>c[0]),n=v.length,hit=v.filter(c=>Math.abs(c)<=15).length,okn=v.filter(c=>Math.abs(c)<=50).length,srt=[...v].sort((a,b)=>a-b),med=srt[Math.floor(n/2)];
+ const W=324,H=104,L=8,R=8,T=14,ph=58,pw=W-L-R,x=c=>L+pw*(Math.max(-100,Math.min(100,c))+100)/200;
+ let s=`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Desviación en cents de tus últimas ${n} notas cantadas">`+
+  `<rect x="${x(-50)}" y="${T}" width="${x(50)-x(-50)}" height="${ph}" rx="6" fill="#86b998" opacity=".22"/><rect x="${x(-15)}" y="${T}" width="${x(15)-x(-15)}" height="${ph}" rx="4" fill="#86b998" opacity=".5"/><line class="gl" x1="${x(0)}" x2="${x(0)}" y1="${T-4}" y2="${T+ph+4}"/>`;
+ v.forEach((c,i)=>{const out=Math.abs(c)>100,cy=T+8+((i*37)%(ph-16));s+=`<circle class="pt" cx="${x(c).toFixed(1)}" cy="${cy}" r="4" fill="${out?'none':'#1f6fb5'}" ${out?'stroke="#1f6fb5" style="stroke:#1f6fb5;stroke-width:1.5"':''}/>`});
+ [-100,-50,0,50,100].forEach(t=>{s+=`<text class="ax" x="${x(t)}" y="${T+ph+16}" text-anchor="${t===-100?'start':t===100?'end':'middle'}">${t>0?'+':''}${t}</text>`});
+ s+=`<text class="ax" x="${L}" y="${H-2}">← más grave</text><text class="ax" x="${W-R}" y="${H-2}" text-anchor="end">más agudo →</text></svg>`;
+ return`<section class="card"><h2>Diana de afinación</h2><p class="muted">Tus últimas ${n} notas cantadas con micrófono: cada punto es cuántos cents quedaste de la nota (100 cents = un semitono).</p>
+  <div class="kpi"><div><b>${hit}</b><span>clavadas (±15 cents)</span></div><div><b>${okn}</b><span>dentro de ±50</span></div><div><b>${Math.abs(med)}</b><span>cents ${med>0?'arriba':med<0?'abajo':''}, lo típico</span></div></div>${s}
+  <p class="muted sm">Franja oscura: clavada. Franja clara: aceptada. Los círculos huecos en el borde quedaron a más de un semitono.</p>
+  ${tvTable(['Día','Cents'],C.slice(-12).reverse().map(c=>[dRel(c[1]),(c[0]>0?'+':'')+c[0]]))}</section>`}
+function titlesCard(){const ti=titleIdx(state.best||0);return`<section class="card"><h2>Títulos por racha</h2>`+TITLES.map((t,k)=>`<div class="songrow"><span>${k<=ti?esc(t[1]):'???'}</span><span class="pill${k<=ti?' ok':''}">${t[0]} ${t[0]===1?'día':'días'}</span></div>`).join('')+`</section>`}
+function stHab(){return calCard()+recCard()+factsCard()+dianaCard()+titlesCard()}
+
+/* ---------- Detalle ---------- */
+function stDet(){const M=confM(statMode),A=confM('all');let tot=0,ok=0,mx=1;
  for(let t=1;t<=12;t++)for(let a=1;a<=12;a++){tot+=A[t][a];if(t===a)ok+=A[t][a];mx=Math.max(mx,M[t][a])}
  let q=0,hn=0;Object.values(state.days).forEach(d=>{q+=d.q;hn+=d.h});
  const ms=[];Object.values(state.skills).forEach(s=>s.r.forEach(a=>{if(a[0])ms.push(a[1])}));ms.sort((a,b)=>a-b);
- const med=ms.length?(ms[Math.floor(ms.length/2)]/1000).toFixed(1)+' s':'–';
- let h=`<h1>Estadísticas</h1>`;
- if(!tot)h+=`<section class="card"><p>Todavía no hay respuestas. Haz el diagnóstico y aquí aparece qué confundes con qué.</p></section>`;
- h+=`<div class="tiles"><div class="tile"><b>${tot?pct(ok,tot)+'%':'–'}</b><span>precisión total (${tot} respuestas)</span></div><div class="tile"><b>${q?pct(q-hn,q)+'%':'–'}</b><span>respondidas sin pista</span></div><div class="tile"><b>${med}</b><span>tiempo típico al acertar (solo informativo)</span></div><div class="tile"><b>${state.sing[0]?state.sing[1]+'/'+state.sing[0]:'–'}</b><span>cantadas bien${state.mic[0]?` · ${state.mic[1]} de ${state.mic[0]} verificadas con micrófono`:' (según tú)'}</span></div><div class="tile"><b>${state.kb[0]?state.kb[1]+'/'+state.kb[0]:'–'}</b><span>tocadas bien en el teclado</span></div><div class="tile"><b>${state.tonal[0]?state.tonal[1]+'/'+state.tonal[0]:'–'}</b><span>acertadas en tonalidad</span></div><div class="tile"><b>${state.nts[0]?state.nts[1]+'/'+state.nts[0]:'–'}</b><span>notas acertadas en la gira 2</span></div></div>`;
- {const x=ixTrend(),ds=Object.keys(state.days).filter(k=>state.days[k].ix!=null).sort().slice(-14);
-  h+=`<section class="card"><div class="row sb"><h2>Índice de oído</h2><span class="num">${x.now} / 100</span></div><p class="muted">Suma los niveles de tus 36 habilidades de la gira 1. No es tu porcentaje de aciertos: ese se queda cerca de 85 % a propósito, porque la app sube la dificultad cuando aciertas. El índice sí refleja cuánto has consolidado.</p>`+
-   (ds.length>1?`<div class="days" style="grid-template-columns:repeat(${ds.length},1fr)">`+ds.map(k=>`<div><span>${state.days[k].ix}</span><i style="height:${Math.round(56*state.days[k].ix/Math.max(10,...ds.map(q=>state.days[q].ix)))}px;background:var(--good)"></i><span>${+k.slice(8)}</span></div>`).join('')+`</div><p class="muted">Un valor por día practicado; abajo, el día del mes.</p>`:`<p class="muted">Con dos días de práctica aparece aquí la curva.</p>`)+`</section>`}
- h+=poolCard();
- h+=audCard();
- {const ti=titleIdx(state.best||0);h+=`<section class="card"><h2>Títulos por racha</h2>`+TITLES.map((t,k)=>`<div class="songrow"><span>${k<=ti?esc(t[1]):'???'}</span><span class="pill${k<=ti?' ok':''}">${t[0]} ${t[0]===1?'día':'días'}</span></div>`).join('')+`</section>`}
+ const med=ms.length?(ms[Math.floor(ms.length/2)]/1000).toFixed(1).replace('.',',')+' s':'–';let h='';
+ if(!tot)h+=`<section class="card"><p>Todavía no hay respuestas. Haz la audición y aquí aparece qué confundes con qué.</p></section>`;
+ h+=`<div class="tiles"><div class="tile"><b>${tot?pct(ok,tot)+' %':'–'}</b><span>precisión total (${fmtN(tot)} respuestas)</span></div><div class="tile"><b>${q?pct(q-hn,q)+' %':'–'}</b><span>respondidas sin pista</span></div><div class="tile"><b>${med}</b><span>tiempo típico al acertar (solo informativo)</span></div><div class="tile"><b>${state.sing[0]?state.sing[1]+' de '+state.sing[0]:'–'}</b><span>cantadas bien${state.mic[0]?` · ${state.mic[1]} de ${state.mic[0]} verificadas con micrófono`:' (según tú)'}</span></div><div class="tile"><b>${state.kb[0]?state.kb[1]+' de '+state.kb[0]:'–'}</b><span>tocadas bien en el teclado</span></div><div class="tile"><b>${state.disc[0]?state.disc[1]+' de '+state.disc[0]:'–'}</b><span>comparaciones acertadas</span></div><div class="tile"><b>${state.tonal[0]?state.tonal[1]+' de '+state.tonal[0]:'–'}</b><span>acertadas en tonalidad</span></div><div class="tile"><b>${state.nts[0]?state.nts[1]+' de '+state.nts[0]:'–'}</b><span>notas acertadas en la gira 2</span></div></div>`;
+ h+=poolCard();h+=audCard();
  h+=`<section class="card"><h2>Qué confundes con qué</h2><div class="row">`+[['all','Todo'],['asc','Sube'],['desc','Baja'],['harm','Juntas']].map(x=>`<button class="mini" data-a="mf" data-v="${x[0]}" style="${statMode===x[0]?'background:var(--pri);color:var(--on-pri)':''}">${x[1]}</button>`).join('')+
-  `</div><p class="muted">Fila: lo que sonó. Columna: lo que respondiste. Verde es acierto, rojo es confusión.</p><div class="mx"><div class="h"></div>`+ALL.map(a=>`<div class="h">${IV[a].c}</div>`).join('');
+  `</div><p class="muted">Fila: lo que sonó. Columna: lo que respondiste. Verde es acierto, naranjo es confusión.</p><div class="mx"><div class="h"></div>`+ALL.map(a=>`<div class="h">${IV[a].c}</div>`).join('');
  for(let t=1;t<=12;t++){h+=`<div class="h">${IV[t].c}</div>`;for(let a=1;a<=12;a++){const v=M[t][a];
   h+=v?`<div class="v" style="background:${mixW(t===a?[47,107,79]:[196,86,28],.15+.45*v/mx)}">${v}</div>`:'<div></div>'}}
  h+=`</div></section>`;
- const pairs=[];for(let t=1;t<=12;t++)for(let a=t+1;a<=12;a++){const c=A[t][a]+A[a][t];if(c)pairs.push([t,a,c])}pairs.sort((x,y)=>y[2]-x[2]);
- h+=`<section class="card"><h2>Tus confusiones más frecuentes</h2>${pairs.length?pairs.slice(0,5).map(p=>`<div class="songrow"><span>${IV[p[0]].c} con ${IV[p[1]].c}</span><span class="pill">${p[2]} ${p[2]===1?'vez':'veces'}</span></div>`).join(''):'<p class="muted">Sin confusiones registradas.</p>'}</section>`;
  h+=`<section class="card"><h2>Por intervalo</h2>`+ALL.map(t=>{let n=0;for(let a=1;a<=12;a++)n+=A[t][a];return brow(IV[t].c,A[t][t],n)}).join('')+`</section>`;
- h+=`<section class="card"><h2>Por dirección</h2>`+['asc','desc','harm'].map(m=>{const X=confM(m);let n=0,o=0;for(let t=1;t<=12;t++)for(let a=1;a<=12;a++){n+=X[t][a];if(t===a)o+=X[t][a]}return brow(MSHORT[m],o,n)}).join('')+`</section>`;
+ h+=`<section class="card"><h2>Por dirección</h2>`+MD3.map(m=>{const X=confM(m);let n=0,o=0;for(let t=1;t<=12;t++)for(let a=1;a<=12;a++){n+=X[t][a];if(t===a)o+=X[t][a]}return brow(MSHORT[m],o,n)}).join('')+`</section>`;
  h+=`<section class="card"><h2>Por velocidad</h2>`+['l','n','r'].map(b=>{const a=state.spd[b]||[0,0];return brow(SPN[b],a[1],a[0])}).join('')+`</section>`;
  h+=`<section class="card"><h2>Por silencio entre notas</h2>`+['c','m','g'].map(b=>{const a=state.gap[b]||[0,0];return brow(GPN[b].replace('notas ',''),a[1],a[0])}).join('')+`</section>`;
  h+=`<section class="card"><h2>Por instrumento</h2>`+INS_IDS.map(i=>{const a=state.ins[i]||[0,0];return brow(INS[i].n,a[1],a[0])}).join('')+`</section>`;
- const ds=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dayKey(d);ds.push([['D','L','M','M','J','V','S'][d.getDay()],state.days[k]?state.days[k].sec/60:0])}
- const dm=Math.max(15,...ds.map(d=>d[1]));
- h+=`<section class="card"><h2>Minutos, últimos 7 días</h2><div class="days">`+ds.map(d=>`<div><span>${Math.round(d[1])||''}</span><i style="height:${Math.round(56*d[1]/dm)}px"></i><span>${d[0]}</span></div>`).join('')+`</div></section>`;
- main.innerHTML=h}
+ return h}
+const STABS=[['res','Resumen'],['evo','Evolución'],['hab','Hábito'],['det','Detalle']];
+function vStats(){hideTip();
+ main.innerHTML=`<h1>Estadísticas</h1><div class="sgm" role="tablist" aria-label="Secciones de estadísticas">`+STABS.map(t=>`<button role="tab" aria-selected="${statTab===t[0]}" data-a="st" data-v="${t[0]}">${t[1]}</button>`).join('')+`</div>`+({res:stRes,evo:stEvo,hab:stHab,det:stDet})[statTab]()}
+
+/* ---------- globo de detalle: al tocar o pasar por una marca; la misma información está en «Ver los números» ---------- */
+const tipEl=document.createElement('div');tipEl.id='tip';tipEl.setAttribute('role','status');document.body.appendChild(tipEl);
+function showTip(el){const raw=el.getAttribute('data-tip');if(!raw){hideTip();return}tipEl.textContent='';
+ raw.split('\n').forEach((ln,i)=>{const r=document.createElement('div'),[v,l,c]=ln.split('|');
+  if(l===undefined){r.className=i?'r':'h';r.textContent=v}else{r.className='r';if(c){const k=document.createElement('i');k.className='k';k.style.background=c;r.appendChild(k)}const b=document.createElement('b');b.textContent=v;r.appendChild(b);const sp=document.createElement('span');sp.textContent=l;r.appendChild(sp)}
+  tipEl.appendChild(r)});
+ tipEl.style.display='block';const b=el.getBoundingClientRect(),tw=tipEl.offsetWidth,th=tipEl.offsetHeight;let x=b.left+b.width/2-tw/2,y=b.top-th-8;
+ x=Math.max(8,Math.min(x,innerWidth-tw-8));if(y<64)y=Math.min(innerHeight-th-8,b.bottom+8);tipEl.style.left=x+'px';tipEl.style.top=y+'px';
+ document.querySelectorAll('.xh').forEach(l=>l.style.display='none');const cx=el.getAttribute('data-cx'),sv=el.ownerSVGElement,xh=cx&&sv&&sv.querySelector('.xh');if(xh){xh.setAttribute('x1',cx);xh.setAttribute('x2',cx);xh.style.display='block'}
+ tipFor=el}
+function hideTip(){tipEl.style.display='none';document.querySelectorAll('.xh').forEach(l=>l.style.display='none');tipFor=null}
+main.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t){if(t!==tipFor)showTip(t)}else if(e.pointerType==='mouse'&&tipFor)hideTip()});
+main.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t)showTip(t);else if(tipFor)hideTip()});
+main.addEventListener('focusin',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t)showTip(t)});
+main.addEventListener('scroll',()=>{if(tipFor)hideTip()},{passive:true});
 function vComp(){const u=unlockedN();
  main.innerHTML=`<h1>El foyer</h1><p class="muted">${u} de ${COMP.length} retratos colgados. Las historias son leyendas: se cuentan así y así se quedan.</p>`+shelf()+`<h2>Retratos</h2><p class="muted" id="picMsg">En cada compositor desbloqueado, «Poner retrato» cuelga la imagen que elijas de tu teléfono. Se recorta al marco, queda a color y se guarda solo en este dispositivo.</p>`+COMP.map((c,i)=>compCard(c,i,i<u)).join('')}
 /* Grabador: el usuario toca el comienzo de su canción y la app guarda notas y ritmo. */
@@ -1238,6 +1543,7 @@ function vSongs(){
  h+=`<h2>Mis canciones</h2><p class="muted">Escribe la canción que tú asocias a cada intervalo. «Oír» toca el comienzo con su ritmo, en las clásicas y tradicionales. «Oír intervalo» toca solo las dos primeras notas: es lo que hay para las demás canciones y para las que escribas tú, hasta que les grabes las notas. «Grabar notas» abre un teclado para que toques tú el comienzo, con su ritmo, y desde ahí la app lo toca completo. Cada canción suena siempre en el mismo instrumento; toca «Suena en…» para cambiarlo.</p>`;
  [['asc','Hacia arriba'],['desc','Hacia abajo']].forEach(([d,t])=>{h+=`<section class="card"><h2>${t}</h2>`+ALL.map(s=>{const k=s+'-'+d,def=SONGS[d][s].n;
   return`<div class="field"><label for="song-${k}">${IV[s].c}</label><input id="song-${k}" data-song="${k}" type="text" maxlength="60" placeholder="${def?esc(def):'Elige una canción'}" value="${esc(state.songs[k]||'')}"><div class="fbtns"><button class="mini" data-a="sins" data-k="${k}" aria-label="Cambiar el instrumento de ${IV[s].c} ${t.toLowerCase()}">Suena en ${INS[songInfo(s,d).i].n.toLowerCase()}</button><button class="mini" data-a="song" data-s="${s}" data-d="${d}" aria-label="Escuchar ${IV[s].c} ${t.toLowerCase()}">${songInfo(s,d).m?'Oír':'Oír intervalo'}</button><button class="mini" data-a="rec" data-k="${k}" aria-label="Grabar las notas de ${IV[s].c} ${t.toLowerCase()}">${state.songNotes[k]?'Regrabar':'Grabar notas'}</button></div></div>`}).join('')+`</section>`});
+ h+=`<section class="card"><h2>Juntas</h2><p class="muted">Obras que empiezan con las dos notas sonando a la vez. Suenan en piano y aparecen en las pistas y correcciones de ese intervalo.</p>`+Object.keys(HSONGS).map(x=>hsongRow(+x)).join('')+`</section>`;
  h+=`<section class="card"><h2>Empezar de cero</h2><p class="muted">Borra puntos, niveles, estadísticas y canciones.</p><div id="resetBox"><button class="btn ghost sm" data-a="reset">Borrar todo mi progreso</button></div></section>
   <p class="muted">Sonidos: FluidR3 GM de Frank Wen, vía midi-js-soundfonts.</p>`;
  main.innerHTML=h}
@@ -1295,11 +1601,11 @@ const ACT={
   if(lost&&!S.warned){S.warned=1;if(b){b.textContent='¿Salir? Pierdes '+lost+' pts';b.classList.add('warn')}return}
   S.leaving=1;stopAll();const k=S.kind;
   curtain(k==='learn'?'Fin del ensayo':k==='test'?'Te bajas del escenario':'Audición suspendida',lost?'Las estadísticas quedan guardadas; los '+lost+' puntos, no':'Lo respondido queda guardado',lost?700:260,
-   ()=>{today().ix=earIndex();S=null;document.body.classList.remove('in-session','stage','room');save(true);tab='home';render()},true)},
+   ()=>{stampDay();detectWins();S=null;document.body.classList.remove('in-session','stage','room');save(true);tab='home';render()},true)},
  play(){playCur()},
  mic(){micSing()},
  mic2(){const it=cur();if(it&&it.t==='sing'&&it.st==='done'){it.again=1;it.st='ask';micSing()}},
- kcmp(){const it=cur();if(!it||it.t!=='kb'||it.tap==null)return;const q=it.q,f=(q.mode==='desc'?q.root+q.semi:q.root),tg=(q.mode==='desc'?q.root:q.root+q.semi);
+ kcmp(){const it=cur();if(!it||it.t!=='kb'||it.tap==null)return;const q=it.q,dn=q.mode==='desc'||q.top,f=(dn?q.root+q.semi:q.root),tg=(dn?q.root:q.root+q.semi);
   playSeq(q.ins,[{n:f,at:0,dur:.6},{n:60+it.tap,at:.7,dur:.9},{n:f,at:2.3,dur:.6},{n:tg,at:3,dur:.9}])},
  notif(){notifOn()},
  copycode(){const t=$('#notifCode'),m=$('#codeMsg');if(!t)return;navigator.clipboard.writeText(t.value).then(()=>{if(m)m.textContent='Código copiado.'},()=>{t.select();if(m)m.textContent='No se pudo copiar solo: selecciónalo y cópialo a mano.'})},
@@ -1352,6 +1658,10 @@ const ACT={
  resol(d){const it=cur(),semi=+d.s,q=it&&it.q&&it.q.semi===semi?it.q:null;ensureCtx();playResol(semi,q?q.root:60,q?q.ins:'piano')},
  theme(d){ensureCtx();const c=COMP[+d.v];if(c&&c.th&&c.th.m)playNotes(c.th.i,c.th)},
  mf(d){statMode=d.v;const y=main.scrollTop;render();main.scrollTop=y},
+ st(d){statTab=d.v;statSel=null;render();main.scrollTop=0},
+ ms(d){statSel=statSel===d.v?null:d.v;const y=main.scrollTop;render();main.scrollTop=y},
+ tm(d){trendMode=d.v;const y=main.scrollTop;render();main.scrollTop=y},
+ hsong(d){ensureCtx();playHsong(+d.s)},
  reset(){$('#resetBox').innerHTML=`<p>¿Seguro? No se puede deshacer.</p><div class="row"><button class="btn sm" data-a="reset2">Sí, borrar todo</button><button class="btn ghost sm" data-a="tab" data-v="songs">Cancelar</button></div>`},
  reset2(){state=fresh();save(true);tab='home';render()}
 };
@@ -1369,7 +1679,7 @@ main.addEventListener('change',e=>{if(e.target&&(e.target.id==='vlo'||e.target.i
 /* ---------- arranque ---------- */
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({tab}));
-function boot(d){if(d&&d.tab&&VIEWS[d.tab])tab=d.tab;render();initRemote()}
+function boot(d){if(d&&d.tab&&VIEWS[d.tab])tab=d.tab;if(!state.snap)state.snap=snapNow();render();initRemote()}
 if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
 </script>
 </body>
