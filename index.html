@@ -204,6 +204,8 @@ body.stage .grade{border-color:var(--brass);color:var(--brass)}
 body.in-session #top,body.sub #top,body.sub .valance{display:none}
 /* desplegables del resumen */
 .fold{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 16px}
+.micdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--muted);margin-right:9px;vertical-align:1px;transition:transform .08s}.micdot.on{background:var(--good)}
+.mtv{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}.mtv b{font:700 34px/1.1 var(--display);min-width:92px}.mtv span{color:var(--muted);font-size:14px}
 .fold summary{display:flex;align-items:center;gap:10px;padding:14px 0;font:800 17px var(--display);cursor:pointer;list-style:none}
 .fold summary::-webkit-details-marker{display:none}
 .fold summary>span:first-child{flex:1;min-width:0}
@@ -434,7 +436,7 @@ const titleIdx=b=>{let i=0;TITLES.forEach((t,k)=>{if(b>=t[0])i=k});return i};
 
 /* ---------- estado y guardado ---------- */
 const LS='oido.v1';
-function fresh(){return{v:1,updatedAt:0,points:0,rp:0,lib:false,pool:{},adv:{},rot:{},m23:1,m24:1,wins:[],rec:{},snap:null,cn:[],old:{sec:0,q:0,ok:0,o:0,n:0},run:0,tixAll:0,x0:dayKey(),songNotes:{},voice:[43,67],wdp:0,wide:[0,0],diag:false,order:[1,2,3,4,5,6],passed:{},skills:{},conf:{asc:{},desc:{},harm:{}},ins:{},disc:[0,0],sing:[0,0],kb:[0,0],mic:[0,0],tonal:[0,0],nts:[0,0],ntp:0,auds:[],spd:{},gap:{},days:{},streak:{n:0,last:'',grace:''},best:0,songs:{},songIns:{},misses:[],tests:{},seen:0}}
+function fresh(){return{v:1,updatedAt:0,points:0,rp:0,lib:false,pool:{},adv:{},rot:{},m23:1,m24:1,wins:[],rec:{},snap:null,cn:[],mlog:[],old:{sec:0,q:0,ok:0,o:0,n:0},run:0,tixAll:0,x0:dayKey(),songNotes:{},voice:[43,67],wdp:0,wide:[0,0],diag:false,order:[1,2,3,4,5,6],passed:{},skills:{},conf:{asc:{},desc:{},harm:{}},ins:{},disc:[0,0],sing:[0,0],kb:[0,0],mic:[0,0],tonal:[0,0],nts:[0,0],ntp:0,auds:[],spd:{},gap:{},days:{},streak:{n:0,last:'',grace:''},best:0,songs:{},songIns:{},misses:[],tests:{},seen:0}}
 /* Nota del crítico: letra según los aciertos sobre 20. */
 const GRADES=[[20,'S'],[19,'A+'],[18,'A'],[17,'B+'],[16,'B'],[15,'C+'],[14,'C'],[12,'D'],[0,'F']];
 const gradeOf=sc=>GRADES.find(g=>sc>=g[0])[1];
@@ -1089,36 +1091,125 @@ function ansSing(v){const it=cur();if(!it||it.t!=='sing'||it.st!=='rev')return;i
  if(ok){if(!it.again){S.ok++;state.sing[1]++;addPts(1);poolHit('sing',it.q.semi,it.q.mode)}}else if(!it.again)poolAdd('sing',it.q.semi,it.q.mode);
  $('#fb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b class="t">${ok?'Bien cantada':'Vuelve en un rato'}</b><span>${ok?'Cantarla es lo que la fija.':'Escúchala de nuevo y cántala encima antes de seguir.'}</span>${ok?'':'<button class="mini" data-a="again">Oír el intervalo</button>'}</div><button class="btn" data-a="next" style="margin-top:12px">Continuar</button>`;save()}
 
-/* ---- micrófono: detección de afinación por autocorrelación ---- */
-/* Devuelve la frecuencia fundamental en Hz, o 0 si no hay un tono claro. Busca entre 70 y 1000 Hz. */
-/* Umbral de volumen para escuchar una nota. Antes era 0,01 y obligaba a cantar fuerte: el iPhone entrega el micrófono con poca ganancia.
-   La afinación se mide por la forma de la onda (autocorrelación normalizada), así que bajar el umbral no la vuelve menos exacta. */
-const MIC_GATE=.002;
-function detectPitch(buf,sr){const n=buf.length;let rms=0;for(let i=0;i<n;i++)rms+=buf[i]*buf[i];if(Math.sqrt(rms/n)<MIC_GATE)return 0;
- const lo=Math.floor(sr/1000),hi=Math.min(Math.floor(sr/70),n>>1),c=new Float32Array(hi+2);let mx=0;
- for(let lag=lo;lag<=hi+1;lag++){let s=0,a=0,b=0;const m=n-lag;for(let i=0;i<m;i++){const x=buf[i],y=buf[i+lag];s+=x*y;a+=x*x;b+=y*y}c[lag]=s/Math.sqrt(a*b+1e-12);if(lag<=hi&&c[lag]>mx)mx=c[lag]}
- if(mx<.5)return 0;
- /* el primer máximo local que llega al 90 % del mejor: evita caer una octava abajo */
- for(let lag=lo+1;lag<=hi;lag++)if(c[lag]>=mx*.9&&c[lag]>=c[lag-1]&&c[lag]>=c[lag+1]){const y0=c[lag-1],y1=c[lag],y2=c[lag+1],d=y0-2*y1+y2;return sr/(lag+(d?(y0-y2)/(2*d):0))}
- return 0}
-let micStream=null;
-function micStop(){if(micStream){try{micStream.getTracks().forEach(t=>t.stop())}catch(e){}micStream=null}try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}
+/* ---- micrófono ---- */
+/* ===== Oído del micrófono =====
+   Dos piezas sin pantalla, para poder probarlas aparte (scripts/mic/bench.js):
+   pitchOf(buf,sr) da una lectura de altura; earNew/earPush escuchan la frase entera y deciden.
+   Rehecho el 24 dic. Antes se juzgaba el primer tramo quieto de 0,4 s: si uno cantaba primero la nota de partida, entraba
+   desde abajo, cantaba con vibrato o sonaba la nota de referencia, quedaba mal evaluado aunque llegara a la nota. */
+const MIC_GATE=.0004,MIC_CLAR=.6,MIC_K=.95;
+/* Frecuencia fundamental (Hz), volumen y claridad de un trozo de señal. Busca entre 65 y 1000 Hz.
+   1) Autocorrelación normalizada (NSDF, McLeod y Wyvill 2005) sobre la señal reducida: rápida y sin agudos que estorben.
+   2) De los máximos, el de menor retardo que llegue al 95 % del mejor. Con 90 % (lo de antes) podía ganar el tercer armónico,
+      que es otra nota; con 95 % el error que queda es de octava, que aquí no importa.
+   3) Se afina alrededor de ese retardo con la señal completa. */
+function pitchOf(buf,sr){const n=buf.length;let dc=0,e=0;for(let i=0;i<n;i++)dc+=buf[i];dc/=n;for(let i=0;i<n;i++){const x=buf[i]-dc;e+=x*x}
+ const rms=Math.sqrt(e/n);if(rms<MIC_GATE)return{hz:0,rms,cl:0};
+ const D=sr>32000?3:sr>20000?2:1,m=Math.floor(n/D),d=new Float32Array(m);for(let i=0;i<m;i++){let s=0;for(let j=0;j<D;j++)s+=buf[i*D+j];d[i]=s/D-dc}
+ const srd=sr/D,lo=Math.max(2,Math.floor(srd/1000)),hi=Math.min(Math.floor(srd/65),(m>>1)-2),c=new Float32Array(hi+2);
+ for(let lag=lo-1;lag<=hi+1;lag++){let s=0,a=0;const M=m-lag;for(let i=0;i<M;i++){const x=d[i],y=d[i+lag];s+=x*y;a+=x*x+y*y}c[lag]=2*s/(a+1e-12)}
+ let z=lo;while(z<=hi&&c[z]>0)z++;if(z>hi)z=lo;                       // los máximos cuentan después del primer cruce por cero
+ /* altura real de cada máximo (parábola por tres puntos): sin esto, el retardo entero favorece a un múltiplo del período */
+ const pk=[];let mx=0;for(let lag=z;lag<=hi;lag++){const y1=c[lag];if(y1>0&&y1>=c[lag-1]&&y1>c[lag+1]){const y0=c[lag-1],y2=c[lag+1],dd=y0-2*y1+y2,p=dd?(y0-y2)/(2*dd):0,v=y1-(y0-y2)*p/4;pk.push(lag,v);if(v>mx)mx=v}}
+ if(mx<MIC_CLAR)return{hz:0,rms,cl:mx};
+ let best=0;for(let i=0;i<pk.length;i+=2)if(pk[i+1]>=mx*MIC_K){best=pk[i];break}
+ /* afinado con la señal completa; después se prueba si la mitad o el tercio del retardo ya es un período (misma regla del 95 %) */
+ const dcv=dc,ns=lag=>{let s=0,a=0;const M=n-lag;for(let i=0;i<M;i+=2){const x=buf[i]-dcv,y=buf[i+lag]-dcv;s+=x*y;a+=x*x+y*y}return 2*s/(a+1e-12)},
+  near=(x,r)=>{const b0=Math.max(2,Math.round(x)-r-1),f=[];for(let k=0;k<2*r+3;k++)f.push(ns(b0+k));let bi=1;for(let k=1;k<f.length-1;k++)if(f[k]>f[bi])bi=k;
+   const y0=f[bi-1],y1=f[bi],y2=f[bi+1],dd=y0-2*y1+y2,o=dd?Math.max(-1,Math.min(1,(y0-y2)/(2*dd))):0;return{lag:b0+bi+o,v:y1-(y0-y2)*o/4}};
+ let P=near(best*D,D);
+ for(let k=0;k<3;k++){let moved=false;for(const q of[3,2]){const x=P.lag/q;if(x<sr/1000)continue;const Q=near(x,1);if(Q.v>=P.v*MIC_K&&Math.abs(Q.lag*q-P.lag)<.04*P.lag){P=Q;moved=true;break}}if(!moved)break}
+ return{hz:sr/P.lag,rms,cl:mx}}
+const midiOf=hz=>69+12*Math.log2(hz/440),fold12=x=>((x%12)+18)%12-6;
+/* Escucha de una frase. T: nota buscada; first: nota de partida (MIDI; la octava no importa). Tiempos en segundos.
+   - Acierta cuando la voz se queda en la nota: su centro dentro de ±50 cents de T durante 0,3 s (0,45 s si hay vibrato),
+     y se espera un instante más para medir bien la afinación.
+   - Si lo que se queda quieto es otra nota, sigue escuchando: puede ser la nota de partida o el camino hacia la nota.
+   - Falla cuando la frase termina (medio segundo de silencio) sin haber llegado, o si otra nota se sostiene 1 s
+     (3 s si es la de partida). Una nota de menos de medio segundo no alcanza para fallar: se sigue escuchando.
+   - Lo que ya sonaba cuando se abrió el micrófono (un zumbido, o uno mismo cantando desde antes) necesita 2 s para fallar,
+     para dar tiempo a que aparezca la voz. */
+const EAR_TOL=.5;
+function earNew(T,first){return{T,first,fr:[],seg:[],peak:0,sung:0,nv:0,t1:null,tl:null,prog:0,hit:null,mute:0,lim:12,done:null}}
+/* ¿La voz está quieta en los últimos `span` segundos? Devuelve su centro. Si las lecturas llegan espaciadas
+   (teléfono ocupado), la ventana se alarga hasta juntar minN. */
+function earFirm(E,t,span,minN,maxSpread,maxStep){const w=[];let nv=0;
+ for(let i=E.fr.length-1;i>=0;i--){const f=E.fr[i],old=f.t<=t-span-.02;if(old&&(nv>=minN||f.t<t-2*span))break;w.unshift(f);if(f.m!=null)nv++}
+ const v=w.filter(f=>f.m!=null);if(v.length<minN||v.length<w.length*.75||t-v[0].t<span*.8)return null;
+ const s0=v.map(f=>f.m).sort((a,b)=>a-b),md=s0[s0.length>>1],f=v.map(x=>md+fold12(x.m-md)),s=f.slice().sort((a,b)=>a-b),N=s.length,
+  spread=s[Math.round(.88*(N-1))]-s[Math.round(.12*(N-1))],h=N>>1,avg=a=>a.reduce((x,y)=>x+y,0)/a.length,
+  step=Math.abs(avg(f.slice(N-h))-avg(f.slice(0,h)));
+ if(spread>maxSpread||step>maxStep)return null;
+ const k=N>=5?Math.max(1,Math.floor(N/5)):0,mid=s.slice(k,N-k);return{m:avg(mid),t0:v[0].t,rms:v.map(x=>x.rms).sort((a,b)=>a-b)[N>>1]}}
+const earStill=(E,t)=>earFirm(E,t,.3,4,.5,.13)||earFirm(E,t,.45,5,1.7,.2);        // quieta de verdad, o girando en torno a un centro fijo (vibrato)
+function earPush(E,t,p){if(E.done)return E.done;
+ if(t<E.mute){E.fr.length=0;E.prog=0;E.hit=null;return null}                        // la app está sonando: no se escucha a sí misma
+ const m=p.hz?midiOf(p.hz):null,v=m!=null&&p.rms>=.25*E.peak;if(m!=null&&p.rms>E.peak)E.peak=p.rms;
+ E.fr.push({t,m:v?m:null,rms:p.rms});if(E.fr.length>60)E.fr.shift();
+ if(v){E.sung++;E.nv++;if(E.t1==null)E.t1=t;E.tl=t}
+ const F=v?earStill(E,t):null;
+ E.prog=!v?0:E.hit?1:Math.min(.3,E.fr.filter(f=>f.m!=null&&f.t>t-.4).length*.05);   // la barra: cuánto falta para el veredicto
+ if(E.hit){                                                                        // ya llegó: un instante más para medir bien la afinación
+  if(v&&t-E.hit.t<.15)return null;
+  return E.done={res:'ok',m:F&&Math.abs(fold12(F.m-E.T))<=EAR_TOL?E.T+fold12(F.m-E.T):E.hit.m,t}}
+ if(F){const last=E.seg[E.seg.length-1];
+  if(last&&Math.abs(fold12(F.m-last.m))<=.5&&t-last.t<=.25){last.m=F.m;last.t=t;last.rms=Math.max(last.rms,F.rms)}else E.seg.push({m:F.m,t0:F.t0,t,rms:F.rms});
+  const sg=E.seg[E.seg.length-1],dT=fold12(F.m-E.T),isFirst=Math.abs(fold12(F.m-E.first))<=EAR_TOL;
+  if(Math.abs(dT)<=EAR_TOL){E.hit={t,m:E.T+dT};E.prog=1;return null}
+  const need=isFirst?3:sg.t0<=E.mute+.3?2:1;E.prog=Math.max(.3,Math.min(1,(sg.t-sg.t0)/need));
+  if(sg.t-sg.t0>=need)return E.done={res:'bad',m:sg.m,t}}
+ const over=t>E.lim||(E.t1!=null&&t-Math.max(E.t1,E.mute)>7);
+ if((E.sung>=3&&E.tl!=null&&t-E.tl>=.5)||over){const c=E.seg.filter(x=>x.rms>=.25*E.peak&&x.t-x.t0>=.55);
+  if(c.length){const other=c.filter(x=>Math.abs(fold12(x.m-E.first))>EAR_TOL).pop();return E.done={res:'bad',m:(other||c[c.length-1]).m,t}}
+  if(over)return E.done={res:'none',t,heard:E.t1!=null};
+  E.sung=0}                                                                         // hubo voz pero nada firme: se sigue escuchando
+ return null}
+let micStream=null,micEar=null,micInfo=null;
+const MIC_ASK={audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}};
+/* st: el micrófono que abrió quien llama. Si ya hay otro abierto, ese no se toca. */
+function micStop(st){st=st||micStream;if(st){try{st.getTracks().forEach(t=>t.stop())}catch(e){}}if(st&&st!==micStream)return;micStream=null;micEar=null;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}
+async function micOpen(){try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}
+ micStream=await navigator.mediaDevices.getUserMedia(MIC_ASK);
+ try{const tr=micStream.getAudioTracks()[0],st=tr.getSettings?tr.getSettings():{};micInfo={sr:st.sampleRate||0,ext:/airpods|bluetooth|headset|auricular|manos libres/i.test(tr.label||'')?1:0}}catch(e){micInfo=null}}
 function micFail(msg){const f=$('#fb');if(f)f.innerHTML=`<div class="fb bad"><span>${msg}</span></div><button class="btn ghost" data-a="mic" style="margin-top:10px">Intentar de nuevo</button><button class="link" data-a="reveal">Evaluarme yo</button>${cur()&&cur().again?'<button class="link" data-a="next">Seguir sin repetirla</button>':''}`}
+/* Los últimos 30 intentos con micrófono, para revisar qué oyó la app (Ajustes → Micrófono → Copiar diagnóstico).
+   c: cents respecto de la nota buscada; sg: notas firmes que se oyeron [cents respecto de la buscada, segundos]. */
+function micLog(E,r,q,dead){const T=E.T;if(!state.mlog)state.mlog=[];state.mlog.push({d:dayKey(),iv:q.mode==='asc'?q.semi:-q.semi,T,r:r.res,c:r.m!=null?Math.round(100*fold12(r.m-T)):null,t:+r.t.toFixed(1),pk:+E.peak.toFixed(4),n:E.nv,z:dead,
+  sr:ctx?ctx.sampleRate:0,hw:micInfo?micInfo.sr:0,x:micInfo?micInfo.ext:0,sg:E.seg.slice(-5).map(g=>[Math.round(100*fold12(g.m-T)),+(g.t-g.t0).toFixed(1)])});if(state.mlog.length>30)state.mlog.shift()}
+const micLvl=rms=>Math.max(0,Math.min(1,(Math.log10(rms+1e-6)+3.4)/2.4));
 async function micSing(){const it=cur();if(!it||it.t!=='sing'||it.st!=='ask')return;it.st='mic';stopAll();
- $('#fb').innerHTML=`<div class="fb"><b class="t">Te escucho</b><span>Canta la nota y sostenla un momento.</span><div class="bar good"><span id="micB" style="width:0%"></span></div></div><button class="link" data-a="micoff">Cancelar</button>`;
- try{try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}
-  micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}})}
+ $('#fb').innerHTML=`<div class="fb"><b class="t"><i class="micdot" id="micL"></i><span id="micT">Abriendo el micrófono…</span></b><span>Canta la nota y sostenla un momento.</span><div class="bar good"><span id="micB" style="width:0%"></span></div></div><button class="link" data-a="micoff">Cancelar</button>`;
+ try{await micOpen()}
  catch(e){micStop();if(cur()===it){it.st='ask';micFail('No pude usar el micrófono. Revisa que la app tenga permiso.')}return}
  if(cur()!==it||it.st!=='mic'){micStop();return}
- ensureCtx();const src=ctx.createMediaStreamSource(micStream),an=ctx.createAnalyser();an.fftSize=4096;src.connect(an); // ventana más larga: más períodos de las notas graves y menos error con voz suave
- const buf=new Float32Array(4096),hist=[],t0=performance.now();let miss=0;
- const tick=()=>{if(cur()!==it||it.st!=='mic'){try{src.disconnect()}catch(e){}micStop();return}
-  an.getFloatTimeDomainData(buf);const hz=detectPitch(buf,ctx.sampleRate);
-  /* una voz suave se corta de a ratos: se toleran hasta dos lecturas vacías seguidas antes de empezar de nuevo */
-  if(hz){miss=0;hist.push(69+12*Math.log2(hz/440));if(hist.length>7)hist.shift()}else if(++miss>2)hist.length=0;
-  const b=$('#micB');if(b)b.style.width=Math.round(hist.length/7*100)+'%';
-  if(hist.length>=7){const o=hist.slice().sort((x,y)=>x-y);if(o[6]-o[0]<.8){try{src.disconnect()}catch(e){}micStop();micJudge(it,o[3]);return}}
-  if(performance.now()-t0>12000){try{src.disconnect()}catch(e){}micStop();it.st='ask';micFail('No alcancé a escucharte. Sostén la nota un poco más; no hace falta cantar fuerte.');return}
+ ensureCtx();const src=ctx.createMediaStreamSource(micStream),an=ctx.createAnalyser();an.fftSize=4096;src.connect(an); // 85 ms de señal: varios períodos de las notas graves
+ const q=it.q,first=q.mode==='asc'?q.root:q.root+q.semi,T=q.mode==='asc'?q.root+q.semi:q.root,E=micEar=earNew(T,first),buf=new Float32Array(4096);
+ let dead=0,lastCT=-1;E.t0=performance.now();E.mute=.12;{const x=$('#micT');if(x)x.textContent='Te escucho'}
+ const my=micStream,end=()=>{try{src.disconnect()}catch(e){}micStop(my)};
+ const tick=()=>{if(cur()!==it||it.st!=='mic'){end();return}
+  const t=(performance.now()-E.t0)/1000;if(ctx.state!=='running'){try{ctx.resume()}catch(e){}}
+  an.getFloatTimeDomainData(buf);const p=pitchOf(buf,ctx.sampleRate);
+  if(p.rms===0||ctx.currentTime===lastCT)dead++;lastCT=ctx.currentTime;       // el micrófono no entrega nada, o el audio quedó detenido
+  const r=earPush(E,t,p),b=$('#micB'),l=$('#micL');if(b)b.style.width=Math.round(E.prog*100)+'%';
+  if(l){l.style.transform='scale('+(.7+.9*micLvl(p.rms)).toFixed(2)+')';l.classList.toggle('on',E.prog>0)}
+  if(r){micLog(E,r,q,dead);end();
+   if(r.res==='none'){it.st='ask';save();micFail(dead>E.fr.length*.6&&dead>20?'El micrófono no está entregando sonido. Cierra la app del todo y ábrela de nuevo.':r.heard?'Te oí, pero la nota no se quedó quieta. Sostenla derecha un par de segundos.':'No te oí. Acerca el teléfono o canta un poco más fuerte.');return}
+   micJudge(it,r.m);return}
+  setTimeout(tick,45)};
+ tick()}
+/* Prueba de micrófono (Ajustes): muestra en vivo la nota que oye la app. */
+let mtOn=false;
+async function micTest(){const box=$('#mtBox');if(!box||mtOn)return;mtOn=true;stopAll();
+ box.innerHTML=`<div class="mtv"><b id="mtN">–</b><span id="mtC">Abriendo el micrófono…</span></div><div class="bar good"><span id="mtL" style="width:0%"></span></div><button class="btn ghost sm" data-a="mtoff" style="margin-top:10px">Listo</button>`;
+ try{await micOpen()}catch(e){mtOn=false;micStop();const b=$('#mtBox');if(b)b.innerHTML='<p class="muted">No pude usar el micrófono. Revisa que la app tenga permiso.</p><button class="btn ghost sm" data-a="mtest">Probar de nuevo</button>';return}
+ if(!mtOn||!$('#mtN')){mtOn=false;micStop();return}
+ ensureCtx();const my=micStream,src=ctx.createMediaStreamSource(my),an=ctx.createAnalyser();an.fftSize=4096;src.connect(an);const buf=new Float32Array(4096),t0=performance.now(),h=[];
+ const tick=()=>{const n=$('#mtN'),c=$('#mtC'),l=$('#mtL');if(!mtOn||!n||performance.now()-t0>60000){try{src.disconnect()}catch(e){}micStop(my);const was=mtOn;mtOn=false;if(was&&!S&&$('#mtBox'))render();return}
+  if(ctx.state!=='running'){try{ctx.resume()}catch(e){}}
+  an.getFloatTimeDomainData(buf);const p=pitchOf(buf,ctx.sampleRate);if(l)l.style.width=Math.round(100*micLvl(p.rms))+'%';
+  if(p.hz){h.push(midiOf(p.hz));if(h.length>5)h.shift();const o=h.slice().sort((a,b)=>a-b),m=o[o.length>>1],k=Math.round(m),ce=Math.round((m-k)*100);
+   n.textContent=noteName(k);if(c)c.textContent=Math.abs(ce)<=10?'afinada':(ce>0?ce+' cents arriba':-ce+' cents abajo')}
+  else{h.length=0;if(c)c.textContent=p.rms===0?'El micrófono no entrega sonido':'Canta una nota'}
   setTimeout(tick,60)};
  tick()}
 /* m: nota cantada en MIDI con decimales. Se compara sin importar la octava. */
@@ -1575,6 +1666,7 @@ function vSongs(){
    <button class="btn sm" data-a="notif">${lsGet('td.code')?'Cambiar hora y generar código':'Activar y generar código'}</button><div id="notifOut">${notifOut(lsGet('td.code'))}</div>`)+`</section>`;
  {const[vl,vh]=state.voice;
   h+=`<section class="card"><div class="row sb"><h2>Modo biblioteca</h2><button class="sw${state.lib?' on':''}" role="switch" aria-checked="${state.lib?'true':'false'}" aria-label="Modo biblioteca" data-a="lib"><i></i></button></div><p class="muted">Ensayos sin ejercicios de cantar, para practicar en silencio.</p></section>
+  ${MIC?`<section class="card"><h2>Micrófono</h2><p class="muted">Canta cualquier nota y mira cuál oye la app.</p><div id="mtBox"><button class="btn ghost sm" data-a="mtest">Probar el micrófono</button></div>${(state.mlog||[]).length?`<button class="link" data-a="mdiag">Copiar diagnóstico de los últimos ${state.mlog.length} intentos</button>`:''}</section>`:''}
   <section class="card"><h2>Mi voz</h2><p class="muted">Los ejercicios de cantar se quedan dentro de este rango. Elige tu tipo de voz o ajusta las dos notas a mano.</p>
    <div class="row">${VOICES.map(v=>`<button class="mini${v[1]===vl&&v[2]===vh?' on':''}" data-a="vpre" data-lo="${v[1]}" data-hi="${v[2]}">${v[0]}</button>`).join('')}</div>
    <label class="rng" for="vlo"><span>Mi nota más grave</span><b id="vloT">${noteName(vl)}</b></label><input type="range" id="vlo" min="36" max="72" step="1" value="${vl}">
@@ -1644,7 +1736,9 @@ const ACT={
   S.leaving=1;stopAll();const k=S.kind;
   curtain(k==='learn'?'Fin del ensayo':k==='test'?'Te bajas del escenario':'Audición suspendida',lost?'Las estadísticas quedan guardadas; los '+lost+' puntos, no':'Lo respondido queda guardado',lost?700:260,
    ()=>{stampDay();detectWins();S=null;document.body.classList.remove('in-session','stage','room');save(true);tab='home';render()},true)},
- play(){playCur()},
+ play(){const it=cur();if(it&&it.st==='mic'&&micEar){const t=(performance.now()-micEar.t0)/1000;micEar.mute=t+2.1;micEar.lim+=2.1}playCur()},  // mientras suena la nota de referencia, el micrófono no escucha
+ mtest(){if(!S)micTest()},mtoff(){mtOn=false;if(!S)render()},
+ mdiag(d,b){const m=b,t=JSON.stringify({mic:1,ua:navigator.userAgent,sr:ctx?ctx.sampleRate:0,tot:state.mic,log:state.mlog||[]});navigator.clipboard.writeText(t).then(()=>{if(m)m.textContent='Copiado. Pégaselo a Claude.'},()=>{if(m)m.textContent='No se pudo copiar.'})},
  mic(){micSing()},
  mic2(){const it=cur();if(it&&it.t==='sing'&&it.st==='done'){it.again=1;it.st='ask';micSing()}},
  kcmp(){const it=cur();if(!it||it.t!=='kb'||it.tap==null)return;const q=it.q,dn=q.mode==='desc'||q.top,f=(dn?q.root+q.semi:q.root),tg=(dn?q.root:q.root+q.semi);
