@@ -324,7 +324,7 @@ const dayDiff=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e
 const pct=(a,b)=>b?Math.round(100*a/b):0;
 
 /* ---------- contenido ---------- */
-const GOAL=15*60,GAPS=[1,3,7,16,35],ALL=[1,2,3,4,5,6,7,8,9,10,11,12];
+const GOAL=15*60,REC=2*GOAL,GAPS=[1,3,7,16,35],ALL=[1,2,3,4,5,6,7,8,9,10,11,12];
 const IV=[null,
  {c:'2m',n:'Segunda menor',d:'Roce y tensión: dos notas pegadas, a medio tono.'},
  {c:'2M',n:'Segunda mayor',d:'Un paso de escala. Neutra, caminable.'},
@@ -436,7 +436,7 @@ const titleIdx=b=>{let i=0;TITLES.forEach((t,k)=>{if(b>=t[0])i=k});return i};
 
 /* ---------- estado y guardado ---------- */
 const LS='oido.v1';
-function fresh(){return{v:1,updatedAt:0,points:0,rp:0,lib:false,pool:{},adv:{},rot:{},m23:1,m24:1,wins:[],rec:{},snap:null,cn:[],mlog:[],old:{sec:0,q:0,ok:0,o:0,n:0},run:0,tixAll:0,x0:dayKey(),songNotes:{},voice:[43,67],wdp:0,wide:[0,0],diag:false,order:[1,2,3,4,5,6],passed:{},skills:{},conf:{asc:{},desc:{},harm:{}},ins:{},disc:[0,0],sing:[0,0],kb:[0,0],mic:[0,0],tonal:[0,0],nts:[0,0],ntp:0,auds:[],spd:{},gap:{},days:{},streak:{n:0,last:'',grace:''},best:0,songs:{},songIns:{},misses:[],tests:{},seen:0}}
+function fresh(){return{v:1,updatedAt:0,points:0,rp:0,lib:false,pool:{},adv:{},rot:{},m23:1,m24:1,m29:1,wins:[],rec:{},snap:null,cn:[],mlog:[],old:{sec:0,q:0,ok:0,o:0,n:0},run:0,tixAll:0,x0:dayKey(),songNotes:{},voice:[43,67],wdp:0,wide:[0,0],diag:false,order:[1,2,3,4,5,6],passed:{},skills:{},conf:{asc:{},desc:{},harm:{}},ins:{},disc:[0,0],sing:[0,0],kb:[0,0],mic:[0,0],tonal:[0,0],nts:[0,0],ntp:0,auds:[],spd:{},gap:{},days:{},streak:{n:0,last:'',grace:''},best:0,songs:{},songIns:{},misses:[],tests:{},seen:0}}
 /* Nota del crítico: letra según los aciertos sobre 20. */
 const GRADES=[[20,'S'],[19,'A+'],[18,'A'],[17,'B+'],[16,'B'],[15,'C+'],[14,'C'],[12,'D'],[0,'F']];
 const gradeOf=sc=>GRADES.find(g=>sc>=g[0])[1];
@@ -471,6 +471,10 @@ function migrate(d){const s=Object.assign(fresh(),d||{});const f=fresh();
   let nf=0;Object.keys(s.pool).sort((a,b)=>s.pool[a].a<s.pool[b].a?-1:1).forEach(k=>{const semi=+k.split(':')[1].split('-')[0];if(!pastI.has(semi)&&++nf>4)delete s.pool[k]})}
  if(!Array.isArray(s.voice)||s.voice.length!==2||!(s.voice[1]-s.voice[0]>=12))s.voice=[43,67];
  s.wdp=+s.wdp||0;if(!Array.isArray(s.wide))s.wide=[0,0];
+ if(d&&!d.m29){s.m29=1;const st=s.streak,t=dayKey();
+  if(st.last===t&&st.n===1&&!st.lost){const ks=Object.keys(s.days).filter(k=>k<t&&((s.days[k].q||0)+(s.days[k].o||0)>0)).sort();let n=0,last='',gr='';
+   ks.forEach(k=>{const g=last?dayDiff(last,k):99;if(g===1)n++;else if(g===2&&(!gr||dayDiff(gr,k)>7)){n++;gr=k}else n=1;last=k});
+   if(last){const g=dayDiff(last,t),A=(!st.grace||dayDiff(st.grace,t)>7)?2:1;if(+s.best>0)n=Math.min(n,+s.best);if(g===A+1&&n>=2)st.lost={n,d:t,g:A===2?1:0}}}}
  s.best=Math.max(+s.best||0,s.streak.n||0);
  s.points=calcPts(s);s.seen=Math.min(s.seen||0,unlockedFor(s));return s}
 function calcPts(s){return +s.rp||0}
@@ -530,7 +534,7 @@ function stampDay(){const t=today();t.ix=earIndex();t.lv=ALL.map(i=>['asc','desc
 function snapNow(){const b={},g={};Object.keys(state.skills).forEach(k=>b[k]=+state.skills[k].box||0);Object.keys(state.tests).forEach(id=>g[id]=+state.tests[id].best||0);
  let dq=0;Object.values(state.days).forEach(d=>{dq=Math.max(dq,(d.q||0)+(d.o||0))});
  return{b,g,ix:earIndex(),u:unlockedFor(state),ti:titleIdx(state.best||0),run:(state.rec.run||[0])[0],dq,pool:Object.keys(state.pool)}}
-function addWin(w){w.d=dayKey();const W=state.wins,same=W.findIndex(x=>x.d===w.d&&x.t===w.t&&(w.t==='up'||w.t==='run'||w.t==='dq'||w.t==='ix'||(w.t==='grade'&&x.id===w.id)));
+function addWin(w){w.d=dayKey();const W=state.wins,same=W.findIndex(x=>x.d===w.d&&x.t===w.t&&(w.t==='up'||w.t==='run'||w.t==='dq'||w.t==='ix'||w.t==='rec'||(w.t==='grade'&&x.id===w.id)));
  if(same>=0){if(w.t==='up')w.ks=[...new Set(W[same].ks.concat(w.ks))];W.splice(same,1)}W.push(w);if(W.length>60)W.shift()}
 function detectWins(){const now=snapNow(),was=state.snap;state.snap=now;if(!was)return;
  const up=[];Object.keys(now.b).forEach(k=>{const a=(was.b||{})[k]||0,b=now.b[k];if(b>a){if(b>=5)addWin({t:'top',k});else up.push(k)}});if(up.length)addWin({t:'up',ks:up});
@@ -547,10 +551,23 @@ function detectWins(){const now=snapNow(),was=state.snap;state.snap=now;if(!was)
   const lim=addDays(-21);Object.keys(tot).forEach(k=>{const[a,b]=k.split('-');if(tot[k]>=4&&!err[k]&&(opp[a]||0)+(opp[b]||0)>=10&&!state.wins.some(w=>w.t==='conf'&&w.a===+a&&w.b===+b&&w.d>=lim))addWin({t:'conf',a:+a,b:+b})})}}
 function today(){const k=dayKey();return state.days[k]||(state.days[k]={sec:0,q:0,ok:0,h:0,goal:0})}
 function sk(semi,mode){const k=semi+'-'+mode;return state.skills[k]||(state.skills[k]={box:0,due:'',r:[]})}
-function streakNow(){const s=state.streak;if(!s.last)return 0;const d=dayDiff(s.last,dayKey());
- if(d<=1)return s.n;if(d===2&&(!s.grace||dayDiff(s.grace,dayKey())>7))return s.n;return 0}
-function markDay(){const s=state.streak,t=dayKey();if(s.last===t)return;const d=s.last?dayDiff(s.last,t):99;
- if(d===1)s.n++;else if(d===2&&(!s.grace||dayDiff(s.grace,t)>7)){s.n++;s.grace=t}else s.n=1;s.last=t;state.best=Math.max(state.best||0,s.n)}
+/* ---- Racha ----
+   Un día cuenta cuando se termina una sesión. Vive si se ensayó ayer u hoy; un día libre por semana (grace) la deja pasar un día más.
+   Recuperación (29 dic): el primer día en que la racha amanece perdida se puede recuperar ensayando ese mismo día el doble de la meta (REC).
+   Pasado ese día, se pierde. streak.lost = {n: la racha que venía, d: el único día en que se puede recuperar, g: 1 si además gasta el día libre}. */
+const graceOK=(s,t)=>!s.grace||dayDiff(s.grace,t)>7;
+function lostToday(){const s=state.streak,t=dayKey();if(s.lost){if(s.lost.d===t)return s.lost;delete s.lost}
+ if(!s.last||!(s.n>=2))return null;const d=dayDiff(s.last,t),A=graceOK(s,t)?2:1;return d===A+1?{n:s.n,d:t,g:A===2?1:0}:null}
+function tryRecover(){const s=state.streak,L=lostToday(),t=dayKey();if(!L||today().sec<REC)return false;
+ s.n=L.n+1;s.last=t;if(L.g)s.grace=t;delete s.lost;s.rec=t;state.best=Math.max(state.best||0,s.n);addWin({t:'rec',n:s.n});return true}
+function streakNow(){const s=state.streak;if(!s.last)return 0;const t=dayKey(),d=dayDiff(s.last,t);
+ if(d<=1)return s.n;if(d===2&&graceOK(s,t))return s.n;return 0}
+/* devuelve true si con esta sesión se recuperó la racha */
+function markDay(){const s=state.streak,t=dayKey();
+ if(s.last!==t){const d=s.last?dayDiff(s.last,t):99,L=lostToday();
+  if(d===1)s.n++;else if(d===2&&graceOK(s,t)){s.n++;s.grace=t}else{s.n=1;if(L)s.lost=L}
+  s.last=t;state.best=Math.max(state.best||0,s.n)}
+ return tryRecover()}
 
 /* ---------- audio ---------- */
 let ctx=null,master=null,live=[],playTok=0;const bufs={};
@@ -901,7 +918,8 @@ function startSession(kind,L,opt){opt=opt||{};const prem=kind==='test'&&!(state.
  else if(kind==='diag')curtain('Audición','36 intervalos',700,go);
  else curtain(opt.wd?'Gira 3':opt.nt?'Gira 2':opt.short?'Ensayo corto':'Ensayo',L.t,220,go,true)}
 function addTime(){const now=Date.now(),d=Math.min(60,(now-S.tick)/1000);S.tick=now;const t=today(),was=t.sec;t.sec+=d;
- if(was<GOAL&&t.sec>=GOAL&&!t.goal){t.goal=1;S.goalHit=1;addPts(30,1)}}
+ if(was<GOAL&&t.sec>=GOAL&&!t.goal){t.goal=1;S.goalHit=1;addPts(30,1)}
+ if(t.sec>=REC&&tryRecover())S.recHit=1}
 function next(){stopAll();addTime();S.i++;if(S.i>=S.items.length){finish();return}save();swap('fwd',show)}
 function seatRow(n,cols,cls){let h=`<div class="seats" style="--c:${cols}" role="img" aria-label="Butacas: una por pregunta">`;for(let k=0;k<n;k++)h+=`<i class="${cls(k)}"></i>`;return h+'</div>'}
 function sHead(ph){const n=S.items.length;
@@ -1269,7 +1287,7 @@ function compCard(c,i,open){const w=c.n.split(' '),ini=w[0][0]+w[w.length-1][0],
   (c.th?`<div class="songrow"><span>${esc(c.th.t)}: ${esc(c.th.iv)}</span>${c.th.m||c.th.h?`<button class="mini" data-a="theme" data-v="${i}">Oír</button>`:''}</div>`:'')+`<div class="row"><label class="mini" for="pic-${i}">${pic?'Cambiar retrato':'Poner retrato'}<input class="vh" id="pic-${i}" type="file" accept="image/*" data-pic="${i}"></label>${pic?`<button class="mini" data-a="picdel" data-v="${i}">Quitar</button>`:''}</div></div></div></section>`}
 const unlockedN=()=>unlockedFor(state);
 function finish(){
- const kind=S.kind,L=S.L,log=S.log,before=state.points;let h='',pass_=false,prem_=false,adv_=false,apl_=0;const ti0=titleIdx(state.best||0);markDay();
+ const kind=S.kind,L=S.L,log=S.log,before=state.points;let h='',pass_=false,prem_=false,adv_=false,apl_=0;const ti0=titleIdx(state.best||0);if(markDay())S.recHit=1;
  if(kind==='diag'){const firstAud=!state.auds.length&&!Object.keys(state.passed).length,prev=state.auds[state.auds.length-1];state.diag=true;if(!state.diagPts){state.diagPts=1;addPts(50)}
   const ac={};log.forEach(x=>{const k=x.q.semi+'>'+x.a;ac[k]=(ac[k]||0)+1});state.auds.push({d:dayKey(),ok:S.ok,n:S.n,c:ac});if(state.auds.length>8)state.auds.splice(1,1);
   const err=id=>log.filter(x=>!x.ok&&(lvl(id).f.includes(x.q.semi)||lvl(id).f.includes(x.a))).length;
@@ -1290,6 +1308,7 @@ function finish(){
   if(lv.up.length)hl.push(`▲ ${lv.up.length} ${lv.up.length===1?'subió':'subieron'} de nivel`);if(lv.dn.length)hl.push(`▼ ${lv.dn.length} ${lv.dn.length===1?'bajó':'bajaron'}`);
   if(pout.length)hl.push(`${pout.length} ${pout.length===1?'pendiente saldado':'pendientes saldados'}`);if(pin.length)hl.push(`${pin.length} ${pin.length===1?'pendiente nuevo':'pendientes nuevos'}`);
   if(S.goalHit)hl.push('meta de 15 min cumplida');
+  if(S.recHit)hl.push(`racha de ${state.streak.n} días recuperada`);else{const Lr=lostToday();if(Lr)hl.push(`faltan ${recLeft()} min para recuperar tu racha de ${Lr.n} días`)}
   /* arriba solo cifras y una línea; lo demás queda plegado y sin explicaciones */
   h=`<p class="phase">${S.wd?'Gira 3 · ensayo terminado':S.nt?'Gira 2 · ensayo terminado':S.short?'Ensayo corto terminado':'Ensayo terminado'}</p><h1>${esc(L.t)}</h1>${verdict}
    <div class="tiles"><div class="tile"><b>${S.ok}/${S.n}</b><span>aciertos</span></div><div class="tile"><b>+${S.pts||0}</b><span>puntos</span></div><div class="tile"><b>${idn?pct(noh,idn)+'%':'–'}</b><span>sin pista</span></div><div class="tile"><b>${Math.max(1,Math.round((Date.now()-S.t0)/60000))} min</b><span>de práctica</span></div></div>${hl.length?`<p class="hl">${hl.join(' · ')}</p>`:''}`;
@@ -1304,8 +1323,9 @@ function finish(){
   h=`<p class="phase">${prem_?'Noche de estreno':'En el escenario'} · ${esc(L.t)}</p><h1>${pass?(prem_?'Ovación en el estreno':'Ovación'):adv?'Aplausos':'Ensayo general'}: ${S.ok} de ${S.n}</h1>${seatRow(log.length,10,k=>log[k].ok?'ok':'no')}<p>${pass?'Ovación y premio para la vitrina.':adv?'Se abre el concierto siguiente. La ovación pide 18.':'Con 16 se abre el concierto siguiente; con 18, ovación.'}</p>${criticCard(log,sc,gr)}<p class="venue">${vIco(V)}<span>${V.n}: vendiste ${fmtN(tix)} de ${fmtN(V.cap)} boletos${S.ok===S.n?'. Sala llena':''}.</span></p>${aw?`<section class="card hero" style="align-items:center;text-align:center"><p class="eyebrow" style="align-self:center">Premio</p><div class="tro a${aw}">${ICO[AWI[aw]]}</div><h1>${AWN[aw]}</h1><p class="muted">${aw<bestAw?'Por este concierto ya tienes en la vitrina un premio mayor: '+AWN[bestAw]+'. Ese es el que queda.':'Queda en tu vitrina del foyer.'}${aw<3?' Con '+(aw===1?'19 de 20 te llevas la Gaviota de Oro y con ':'')+'20 de 20, el Grammy.':''}</p></section>`:''}
    `+fold('Pregunta por pregunta',S.ok+' de '+S.n,tally(log)+log.map((x,i)=>`<div class="songrow"><i class="dot ${x.ok?'ok':'no'}" aria-hidden="true"></i><span><strong>${i+1}. ${IV[x.q.semi].c}</strong> ${MODES[x.q.mode]}, en ${INS[x.q.ins].n.toLowerCase()}. ${x.ok?'Bien.':`Respondiste <strong>${IV[x.a].c}</strong>.`}</span><button class="mini" data-a="rplay" data-v="${i}" aria-label="Oír ${x.ok?'':'la respuesta correcta de '}la pregunta ${i+1}">${x.ok?'Oír':'Oír la correcta'}</button></div>`).join(''));review=log.map(x=>({q:x.q,a:x.a}))}
  if(S.goalHit&&kind!=='learn')h+=`<p class="hl">Meta de 15 min cumplida.</p>`;
+ if(kind!=='learn'){const Lr=lostToday();if(S.recHit)h+=`<p class="hl">Racha de ${state.streak.n} días recuperada.</p>`;else if(Lr)h+=`<p class="hl">Faltan ${recLeft()} min para recuperar tu racha de ${Lr.n} días.</p>`}
  if(titleIdx(state.best)>ti0)h+=`<section class="card hero"><p class="eyebrow">Nuevo título</p><h1>${esc(TITLES[titleIdx(state.best)][1])}</h1><p class="muted">Por ${state.best} ${state.best===1?'día':'días'} de racha. Es tuyo aunque la racha se corte.</p></section>`;
- payPts();state.points=calcPts(state);stampDay();detectWins();const u=unlockedN();
+ payPts();state.points=calcPts(state);stampDay();detectWins();if(S.recHit)addWin({t:'rec',n:state.streak.n});const u=unlockedN();
  if(u>state.seen){h+=`<p class="phase">Nuevo retrato en el foyer</p>`+COMP.slice(state.seen,u).map((c,i)=>compCard(c,state.seen+i,true)).join('');state.seen=u}
  h+=`<button class="btn" data-a="home">Volver</button>`;
  S=null;summary=h;save(true);
@@ -1326,7 +1346,9 @@ function rowBtn(act,attrs,n,title,sub,pill,open,cls){const tag=open?'button':'di
 const holdNow=()=>sync==='wait'&&!state.updatedAt;
 function vTours(){
  const t=today(),hold=holdNow(),dis=hold?' disabled':'',np=LEVELS.filter(l=>state.passed[l.id]).length,ntp=state.ntp||0,wdp=state.wdp||0;
- let h=`<section class="card"><div class="row sb"><h2>Función de hoy</h2><span class="num">${Math.floor(t.sec/60)} / 15 min</span></div><div class="bar big"><span style="width:${Math.min(100,t.sec/GOAL*100)}%"></span></div><p class="muted">${t.sec>=GOAL?'Función cumplida.':'Un ensayo dura cerca de 15 minutos.'}</p></section>`;
+ const Lr=lostToday(),recd=state.streak.rec===dayKey();
+ let h=Lr?`<section class="card"><div class="row sb"><h2>Recupera tu racha de ${Lr.n} días</h2><span class="num">${Math.floor(t.sec/60)} / 30 min</span></div><div class="bar big"><span style="width:${Math.min(100,t.sec/REC*100)}%"></span></div><p class="muted">Solo hoy: ensaya el doble y la racha sigue.</p></section>`
+  :`<section class="card"><div class="row sb"><h2>Función de hoy</h2><span class="num">${Math.floor(t.sec/60)} / 15 min</span></div><div class="bar big"><span style="width:${Math.min(100,t.sec/GOAL*100)}%"></span></div><p class="muted">${recd?`Racha recuperada: ${streakNow()} días.`:t.sec>=GOAL?'Función cumplida.':'Un ensayo dura cerca de 15 minutos.'}</p></section>`;
  {const ti=titleIdx(state.best||0),nx=TITLES[ti+1];h+=`<section class="card"><div class="row sb"><h2>${esc(TITLES[ti][1])}</h2><span class="pill">Tu título</span></div><p class="muted">Racha de ${streakNow()} ${streakNow()===1?'día':'días'}; tu mejor racha es de ${state.best||0}.${nx?` El próximo título llega a los ${nx[0]} días seguidos.`:' No queda título por ganar.'}</p></section>`}
  {const x=ixTrend();h+=`<section class="card"><div class="row sb"><h2>Índice de oído</h2><span class="num">${x.now} / 100</span></div><div class="bar good"><span style="width:${x.now}%"></span></div><p class="muted">${x.d==null?'Sube cuando aciertas sin pista en días distintos y baja cuando fallas.':x.d>0?`Subió ${x.d} ${x.d===1?'punto':'puntos'} desde el ${fmtDay(x.since)}.`:x.d<0?`Bajó ${-x.d} ${x.d===-1?'punto':'puntos'} desde el ${fmtDay(x.since)}: toca repasar.`:`Igual que el ${fmtDay(x.since)}.`}</p></section>`}
  if(!state.diag)h+=`<section class="card hero"><p class="eyebrow">Primer paso</p><h1>Audición</h1><p>Antes de entrar a la orquesta, una audición: 36 intervalos en varios instrumentos, hacia arriba, hacia abajo y juntos, todos a velocidad normal. Con eso la app sabe qué confundes y arma tu programa.</p><button class="btn" data-a="diag"${dis}>${hold?'Cargando tu progreso…':'Dar la audición: unos 5 minutos'}</button><button class="link" data-a="skipdiag"${dis}>Saltar y usar el orden estándar</button></section>`;
@@ -1409,7 +1431,9 @@ function aggDays(keys){const o={sec:0,q:0,ok:0,o:0,n:0,un:0,uok:0,m:{asc:[0,0],d
  keys.forEach(k=>{const d=state.days[k];if(!d)return;o.sec+=d.sec||0;o.q+=d.q||0;o.ok+=d.ok||0;o.o+=d.o||0;if((d.sec||0)>=60||d.q||d.o)o.n++;
   Object.keys(d.s||{}).forEach(sk=>{const[i,m]=sk.split('-'),e=d.s[sk];if(!o.m[m])return;o.un+=e[0];o.uok+=e[1];o.m[m][0]+=e[0];o.m[m][1]+=e[1];const v=o.iv[i]||(o.iv[i]=[0,0]);v[0]+=e[0];v[1]+=e[1]});
   Object.keys(d.x||{}).forEach(p=>{o.x[p]=(o.x[p]||0)+d.x[p]})});return o}
+const recLeft=()=>Math.max(1,Math.ceil((REC-today().sec)/60));
 function winTxt(w){switch(w.t){
+ case'rec':return`Recuperaste tu racha: ${w.n} días`;
  case'top':return`Llevaste la ${skN(w.k)} al nivel 5, el máximo`;
  case'up':return w.ks.length===1?`La ${skN(w.ks[0])} subió de nivel`:`Subieron de nivel ${w.ks.length} habilidades: ${w.ks.slice(0,3).map(skN).join(', ')}${w.ks.length>3?' y '+(w.ks.length-3)+' más':''}`;
  case'pool':{const[ty,k]=w.k.split(':');return`Saldaste un pendiente: ${skN(k)} (${PTYPE[ty]||ty})`}
@@ -1816,7 +1840,7 @@ main.addEventListener('change',e=>{if(e.target&&(e.target.id==='vlo'||e.target.i
 /* ---------- arranque ---------- */
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({tab}));
-function boot(d){if(d&&d.tab&&VIEWS[d.tab])tab=d.tab;if(!state.snap)state.snap=snapNow();render();initRemote()}
+function boot(d){if(d&&d.tab&&VIEWS[d.tab])tab=d.tab;if(!state.snap)state.snap=snapNow();tryRecover();render();initRemote()}
 if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
 </script>
 </body>
