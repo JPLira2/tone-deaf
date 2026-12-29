@@ -376,13 +376,14 @@ const SONGS={asc:{
  10:{n:'Somewhere (West Side Story)'},11:{n:'Take On Me (estribillo)'},12:{n:'Over the Rainbow'}},
 desc:{
  1:{n:'Para Elisa',m:[[76,0.25],[75,0.25],[76,0.25],[75,0.25],[76,0.25],[71,0.25],[74,0.25],[72,0.25],[69,1]],bpm:66},2:{n:'Mary tenía un corderito',m:[[64,1.5],[62,0.5],[60,1],[62,1],[64,1],[64,1],[64,2]],bpm:126},
- 3:{n:'Hey Jude'},4:{n:'5ª sinfonía de Beethoven',m:[[67,0.5],[67,0.5],[67,0.5],[63,4],[null,0.5],[65,0.5],[65,0.5],[65,0.5],[62,4]],bpm:168},
+ /* la 5ª de Beethoven abre con las dos terceras hacia abajo: sol–mi bemol (3M) y, un tono más abajo, fa–re (3m) */
+ 3:{n:'5ª de Beethoven, el segundo «ta ta ta taaa»',m:[[65,0.5],[65,0.5],[65,0.5],[62,4]],bpm:168},4:{n:'5ª de Beethoven, el primer «ta ta ta taaa»',m:[[67,0.5],[67,0.5],[67,0.5],[63,4]],bpm:168},
  5:{n:'Canon en re (Pachelbel), el bajo',m:[[50,1],[45,1],[47,1],[42,1],[43,1],[38,1],[43,1],[45,2]],bpm:84},6:{n:'Even Flow (Pearl Jam)'},
  7:{n:'Los Picapiedra'},8:{n:'Love Story'},9:{n:"Nobody Knows the Trouble I've Seen"},
  10:{n:'Watermelon Man'},11:{n:'I Love You (Cole Porter)'},12:{n:'Willow Weep for Me'}}};
 /* Cada canción suena siempre en el mismo instrumento, para que el timbre sea parte del recuerdo. El usuario puede cambiarlo en Canciones. */
 const SONG_INS={asc:{1:'chelo',2:'voz',3:'voz',4:'guitarra',5:'piano',6:'voz',7:'violin',8:'piano',9:'piano',10:'voz',11:'voz',12:'voz'},
- desc:{1:'piano',2:'flauta',3:'voz',4:'chelo',5:'chelo',6:'piano',7:'voz',8:'piano',9:'voz',10:'piano',11:'voz',12:'voz'}};
+ desc:{1:'piano',2:'flauta',3:'chelo',4:'chelo',5:'chelo',6:'piano',7:'voz',8:'piano',9:'voz',10:'piano',11:'voz',12:'voz'}};
 for(const d in SONG_INS)for(const k in SONG_INS[d])SONGS[d][k].i=SONG_INS[d][k];
 /* Compositores: leyendas con remate. p = puntos de ensayo para desbloquear; need = ovaciones de la gira 1 que exige (los tres últimos).
    Los puntos se ganan ensayando: 2 por acierto sin pista, 1 con pista o en comparar, cantar, tocar y notas, 20 por terminar un ensayo
@@ -420,9 +421,9 @@ const VENUES=[
  {n:'Teatro alla Scala',c:'Milán',cap:2000,i:'<path d="M4 30h56v-3H4zM8 27V14h48v13h-5v-6a3.5 3.5 0 0 0-7 0v6h-5v-6a3.5 3.5 0 0 0-7 0v6h-5v-6a3.5 3.5 0 0 0-7 0v6zM22 14l10-8 10 8z"/>'},
  {n:'Carnegie Hall',c:'Nueva York',cap:2800,i:'<path d="M4 30h56v-3H4zM8 27V6h48v21h-6v-7a3 3 0 0 0-6 0v7h-5v-7a3 3 0 0 0-6 0v7h-6v-7a3 3 0 0 0-6 0v7h-5v-7a3 3 0 0 0-6 0v7zM14 10h4v4h-4zM24 10h4v4h-4zM36 10h4v4h-4zM46 10h4v4h-4z"/>'}];
 const vIco=V=>`<svg viewBox="0 0 64 32" fill="currentColor" aria-hidden="true">${V.i}</svg>`;
-const AWI=['medal','medal','cup','cup2'];
+const AWI=['medal','hands','gull','deck'];
 const fmtN=n=>Number(n).toLocaleString('es-CL');
-/* Premios del escenario: Premio Pulsar con 18 de 20, Gaviota de Oro con 19, Grammy con 20. Los dibujos son genéricos, no las estatuillas. */
+/* Premios del escenario: Premio Pulsar con 18 de 20, Gaviota de Oro con 19, Grammy con 20. Los dibujos son propios (dos manos que aplauden, una gaviota en vuelo, un tornamesas), no copias de las estatuillas. */
 const AWN=['','Premio Pulsar','Gaviota de Oro','Grammy'],awardOf=sc=>sc>=20?3:sc>=19?2:sc>=18?1:0;
 const ICO={medal:'<svg viewBox="0 0 40 56" fill="currentColor" aria-hidden="true"><path d="M11 3h7l4 15h-6zM29 3h-7l-4 15h6z" opacity=".65"/><circle cx="20" cy="31" r="13"/><circle cx="20" cy="31" r="8" fill="none" stroke="#fffaf0" stroke-width="1.6" opacity=".7"/><rect x="4" y="52" width="32" height="3" rx="1.5"/></svg>',
  cup:'<svg viewBox="0 0 40 56" fill="currentColor" aria-hidden="true"><path d="M10 6h20v12a10 10 0 0 1-20 0z"/><path d="M10 9H5a6 6 0 0 0 6 9M30 9h5a6 6 0 0 1-6 9" fill="none" stroke="currentColor" stroke-width="3"/><rect x="18" y="27" width="4" height="13"/><rect x="11" y="40" width="18" height="6" rx="1"/><rect x="4" y="52" width="32" height="3" rx="1.5"/></svg>',
@@ -430,13 +431,16 @@ const ICO={medal:'<svg viewBox="0 0 40 56" fill="currentColor" aria-hidden="true
  baton:'<svg viewBox="0 0 40 56" fill="currentColor" stroke="currentColor" aria-hidden="true"><line x1="10" y1="46" x2="31" y2="7" stroke-width="4" stroke-linecap="round"/><circle cx="10" cy="46" r="6" stroke="none"/><rect x="4" y="52" width="32" height="3" rx="1.5" stroke="none"/></svg>',
  fork:'<svg viewBox="0 0 40 56" fill="none" stroke="currentColor" aria-hidden="true"><path d="M13 5v17a7 7 0 0 0 14 0V5" stroke-width="4" stroke-linecap="round"/><line x1="20" y1="29" x2="20" y2="48" stroke-width="4" stroke-linecap="round"/><rect x="4" y="52" width="32" height="3" rx="1.5" fill="currentColor" stroke="none"/></svg>',
  star:'<svg viewBox="0 0 40 56" fill="currentColor" aria-hidden="true"><path d="M20 4l5.3 11.2 12.2 1.5-9 8.4 2.4 12L20 31l-10.9 6.1 2.4-12-9-8.4 12.2-1.5z"/><rect x="17" y="34" width="6" height="15"/><rect x="4" y="52" width="32" height="3" rx="1.5"/></svg>'};
+Object.assign(ICO,{hands:'<svg viewBox="0 0 40 56" fill="currentColor" aria-hidden="true"><g transform="translate(9.4 28) rotate(11) scale(-1 1)"><rect x="-6" y="0" width="12" height="11" rx="3"/><rect x="-6" y="-8" width="2.6" height="11" rx="1.3"/><rect x="-2.9" y="-9.5" width="2.6" height="12" rx="1.3"/><rect x=".2" y="-8.5" width="2.6" height="11" rx="1.3"/><rect x="3.3" y="-6" width="2.6" height="9" rx="1.3"/><rect x="-9.2" y="2" width="3.2" height="6.5" rx="1.6" transform="rotate(-15 -7.6 8.5)"/><rect x="-4.5" y="10" width="9" height="5.5" rx="1.2"/></g><g transform="translate(30.6 28) rotate(-11)"><rect x="-6" y="0" width="12" height="11" rx="3"/><rect x="-6" y="-8" width="2.6" height="11" rx="1.3"/><rect x="-2.9" y="-9.5" width="2.6" height="12" rx="1.3"/><rect x=".2" y="-8.5" width="2.6" height="11" rx="1.3"/><rect x="3.3" y="-6" width="2.6" height="9" rx="1.3"/><rect x="-9.2" y="2" width="3.2" height="6.5" rx="1.6" transform="rotate(-15 -7.6 8.5)"/><rect x="-4.5" y="10" width="9" height="5.5" rx="1.2"/></g><path d="M20 4v5.5M14.3 6l1.6 4.5M25.7 6l-1.600 4.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><rect x="4" y="52" width="32" height="3" rx="1.5"/></svg>',
+ gull:'<svg viewBox="0 0 40 56" fill="currentColor" aria-hidden="true"><path d="M1.5 18C8 10 15.500 12 20 21.500c4.500-9.500 12-11.500 18.500-3.500-6.500-2.500-11.500.5-14.500 8.500L20 34.500 16 26.500C13 18.500 8 15.500 1.500 18z"/><path d="M5 43q3.750-3.500 7.500 0t7.500 0 7.500 0 7.500 0" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/><rect x="4" y="52" width="32" height="3" rx="1.5"/></svg>',
+ deck:'<svg viewBox="0 0 40 56" fill="currentColor" aria-hidden="true"><rect x="3" y="11" width="34" height="31" rx="4"/><rect x="7" y="42" width="5" height="3.500"/><rect x="28" y="42" width="5" height="3.500"/><g fill="none" stroke="#fffaf0"><circle cx="17" cy="27" r="11" stroke-width="1.600"/><circle cx="17" cy="27" r="7.200" stroke-width=".800" opacity=".8"/><path d="M32 16.500L25 30.500" stroke-width="2.200" stroke-linecap="round"/></g><circle cx="17" cy="27" r="3.300" fill="#fffaf0"/><circle cx="32" cy="16.500" r="2.600" fill="#fffaf0"/><circle cx="32.500" cy="37" r="1.700" fill="#fffaf0"/><rect x="4" y="52" width="32" height="3" rx="1.5"/></svg>'});
 /* Títulos por racha: se desbloquean al alcanzar esa cantidad de días seguidos y no se pierden si la racha se corta. */
 const TITLES=[[0,'Sordo como tapia'],[1,'Sordo del oído izquierdo'],[3,'Silbador de micro'],[5,'Afinador de ukelele'],[7,'Director de banda de bar'],[10,'Corista de matrimonio'],[14,'Triángulo titular de la orquesta'],[21,'Concertino de barrio'],[30,'Oído absoluto, según él mismo'],[45,'Susurrador de violines'],[60,'Murciélago honorario'],[90,'Oído telepático'],[120,'Oye crecer el pasto'],[180,'Escucha los colores'],[365,'Leyenda de la sala']];
 const titleIdx=b=>{let i=0;TITLES.forEach((t,k)=>{if(b>=t[0])i=k});return i};
 
 /* ---------- estado y guardado ---------- */
 const LS='oido.v1';
-function fresh(){return{v:1,updatedAt:0,points:0,rp:0,lib:false,pool:{},adv:{},rot:{},m23:1,m24:1,m29:1,wins:[],rec:{},snap:null,cn:[],mlog:[],old:{sec:0,q:0,ok:0,o:0,n:0},run:0,tixAll:0,x0:dayKey(),songNotes:{},voice:[43,67],wdp:0,wide:[0,0],diag:false,order:[1,2,3,4,5,6],passed:{},skills:{},conf:{asc:{},desc:{},harm:{}},ins:{},disc:[0,0],sing:[0,0],kb:[0,0],mic:[0,0],tonal:[0,0],nts:[0,0],ntp:0,auds:[],spd:{},gap:{},days:{},streak:{n:0,last:'',grace:''},best:0,songs:{},songIns:{},misses:[],tests:{},seen:0}}
+function fresh(){return{v:1,updatedAt:0,points:0,rp:0,lib:false,pool:{},adv:{},rot:{},m23:1,m24:1,m29:1,m30:1,wins:[],rec:{},snap:null,cn:[],mlog:[],old:{sec:0,q:0,ok:0,o:0,n:0},run:0,tixAll:0,x0:dayKey(),songNotes:{},voice:[43,67],wdp:0,wide:[0,0],diag:false,order:[1,2,3,4,5,6],passed:{},skills:{},conf:{asc:{},desc:{},harm:{}},ins:{},disc:[0,0],sing:[0,0],kb:[0,0],mic:[0,0],tonal:[0,0],nts:[0,0],ntp:0,auds:[],spd:{},gap:{},days:{},streak:{n:0,last:'',grace:''},best:0,songs:{},songIns:{},misses:[],tests:{},seen:0}}
 /* Nota del crítico: letra según los aciertos sobre 20. */
 const GRADES=[[20,'S'],[19,'A+'],[18,'A'],[17,'B+'],[16,'B'],[15,'C+'],[14,'C'],[12,'D'],[0,'F']];
 const gradeOf=sc=>GRADES.find(g=>sc>=g[0])[1];
@@ -448,6 +452,9 @@ function migrate(d){const s=Object.assign(fresh(),d||{});const f=fresh();
  if(s.diagPts===undefined)s.diagPts=s.diag&&Object.keys(s.skills).length>=30?1:0;
  /* puntos de ensayo: quien venía de la versión anterior recibe los de sus días ya practicados */
  /* 20 dic: la 3m hacia arriba pasó de Crazy Frog a la Canción de cuna; se limpia una sola vez lo guardado para la anterior */
+ if(d&&!d.m30){s.m30=1;   // 29 dic: la 3m hacia abajo pasó de Hey Jude a la 5ª de Beethoven; lo propio se respeta si era otra canción
+  if(!(s.songs['3-desc']||'').trim()||/hey\s*jude/i.test(s.songs['3-desc'])){delete s.songs['3-desc'];delete s.songNotes['3-desc'];delete s.songIns['3-desc']}
+  if(/^5ª sinfon[ií]a de beethoven$/i.test((s.songs['4-desc']||'').trim()))delete s.songs['4-desc']}
  if(d&&!s.m3){s.m3=1;if(/crazy|frog|axel/i.test(s.songs['3-asc']||'')){delete s.songs['3-asc'];delete s.songNotes['3-asc'];delete s.songIns['3-asc']}}
  if(/^\s*overflow\s*$/i.test(s.songs['6-desc']||''))delete s.songs['6-desc']; // el nombre correcto es Even Flow
  if(d&&d.rp===undefined){let r=s.diagPts?50:0;Object.values(s.days).forEach(x=>{r+=(x.ok||0)*2+(x.goal?30:0)});s.rp=r}
