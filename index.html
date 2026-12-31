@@ -374,7 +374,7 @@ const SONGS={asc:{
  4:{n:'Kumbaya, my Lord',m:[[60,0.5],[64,0.5],[67,1.5],[67,0.5],[67,1],[69,0.5],[69,0.5],[67,3]],bpm:92},5:{n:'Lavadora Samsung (La trucha, Schubert)',m:[[67,0.5],[72,0.5],[72,0.5],[76,0.5],[76,0.5],[72,1],[67,1]],bpm:100},
  6:{n:'Los Simpson'},7:{n:'Star Wars'},
  8:{n:'The Entertainer (notas 3 y 4)',m:[[62,0.25],[63,0.25],[64,0.25],[72,0.5],[64,0.25],[72,0.5],[64,0.25],[72,1.5]],bpm:84},9:{n:'Nocturno Op. 9 n.º 2 (Chopin)',m:[[70,0.5],[79,2.5],[77,0.5],[79,1],[77,0.5],[75,1.5]],bpm:88},
- 10:{n:'Somewhere (West Side Story)'},11:{n:'Take On Me (estribillo)'},12:{n:'Over the Rainbow'}},
+ 10:{n:'The Winner Takes It All, de ABBA: el salto con que parte el estribillo'},11:{n:'Take On Me (estribillo)'},12:{n:'Over the Rainbow'}},
 desc:{
  1:{n:'Para Elisa',m:[[76,0.25],[75,0.25],[76,0.25],[75,0.25],[76,0.25],[71,0.25],[74,0.25],[72,0.25],[69,1]],bpm:66},2:{n:'Mary tenía un corderito',m:[[64,1.5],[62,0.5],[60,1],[62,1],[64,1],[64,1],[64,2]],bpm:126},
  /* la 5ª de Beethoven abre con las dos terceras hacia abajo: sol–mi bemol (3M) y, un tono más abajo, fa–re (3m) */
@@ -441,7 +441,7 @@ const titleIdx=b=>{let i=0;TITLES.forEach((t,k)=>{if(b>=t[0])i=k});return i};
 
 /* ---------- estado y guardado ---------- */
 const LS='oido.v1';
-function fresh(){return{v:1,updatedAt:0,points:0,rp:0,lib:false,pool:{},adv:{},rot:{},m23:1,m24:1,m29:1,m30:1,m31:1,lrn:{},wins:[],rec:{},snap:null,cn:[],mlog:[],sepv:{},sepP:[0,0],sepS:[0,0],old:{sec:0,q:0,ok:0,o:0,n:0},run:0,tixAll:0,x0:dayKey(),songNotes:{},voice:[43,67],wdp:0,wide:[0,0],diag:false,order:[1,2,3,4,5,6],passed:{},skills:{},conf:{asc:{},desc:{},harm:{}},ins:{},disc:[0,0],sing:[0,0],kb:[0,0],mic:[0,0],tonal:[0,0],nts:[0,0],ntp:0,auds:[],spd:{},gap:{},days:{},streak:{n:0,last:'',grace:''},best:0,songs:{},songIns:{},misses:[],tests:{},seen:0}}
+function fresh(){return{v:1,updatedAt:0,points:0,rp:0,lib:false,pool:{},adv:{},rot:{},m23:1,m24:1,m29:1,m30:1,m31:1,m32:1,lrn:{},wins:[],rec:{},snap:null,cn:[],mlog:[],sepv:{},sepP:[0,0],sepS:[0,0],old:{sec:0,q:0,ok:0,o:0,n:0},run:0,tixAll:0,x0:dayKey(),songNotes:{},voice:[43,67],wdp:0,wide:[0,0],diag:false,order:[1,2,3,4,5,6],passed:{},skills:{},conf:{asc:{},desc:{},harm:{}},ins:{},disc:[0,0],sing:[0,0],kb:[0,0],mic:[0,0],tonal:[0,0],nts:[0,0],ntp:0,auds:[],spd:{},gap:{},days:{},streak:{n:0,last:'',grace:''},best:0,songs:{},songIns:{},misses:[],tests:{},seen:0}}
 /* Nota del crítico: letra según los aciertos sobre 20. */
 const GRADES=[[20,'S'],[19,'A+'],[18,'A'],[17,'B+'],[16,'B'],[15,'C+'],[14,'C'],[12,'D'],[0,'F']];
 const gradeOf=sc=>GRADES.find(g=>sc>=g[0])[1];
@@ -453,6 +453,8 @@ function migrate(d){const s=Object.assign(fresh(),d||{});const f=fresh();
  if(s.diagPts===undefined)s.diagPts=s.diag&&Object.keys(s.skills).length>=30?1:0;
  /* puntos de ensayo: quien venía de la versión anterior recibe los de sus días ya practicados */
  /* 20 dic: la 3m hacia arriba pasó de Crazy Frog a la Canción de cuna; se limpia una sola vez lo guardado para la anterior */
+ if(d&&!d.m32){s.m32=1;   // 31 dic: la 7m hacia arriba pasó de Somewhere a The Winner Takes It All; lo propio se respeta si era otra canción
+  if(!(s.songs['10-asc']||'').trim()||/somewhere|west side/i.test(s.songs['10-asc'])){delete s.songs['10-asc'];delete s.songNotes['10-asc'];delete s.songIns['10-asc']}}
  if(d&&!d.m31){s.m31=1;   // 30 dic: fuera los pendientes de conciertos que aún no llegan (venían de las preguntas sorpresa)
   const cl=id=>!!(s.passed[id]||(s.adv||{})[id]),i=s.order.findIndex(id=>!cl(id)),kn=new Set();
   s.order.slice(0,i<0?s.order.length:i+1).forEach(id=>{const L=lvl(id);if(L)L.f.forEach(x=>kn.add(x))});
